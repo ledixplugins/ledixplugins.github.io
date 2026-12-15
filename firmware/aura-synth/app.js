@@ -144,7 +144,7 @@
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["topo", "instalar", "editor", "recursos", "knobs", "duvidas"].forEach(function (id) { spy.observe(document.getElementById(id)); });
+    ["topo", "instalar", "editor", "recursos", "duvidas"].forEach(function (id) { spy.observe(document.getElementById(id)); });
   } else {
     Array.prototype.forEach.call(document.querySelectorAll(".rv"), function (n) { n.classList.add("on"); });
   }
