@@ -146,7 +146,7 @@ em { font-style: normal; color: var(--amber-500); }
   position: relative; width: min(1100px, 100%, calc((100svh - 140px) * 1.6)); margin-top: var(--s-600);
   perspective: 1400px; will-change: transform;
 }
-.intro-device img {
+.intro-device img, .intro-device .kbd-unused {
   border-radius: 12px; width: 100%;
   transform-origin: 50% 0;
   box-shadow: inset 0 1px 0 rgba(242,237,230,.1), 0 40px 80px -20px rgba(8,6,4,.9), 0 80px 120px -40px rgba(40,22,8,.6);
@@ -515,3 +515,23 @@ p, dd, li { text-wrap: pretty; }
 .steps li > span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg-base); color: var(--amber-500); margin-bottom: var(--s-100); }
 .steps h3 { margin: 0 0 var(--s-75); }
 .steps p { margin: 0; }
+
+/* ---------- A animação do SMK-37 Pro com o AURA Synth (kbd.js) ---------- */
+.intro-device .kbd { display: block; width: 100%; height: auto; transform-origin: 50% 0;
+  filter: drop-shadow(0 40px 60px rgba(8,6,4,.85)) drop-shadow(0 70px 90px rgba(40,22,8,.45)); }
+.kbd .kb-lbl { font: 500 11px var(--font-lcd); fill: #8c9096; letter-spacing: .12em; }
+.kbd .kb-btxt { font: 600 9px var(--font-lcd); fill: #c9ccd1; letter-spacing: .06em; pointer-events: none; }
+.kbd .kb-brand { font: 600 12px var(--font-lcd); fill: #6f737a; letter-spacing: .3em; }
+.kbd .kb-pad { fill: #16243f; stroke: #05070c; stroke-width: 1.5; transition: fill .25s, filter .25s; }
+.kbd .kb-pad.cur { fill: #f3f3f0; filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
+.kbd .kb-pad.hit { fill: #3c6fd6; }
+.kbd .kb-w, .kbd .kb-b { transition: fill .08s; }
+.kbd .kb-w.on { fill: #f5a524; }
+.kbd .kb-b.on { fill: #c27d0c; }
+.kbd .kb-rot { transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.kbd .kb-knob.on circle:nth-child(1) { fill: #3a2a0c; filter: drop-shadow(0 0 8px rgba(245,165,36,.75)); }
+.kbd .kb-fd { transition: y .9s cubic-bezier(.22,1,.36,1); }
+.kbd .kb-btns rect.on { fill: #f5a524; }
+.kbd image { transition: opacity .45s; }
+.kbd-cap { margin: var(--s-200) auto 0; min-height: 1.6em; text-align: center; color: var(--amber-300); letter-spacing: .14em; transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .kbd .kb-rot, .kbd image, .kbd .kb-fd { transition: none; } }

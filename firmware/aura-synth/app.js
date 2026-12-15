@@ -21,7 +21,7 @@
   var intro = document.getElementById("topo");
   var introCopy = document.getElementById("intro-copy");
   var introDevice = document.getElementById("intro-device");
-  var introImg = introDevice.querySelector("img");
+  var introImg = introDevice.querySelector(".kbd");
 
   function drawIntro(r, vh) {
     var p = ease(progress(r, vh));
@@ -144,7 +144,7 @@
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["topo", "recursos", "knobs", "editor", "duvidas"].forEach(function (id) { spy.observe(document.getElementById(id)); });
+    ["topo", "instalar", "editor", "recursos", "knobs", "duvidas"].forEach(function (id) { spy.observe(document.getElementById(id)); });
   } else {
     Array.prototype.forEach.call(document.querySelectorAll(".rv"), function (n) { n.classList.add("on"); });
   }

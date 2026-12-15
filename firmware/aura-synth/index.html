@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#0E0D0C">
 <link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="preload" as="image" href="img/hero-1452.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1452.webp 1452w" imagesizes="(min-width: 1200px) 1100px, 92vw">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="preload" as="image" href="img/tela-abertura.webp">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Synth (firmware para o SMK-37 Pro)","applicationCategory":"MultimediaApplication","operatingSystem":"Firmware do M-Vave SMK-37 Pro","softwareVersion":"2.6.8","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"description":"Firmware que transforma o M-Vave SMK-37 Pro num sintetizador de três osciladores com filtro ladder, 200 presets, arpejador e sequenciador.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"pt-BR"}</script>
 <script defer src="/assets/stats.js?v=2"></script>
 </head>
@@ -32,6 +32,7 @@
   <ul class="nav-links title-4">
     <li><a href="#recursos">Recursos</a></li>
     <li><a href="#knobs">Knobs</a></li>
+    <li><a href="#instalar">Instalar</a></li>
     <li><a href="#editor">Editor</a></li>
     <li><a href="#duvidas">Dúvidas</a></li>
     <li class="nav-out"><a href="/#plugins">Plugins</a></li>
@@ -48,16 +49,190 @@
         <h1 class="intro-title" id="intro-title">Seu teclado vira<br>um sintetizador</h1>
         <p class="intro-sub">O AURA Synth troca o firmware do SMK-37 Pro: três osciladores, filtro ladder, 200 presets, arpejador e sequenciador dentro do teclado, sem computador no palco. Grátis, instalado pelo navegador.</p>
         <div class="actions">
-          <a class="btn btn-primary button-md" href="#instalar">Instalar grátis</a>
-          <a class="link button-md" href="#recursos">Ver o que tem<span aria-hidden="true">›</span></a>
+          <a class="btn btn-primary button-md" href="instalador/">Abrir o instalador</a>
+          <a class="btn btn-secondary button-md" href="editor/">Abrir o editor</a>
         </div>
       </div>
       <div class="intro-device" id="intro-device">
         <div class="glow" aria-hidden="true"></div>
-        <img src="img/hero-1452.webp" srcset="img/hero-800.webp 800w, img/hero-1452.webp 1452w" sizes="(min-width: 1200px) 1100px, 92vw"
-             width="1452" height="640" fetchpriority="high"
-             alt="Telas do AURA Synth no SMK-37 Pro: a página dos osciladores, a abertura com o logo AURA Synth e a página do filtro">
+        <svg class="kbd" viewBox="0 0 1200 500" role="img" aria-labelledby="kbd-t">
+        <title id="kbd-t">Ilustração do teclado M-Vave SMK-37 Pro com o AURA Synth: a tela mostra as páginas do sintetizador enquanto os knobs giram, os pads acendem e as teclas tocam</title>
+        <defs>
+        <linearGradient id="kb-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c30"/><stop offset=".55" stop-color="#1c1d20"/><stop offset="1" stop-color="#141517"/></linearGradient>
+        <linearGradient id="kb-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#d9d4ca"/></linearGradient>
+        <linearGradient id="kb-black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#0d0d0e"/></linearGradient>
+        <radialGradient id="kb-cap" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e9e9e6"/><stop offset=".55" stop-color="#8f9093"/><stop offset="1" stop-color="#3e3f43"/></radialGradient>
+        <linearGradient id="kb-wheel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d42"/><stop offset=".5" stop-color="#55585e"/><stop offset="1" stop-color="#2a2b2f"/></linearGradient>
+        <clipPath id="kb-scr"><rect x="196" y="38" width="176" height="176" rx="4"/></clipPath>
+        </defs>
+        <rect x="4" y="4" width="1192" height="492" rx="26" fill="url(#kb-body)" stroke="#050506" stroke-width="2"/>
+        <rect x="12" y="10" width="1176" height="2" rx="1" fill="rgba(255,255,255,.07)"/>
+        <rect x="48" y="70" width="38" height="140" rx="10" fill="#0b0c0d" stroke="#000"/>
+        <rect class="kb-wheel0" x="54" y="80" width="26" height="120" rx="8" fill="url(#kb-wheel)"/>
+        <rect x="54" y="86" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="99" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="112" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="125" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="138" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="151" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="164" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="177" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="54" y="190" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="104" y="70" width="38" height="140" rx="10" fill="#0b0c0d" stroke="#000"/>
+        <rect class="kb-wheel1" x="110" y="80" width="26" height="120" rx="8" fill="url(#kb-wheel)"/>
+        <rect x="110" y="86" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="99" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="112" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="125" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="138" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="151" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="164" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="177" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <rect x="110" y="190" width="26" height="2" fill="rgba(0,0,0,.35)"/>
+        <text x="86" y="232" class="kb-lbl" text-anchor="middle">PITCH  MOD</text>
+        <rect x="184" y="26" width="200" height="200" rx="14" fill="#0a0a0b" stroke="#000" stroke-width="2"/>
+        <g clip-path="url(#kb-scr)"><rect x="196" y="38" width="176" height="176" fill="#141517"/>
+        <image class="kb-s0" href="img/tela-abertura.webp" x="196" y="38" width="176" height="176"/>
+        <image class="kb-s1" href="img/tela-abertura.webp" x="196" y="38" width="176" height="176" opacity="0"/></g>
+        <rect x="196" y="38" width="176" height="176" rx="4" fill="none" stroke="rgba(255,255,255,.06)"/>
+        <g class="kb-knob" id="kb-k1" transform="translate(440 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="440" y="124" class="kb-lbl" text-anchor="middle">K1</text>
+        <g class="kb-knob" id="kb-k2" transform="translate(520 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="520" y="124" class="kb-lbl" text-anchor="middle">K2</text>
+        <g class="kb-knob" id="kb-k3" transform="translate(600 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="600" y="124" class="kb-lbl" text-anchor="middle">K3</text>
+        <g class="kb-knob" id="kb-k4" transform="translate(680 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="680" y="124" class="kb-lbl" text-anchor="middle">K4</text>
+        <g class="kb-knob" id="kb-k5" transform="translate(440 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="440" y="216" class="kb-lbl" text-anchor="middle">K5</text>
+        <g class="kb-knob" id="kb-k6" transform="translate(520 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="520" y="216" class="kb-lbl" text-anchor="middle">K6</text>
+        <g class="kb-knob" id="kb-k7" transform="translate(600 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="600" y="216" class="kb-lbl" text-anchor="middle">K7</text>
+        <g class="kb-knob" id="kb-k8" transform="translate(680 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
+        <text x="680" y="216" class="kb-lbl" text-anchor="middle">K8</text>
+        <rect x="757" y="46" width="6" height="160" rx="3" fill="#060607"/>
+        <rect class="kb-fd" id="kb-f1" x="748" y="110" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
+        <rect x="791" y="46" width="6" height="160" rx="3" fill="#060607"/>
+        <rect class="kb-fd" id="kb-f2" x="782" y="124" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
+        <rect x="825" y="46" width="6" height="160" rx="3" fill="#060607"/>
+        <rect class="kb-fd" id="kb-f3" x="816" y="138" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
+        <rect x="859" y="46" width="6" height="160" rx="3" fill="#060607"/>
+        <rect class="kb-fd" id="kb-f4" x="850" y="152" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
+        <text x="811" y="232" class="kb-lbl" text-anchor="middle">FADERS</text>
+        <rect class="kb-pad" id="kb-p12" x="930" y="34" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p13" x="988" y="34" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p14" x="1046" y="34" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p15" x="1104" y="34" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p8" x="930" y="82" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p9" x="988" y="82" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p10" x="1046" y="82" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p11" x="1104" y="82" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p4" x="930" y="130" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p5" x="988" y="130" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p6" x="1046" y="130" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p7" x="1104" y="130" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p0" x="930" y="178" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p1" x="988" y="178" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p2" x="1046" y="178" width="48" height="40" rx="6"/>
+        <rect class="kb-pad" id="kb-p3" x="1104" y="178" width="48" height="40" rx="6"/>
+        <text x="1046" y="232" class="kb-lbl" text-anchor="middle">16 PADS</text>
+        <g class="kb-btns">
+        <rect id="kb-bl" x="400" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="422" y="241" class="kb-btxt" text-anchor="middle">&lt;</text>
+        <rect id="kb-br" x="452" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="474" y="241" class="kb-btxt" text-anchor="middle">&gt;</text>
+        <rect id="kb-oct1" x="520" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="542" y="241" class="kb-btxt" text-anchor="middle">OCT−</text>
+        <rect id="kb-oct2" x="584" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="606" y="241" class="kb-btxt" text-anchor="middle">OCT+</text>
+        <rect id="kb-arp" x="648" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="670" y="241" class="kb-btxt" text-anchor="middle">ARP</text>
+        <rect id="kb-seq" x="700" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="722" y="241" class="kb-btxt" text-anchor="middle">SEQ</text>
+        </g>
+        <rect class="kb-w" id="kb-n0" x="30.0" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n2" x="81.8" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n4" x="133.6" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n5" x="185.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n7" x="237.3" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n9" x="289.1" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n11" x="340.9" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n12" x="392.7" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n14" x="444.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n16" x="496.4" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n17" x="548.2" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n19" x="600.0" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n21" x="651.8" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n23" x="703.6" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n24" x="755.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n26" x="807.3" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n28" x="859.1" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n29" x="910.9" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n31" x="962.7" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n33" x="1014.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n35" x="1066.4" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-w" id="kb-n36" x="1118.2" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
+        <rect class="kb-b" id="kb-n1" x="65.2" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n3" x="117.1" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n6" x="220.7" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n8" x="272.5" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n10" x="324.3" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n13" x="428.0" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n15" x="479.8" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n18" x="583.4" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n20" x="635.2" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n22" x="687.1" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n25" x="790.7" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n27" x="842.5" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n30" x="946.1" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n32" x="998.0" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <rect class="kb-b" id="kb-n34" x="1049.8" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
+        <text x="48" y="50" class="kb-brand">SMK-37 PRO</text>
+        </svg>
+        <p class="kbd-cap lcd caption-4" id="kbd-cap" aria-live="off">AURA Synth no SMK-37 Pro</p>
       </div>
+    </div>
+  </section>
+
+  <section class="download" id="instalar" aria-labelledby="instalar-title">
+    <div class="wrap download-inner">
+      <h2 class="heading-1 rv" id="instalar-title">Instale pelo navegador</h2>
+      <p class="body-3 muted rv">Grátis. Versão 2.6.8, só para o M-Vave SMK-37 Pro.</p>
+      <ol class="steps rv">
+        <li><span class="lcd caption-4">1</span><h3 class="title-2">Conecte</h3><p class="body-6 muted">Abra esta página no Google Chrome ou no Edge, num computador. Ligue o SMK-37 Pro pelo cabo USB de dados (o Bluetooth não instala) e feche DAWs e o atualizador da M-Vave.</p></li>
+        <li><span class="lcd caption-4">2</span><h3 class="title-2">Instale</h3><p class="body-6 muted">Abra o instalador, conecte ao teclado e aperte Instalar. Leva uns 2 minutos: não tire o cabo nem feche a página até aparecer Pronto.</p></li>
+        <li><span class="lcd caption-4">3</span><h3 class="title-2">Toque</h3><p class="body-6 muted">O teclado reinicia com a abertura do AURA Synth e já toca o primeiro preset.</p></li>
+      </ol>
+      <div class="os rv">
+        <a class="os-card" href="instalador/">
+          <span class="lcd caption-4 os-rec">No navegador</span>
+          <span class="title-1">Instalador</span>
+          <span class="caption-4 muted">Chrome ou Edge no computador · cabo USB</span>
+          <span class="btn btn-primary button-sm">Abrir o instalador</span>
+        </a>
+        <a class="os-card" href="aura-synth-2.6.8-smk37.fwsc" download>
+          <span class="lcd caption-4 os-rec">Arquivo</span>
+          <span class="title-1">Firmware 2.6.8</span>
+          <span class="caption-4 muted">aura-synth-2.6.8-smk37.fwsc · 636 KB</span>
+          <span class="btn btn-secondary button-sm">Baixar o arquivo</span>
+        </a>
+      </div>
+      <div class="install-note rv">
+        <h3 class="title-2"><span class="ln">Antes de instalar</span></h3>
+        <p class="body-6 muted">O AURA Synth substitui o firmware de fábrica do teclado. A primeira inicialização apaga os ajustes do firmware original. Instalar um firmware alternativo é por sua conta e risco.</p>
+        <dl class="install-steps body-6">
+          <div><dt class="lcd caption-4">Voltar ao original</dt><dd>Use o atualizador oficial da M-Vave com o arquivo do SMK-37 Pro do site da M-Vave.</dd></div>
+          <div><dt class="lcd caption-4">Se travar</dt><dd>Segurar OCTAVE − ao ligar abre o modo de resgate por USB. O instalador tem o botão Terminar instalação interrompida.</dd></div>
+        </dl>
+      </div>
+      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador e o editor usam o MIDI do navegador do computador. Abra esta página num computador, com o Chrome ou o Edge.</p>
+    </div>
+  </section>
+
+  <section class="shot-sec" id="editor" aria-labelledby="editor-title">
+    <div class="wrap">
+      <p class="lcd caption-4 kicker rv">Editor</p>
+      <h2 class="heading-2 rv" id="editor-title">Edite os sons pelo computador</h2>
+      <p class="body-3 muted rv">Com o AURA Synth instalado, o editor mostra cada página do painel com knobs na tela e mexe no som enquanto você toca. Salve e abra sons em arquivo, faça backup e restaure os 200 presets, mude a ordem e o nome deles.</p>
+      <div class="actions rv">
+        <a class="btn btn-primary button-md" href="editor/">Abrir o editor</a>
+      </div>
+      <p class="caption-4 muted rv">Chrome ou Edge no computador, com o teclado ligado pelo cabo USB.</p>
     </div>
   </section>
 
@@ -154,53 +329,6 @@
     </div>
   </section>
 
-  <section class="download" id="instalar" aria-labelledby="instalar-title">
-    <div class="wrap download-inner">
-      <h2 class="heading-1 rv" id="instalar-title">Instale pelo navegador</h2>
-      <p class="body-3 muted rv">Grátis. Versão 2.6.8, só para o M-Vave SMK-37 Pro.</p>
-      <ol class="steps rv">
-        <li><span class="lcd caption-4">1</span><h3 class="title-2">Conecte</h3><p class="body-6 muted">Abra esta página no Google Chrome ou no Edge, num computador. Ligue o SMK-37 Pro pelo cabo USB de dados (o Bluetooth não instala) e feche DAWs e o atualizador da M-Vave.</p></li>
-        <li><span class="lcd caption-4">2</span><h3 class="title-2">Instale</h3><p class="body-6 muted">Abra o instalador, conecte ao teclado e aperte Instalar. Leva uns 2 minutos: não tire o cabo nem feche a página até aparecer Pronto.</p></li>
-        <li><span class="lcd caption-4">3</span><h3 class="title-2">Toque</h3><p class="body-6 muted">O teclado reinicia com a abertura do AURA Synth e já toca o primeiro preset.</p></li>
-      </ol>
-      <div class="os rv">
-        <a class="os-card" href="instalador/">
-          <span class="lcd caption-4 os-rec">No navegador</span>
-          <span class="title-1">Instalador</span>
-          <span class="caption-4 muted">Chrome ou Edge no computador · cabo USB</span>
-          <span class="btn btn-primary button-sm">Abrir o instalador</span>
-        </a>
-        <a class="os-card" href="aura-synth-2.6.8-smk37.fwsc" download>
-          <span class="lcd caption-4 os-rec">Arquivo</span>
-          <span class="title-1">Firmware 2.6.8</span>
-          <span class="caption-4 muted">aura-synth-2.6.8-smk37.fwsc · 636 KB</span>
-          <span class="btn btn-secondary button-sm">Baixar o arquivo</span>
-        </a>
-      </div>
-      <div class="install-note rv">
-        <h3 class="title-2"><span class="ln">Antes de instalar</span></h3>
-        <p class="body-6 muted">O AURA Synth substitui o firmware de fábrica do teclado. A primeira inicialização apaga os ajustes do firmware original. Instalar um firmware alternativo é por sua conta e risco.</p>
-        <dl class="install-steps body-6">
-          <div><dt class="lcd caption-4">Voltar ao original</dt><dd>Use o atualizador oficial da M-Vave com o arquivo do SMK-37 Pro do site da M-Vave.</dd></div>
-          <div><dt class="lcd caption-4">Se travar</dt><dd>Segurar OCTAVE − ao ligar abre o modo de resgate por USB. O instalador tem o botão Terminar instalação interrompida.</dd></div>
-        </dl>
-      </div>
-      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador e o editor usam o MIDI do navegador do computador. Abra esta página num computador, com o Chrome ou o Edge.</p>
-    </div>
-  </section>
-
-  <section class="shot-sec" id="editor" aria-labelledby="editor-title">
-    <div class="wrap">
-      <p class="lcd caption-4 kicker rv">Editor</p>
-      <h2 class="heading-2 rv" id="editor-title">Edite os sons pelo computador</h2>
-      <p class="body-3 muted rv">Com o AURA Synth instalado, o editor mostra cada página do painel com knobs na tela e mexe no som enquanto você toca. Salve e abra sons em arquivo, faça backup e restaure os 200 presets, mude a ordem e o nome deles.</p>
-      <div class="actions rv">
-        <a class="btn btn-primary button-md" href="editor/">Abrir o editor</a>
-      </div>
-      <p class="caption-4 muted rv">Chrome ou Edge no computador, com o teclado ligado pelo cabo USB.</p>
-    </div>
-  </section>
-
   <section class="faq" id="duvidas" aria-labelledby="faq-title">
     <div class="wrap faq-inner">
       <h2 class="heading-3 rv" id="faq-title">Dúvidas frequentes</h2>
@@ -215,12 +343,11 @@
     </div>
   </section>
 
-  <section class="specs-sec" id="creditos" aria-labelledby="creditos-title">
+  <section class="specs-sec" id="licenca" aria-labelledby="licenca-title">
     <div class="wrap specs-inner">
       <div class="specs-col">
-        <h2 class="heading-3 rv" id="creditos-title">Créditos e licença</h2>
-        <p class="body-6 muted rv">O AURA Synth é feito sobre o <a class="inline-link" href="https://github.com/ruppert/fmini-1" target="_blank" rel="noopener">FMini-1</a>, de Guilherme Ruppert, que por sua vez é feito sobre o <a class="inline-link" href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a>, de Leo Kuroshita, com a camada do SMK-37 de genkigenki. O AURA Synth muda o logo, os knobs, a tela de créditos e a velocidade dos botões &lt; &gt;. O motor de som e os presets são os do FMini-1.</p>
-        <p class="body-6 muted rv">Software livre sob a <a class="inline-link" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">licença GPL-3.0</a>. Código-fonte: <a class="inline-link" href="https://github.com/ledixplugins/Synth/tree/comercial/smk37-fmini" target="_blank" rel="noopener">github.com/ledixplugins/Synth</a> (pasta smk37-fmini). M-Vave e SMK-37 são marcas dos seus donos; não há afiliação.</p>
+        <h2 class="heading-3 rv" id="licenca-title">Licença</h2>
+        <p class="body-6 muted rv">O AURA Synth é software livre, sob a <a class="inline-link" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">licença GPL-3.0</a>. Código-fonte: <a class="inline-link" href="https://github.com/ledixplugins/Synth/tree/comercial" target="_blank" rel="noopener">github.com/ledixplugins/Synth</a>. M-Vave e SMK-37 são marcas dos seus donos; não há afiliação.</p>
       </div>
     </div>
   </section>
@@ -245,6 +372,7 @@
   <a class="btn btn-primary button-sm" href="#instalar" tabindex="-1">Instalar</a>
 </div>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
+<script src="kbd.js?v=2" defer></script>
 </body>
 </html>
