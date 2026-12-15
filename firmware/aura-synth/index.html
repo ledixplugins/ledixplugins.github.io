@@ -11,15 +11,15 @@
 <meta property="og:title" content="AURA Synth · o SMK-37 Pro vira um sintetizador">
 <meta property="og:description" content="Três osciladores, filtro ladder, 200 presets, arpejador e sequenciador dentro do teclado. Firmware gratuito, instalado pelo navegador.">
 <meta property="og:url" content="https://ledixplugins.com.br/firmware/aura-synth/">
-<meta property="og:image" content="https://ledixplugins.com.br/assets/aurasynth-firmware-card.jpg?v=1">
+<meta property="og:image" content="https://ledixplugins.com.br/assets/aurasynth-firmware-card.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0D0C">
 <link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="preload" as="image" href="img/tela-abertura.webp">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="preload" as="image" href="img/smk37-pro.webp">
+<link rel="stylesheet" href="styles.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Synth (firmware para o SMK-37 Pro)","applicationCategory":"MultimediaApplication","operatingSystem":"Firmware do M-Vave SMK-37 Pro","softwareVersion":"2.6.8","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"description":"Firmware que transforma o M-Vave SMK-37 Pro num sintetizador de três osciladores com filtro ladder, 200 presets, arpejador e sequenciador.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"pt-BR"}</script>
 <script defer src="/assets/stats.js?v=2"></script>
 </head>
@@ -55,134 +55,82 @@
       </div>
       <div class="intro-device" id="intro-device">
         <div class="glow" aria-hidden="true"></div>
-        <svg class="kbd" viewBox="0 0 1200 500" role="img" aria-labelledby="kbd-t">
-        <title id="kbd-t">Ilustração do teclado M-Vave SMK-37 Pro com o AURA Synth: a tela mostra as páginas do sintetizador enquanto os knobs giram, os pads acendem e as teclas tocam</title>
-        <defs>
-        <linearGradient id="kb-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c30"/><stop offset=".55" stop-color="#1c1d20"/><stop offset="1" stop-color="#141517"/></linearGradient>
-        <linearGradient id="kb-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#d9d4ca"/></linearGradient>
-        <linearGradient id="kb-black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#0d0d0e"/></linearGradient>
-        <radialGradient id="kb-cap" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e9e9e6"/><stop offset=".55" stop-color="#8f9093"/><stop offset="1" stop-color="#3e3f43"/></radialGradient>
-        <linearGradient id="kb-wheel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d42"/><stop offset=".5" stop-color="#55585e"/><stop offset="1" stop-color="#2a2b2f"/></linearGradient>
-        <clipPath id="kb-scr"><rect x="196" y="38" width="176" height="176" rx="4"/></clipPath>
-        </defs>
-        <rect x="4" y="4" width="1192" height="492" rx="26" fill="url(#kb-body)" stroke="#050506" stroke-width="2"/>
-        <rect x="12" y="10" width="1176" height="2" rx="1" fill="rgba(255,255,255,.07)"/>
-        <rect x="48" y="70" width="38" height="140" rx="10" fill="#0b0c0d" stroke="#000"/>
-        <rect class="kb-wheel0" x="54" y="80" width="26" height="120" rx="8" fill="url(#kb-wheel)"/>
-        <rect x="54" y="86" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="99" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="112" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="125" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="138" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="151" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="164" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="177" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="54" y="190" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="104" y="70" width="38" height="140" rx="10" fill="#0b0c0d" stroke="#000"/>
-        <rect class="kb-wheel1" x="110" y="80" width="26" height="120" rx="8" fill="url(#kb-wheel)"/>
-        <rect x="110" y="86" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="99" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="112" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="125" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="138" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="151" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="164" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="177" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <rect x="110" y="190" width="26" height="2" fill="rgba(0,0,0,.35)"/>
-        <text x="86" y="232" class="kb-lbl" text-anchor="middle">PITCH  MOD</text>
-        <rect x="184" y="26" width="200" height="200" rx="14" fill="#0a0a0b" stroke="#000" stroke-width="2"/>
-        <g clip-path="url(#kb-scr)"><rect x="196" y="38" width="176" height="176" fill="#141517"/>
-        <image class="kb-s0" href="img/tela-abertura.webp" x="196" y="38" width="176" height="176"/>
-        <image class="kb-s1" href="img/tela-abertura.webp" x="196" y="38" width="176" height="176" opacity="0"/></g>
-        <rect x="196" y="38" width="176" height="176" rx="4" fill="none" stroke="rgba(255,255,255,.06)"/>
-        <g class="kb-knob" id="kb-k1" transform="translate(440 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="440" y="124" class="kb-lbl" text-anchor="middle">K1</text>
-        <g class="kb-knob" id="kb-k2" transform="translate(520 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="520" y="124" class="kb-lbl" text-anchor="middle">K2</text>
-        <g class="kb-knob" id="kb-k3" transform="translate(600 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="600" y="124" class="kb-lbl" text-anchor="middle">K3</text>
-        <g class="kb-knob" id="kb-k4" transform="translate(680 78)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="680" y="124" class="kb-lbl" text-anchor="middle">K4</text>
-        <g class="kb-knob" id="kb-k5" transform="translate(440 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="440" y="216" class="kb-lbl" text-anchor="middle">K5</text>
-        <g class="kb-knob" id="kb-k6" transform="translate(520 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="520" y="216" class="kb-lbl" text-anchor="middle">K6</text>
-        <g class="kb-knob" id="kb-k7" transform="translate(600 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="600" y="216" class="kb-lbl" text-anchor="middle">K7</text>
-        <g class="kb-knob" id="kb-k8" transform="translate(680 170)"><circle r="30" fill="#0c0d0e"/><circle r="26" fill="url(#kb-cap)" stroke="#111"/><g class="kb-rot"><rect x="-2" y="-24" width="4" height="13" rx="2" fill="#1a1a1a"/></g></g>
-        <text x="680" y="216" class="kb-lbl" text-anchor="middle">K8</text>
-        <rect x="757" y="46" width="6" height="160" rx="3" fill="#060607"/>
-        <rect class="kb-fd" id="kb-f1" x="748" y="110" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
-        <rect x="791" y="46" width="6" height="160" rx="3" fill="#060607"/>
-        <rect class="kb-fd" id="kb-f2" x="782" y="124" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
-        <rect x="825" y="46" width="6" height="160" rx="3" fill="#060607"/>
-        <rect class="kb-fd" id="kb-f3" x="816" y="138" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
-        <rect x="859" y="46" width="6" height="160" rx="3" fill="#060607"/>
-        <rect class="kb-fd" id="kb-f4" x="850" y="152" width="24" height="16" rx="3" fill="#c9c9c6" stroke="#222"/>
-        <text x="811" y="232" class="kb-lbl" text-anchor="middle">FADERS</text>
-        <rect class="kb-pad" id="kb-p12" x="930" y="34" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p13" x="988" y="34" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p14" x="1046" y="34" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p15" x="1104" y="34" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p8" x="930" y="82" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p9" x="988" y="82" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p10" x="1046" y="82" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p11" x="1104" y="82" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p4" x="930" y="130" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p5" x="988" y="130" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p6" x="1046" y="130" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p7" x="1104" y="130" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p0" x="930" y="178" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p1" x="988" y="178" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p2" x="1046" y="178" width="48" height="40" rx="6"/>
-        <rect class="kb-pad" id="kb-p3" x="1104" y="178" width="48" height="40" rx="6"/>
-        <text x="1046" y="232" class="kb-lbl" text-anchor="middle">16 PADS</text>
-        <g class="kb-btns">
-        <rect id="kb-bl" x="400" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="422" y="241" class="kb-btxt" text-anchor="middle">&lt;</text>
-        <rect id="kb-br" x="452" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="474" y="241" class="kb-btxt" text-anchor="middle">&gt;</text>
-        <rect id="kb-oct1" x="520" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="542" y="241" class="kb-btxt" text-anchor="middle">OCT−</text>
-        <rect id="kb-oct2" x="584" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="606" y="241" class="kb-btxt" text-anchor="middle">OCT+</text>
-        <rect id="kb-arp" x="648" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="670" y="241" class="kb-btxt" text-anchor="middle">ARP</text>
-        <rect id="kb-seq" x="700" y="228" width="44" height="18" rx="4" fill="#2e3035" stroke="#000"/><text x="722" y="241" class="kb-btxt" text-anchor="middle">SEQ</text>
-        </g>
-        <rect class="kb-w" id="kb-n0" x="30.0" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n2" x="81.8" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n4" x="133.6" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n5" x="185.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n7" x="237.3" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n9" x="289.1" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n11" x="340.9" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n12" x="392.7" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n14" x="444.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n16" x="496.4" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n17" x="548.2" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n19" x="600.0" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n21" x="651.8" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n23" x="703.6" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n24" x="755.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n26" x="807.3" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n28" x="859.1" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n29" x="910.9" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n31" x="962.7" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n33" x="1014.5" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n35" x="1066.4" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-w" id="kb-n36" x="1118.2" y="262" width="49.8" height="220" rx="5" fill="url(#kb-white)" stroke="#8a857c" stroke-width=".6"/>
-        <rect class="kb-b" id="kb-n1" x="65.2" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n3" x="117.1" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n6" x="220.7" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n8" x="272.5" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n10" x="324.3" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n13" x="428.0" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n15" x="479.8" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n18" x="583.4" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n20" x="635.2" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n22" x="687.1" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n25" x="790.7" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n27" x="842.5" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n30" x="946.1" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n32" x="998.0" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <rect class="kb-b" id="kb-n34" x="1049.8" y="262" width="33.2" height="132" rx="4" fill="url(#kb-black)"/>
-        <text x="48" y="50" class="kb-brand">SMK-37 PRO</text>
+        <svg class="kbd" viewBox="0 0 952 568" role="img" aria-labelledby="kbd-t">
+        <title id="kbd-t">Foto do teclado M-Vave SMK-37 Pro com o AURA Synth: a tela, ampliada ao lado, mostra as páginas do sintetizador enquanto os knobs, os pads e as teclas acendem</title>
+        <defs><clipPath id="kb-scr"><rect x="143" y="207" width="64" height="64" rx="3"/></clipPath><clipPath id="kb-zoom"><rect x="24" y="8" width="160" height="160" rx="8"/></clipPath></defs>
+        <image href="img/smk37-pro.webp" x="0" y="172" width="952" height="388"/>
+        <g clip-path="url(#kb-scr)"><rect x="143" y="207" width="64" height="64" fill="#141517"/>
+        <image class="kb-s0" href="img/tela-abertura.webp" x="143" y="207" width="64" height="64"/>
+        <image class="kb-s1" href="img/tela-abertura.webp" x="143" y="207" width="64" height="64" opacity="0"/></g>
+        <path d="M24 168 L143 207 M184 168 L207 207" stroke="rgba(245,165,36,.55)" stroke-width="1.2" fill="none"/>
+        <rect x="18" y="2" width="172" height="172" rx="12" fill="#0a0a0b" stroke="rgba(245,165,36,.6)" stroke-width="1.5"/>
+        <g clip-path="url(#kb-zoom)"><rect x="24" y="8" width="160" height="160" fill="#141517"/>
+        <image class="kb-z0" href="img/tela-abertura.webp" x="24" y="8" width="160" height="160"/>
+        <image class="kb-z1" href="img/tela-abertura.webp" x="24" y="8" width="160" height="160" opacity="0"/></g>
+        <rect x="143" y="207" width="64" height="64" rx="3" fill="none" stroke="rgba(245,165,36,.7)" stroke-width="1"/>
+        <circle class="kb-kr" id="kb-k1" cx="271" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k2" cx="328" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k3" cx="385" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k4" cx="440" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k5" cx="497" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k6" cx="551" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k7" cx="608" cy="220" r="17"/>
+        <circle class="kb-kr" id="kb-k8" cx="666" cy="220" r="17"/>
+        <rect class="kb-bt" id="kb-bl" x="146" y="304" width="28" height="15" rx="4"/>
+        <rect class="kb-bt" id="kb-br" x="179" y="304" width="28" height="15" rx="4"/>
+        <rect class="kb-pad" id="kb-p0" x="249" y="295" width="44" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p1" x="305" y="295" width="44" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p2" x="361" y="295" width="45" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p3" x="417" y="295" width="45" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p4" x="474" y="295" width="45" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p5" x="530" y="295" width="45" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p6" x="586" y="295" width="45" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p7" x="642" y="295" width="44" height="36" rx="4"/>
+        <rect class="kb-pad" id="kb-p8" x="249" y="252" width="44" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p9" x="305" y="252" width="44" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p10" x="361" y="252" width="45" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p11" x="417" y="252" width="45" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p12" x="474" y="252" width="45" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p13" x="530" y="252" width="45" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p14" x="586" y="252" width="45" height="37" rx="4"/>
+        <rect class="kb-pad" id="kb-p15" x="642" y="252" width="44" height="37" rx="4"/>
+        <rect class="kb-w" id="kb-n0" x="43" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n2" x="83" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n4" x="123" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n5" x="163" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n7" x="203" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n9" x="243" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n11" x="283" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n12" x="322" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n14" x="362" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n16" x="402" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n17" x="441" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n19" x="481" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n21" x="520" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n23" x="560" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n24" x="599" y="476" width="37" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n26" x="639" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n28" x="678" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n29" x="717" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n31" x="756" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n33" x="795" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n35" x="834" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-w" id="kb-n36" x="873" y="476" width="36" height="72" rx="3"/>
+        <rect class="kb-b" id="kb-n1" x="68" y="373" width="21" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n3" x="116" y="373" width="20" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n6" x="188" y="373" width="20" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n8" x="234" y="373" width="19" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n10" x="278" y="373" width="20" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n13" x="351" y="373" width="18" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n15" x="397" y="373" width="19" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n18" x="469" y="373" width="18" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n20" x="514" y="373" width="17" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n22" x="558" y="373" width="18" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n25" x="630" y="373" width="17" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n27" x="676" y="373" width="16" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n30" x="747" y="373" width="16" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n32" x="791" y="373" width="14" height="100" rx="2"/>
+        <rect class="kb-b" id="kb-n34" x="835" y="373" width="15" height="100" rx="2"/>
         </svg>
         <p class="kbd-cap lcd caption-4" id="kbd-cap" aria-live="off">AURA Synth no SMK-37 Pro</p>
       </div>
@@ -292,14 +240,13 @@
       <h2 class="heading-2 rv" id="telas-title">Cada bloco do painel<br>tem a sua página</h2>
       <p class="body-3 muted rv">Controladores, osciladores, mixer, filtro, os dois contornos e os efeitos, cada um numa página da tela de 240 × 240 do SMK-37 Pro, com os knobs físicos para mexer enquanto toca.</p>
       <div class="screens rv">
-        <figure><img src="img/tela-ctrl.webp" width="480" height="480" loading="lazy" alt="Página CTRL: afinação, glide, mistura de modulação e velocidade do LFO"><figcaption class="lcd caption-4">CTRL</figcaption></figure>
-        <figure><img src="img/tela-osc.webp" width="480" height="480" loading="lazy" alt="Página OSC: faixa e forma de onda dos três osciladores e a afinação fina dos osciladores 2 e 3"><figcaption class="lcd caption-4">OSC</figcaption></figure>
-        <figure><img src="img/tela-mix.webp" width="480" height="480" loading="lazy" alt="Página MIX: volume dos três osciladores e do ruído"><figcaption class="lcd caption-4">MIX</figcaption></figure>
-        <figure><img src="img/tela-filt.webp" width="480" height="480" loading="lazy" alt="Página FILT: cutoff, ênfase, contorno e acompanhamento do teclado, com a curva do filtro"><figcaption class="lcd caption-4">FILT</figcaption></figure>
-        <figure><img src="img/tela-fenv.webp" width="480" height="480" loading="lazy" alt="Página F.ENV: contorno do filtro, com o desenho do envelope"><figcaption class="lcd caption-4">F.ENV</figcaption></figure>
-        <figure><img src="img/tela-aenv.webp" width="480" height="480" loading="lazy" alt="Página A.ENV: contorno de volume, com o desenho do envelope"><figcaption class="lcd caption-4">A.ENV</figcaption></figure>
-        <figure><img src="img/tela-fx.webp" width="480" height="480" loading="lazy" alt="Página FX: reverb, delay, chorus e drive"><figcaption class="lcd caption-4">FX</figcaption></figure>
-        <figure><img src="img/tela-abertura.webp" width="480" height="480" loading="lazy" alt="Tela de abertura do AURA Synth"><figcaption class="lcd caption-4">Abertura</figcaption></figure>
+        <figure><img src="img/tela-ctrl-sb.webp" width="480" height="480" loading="lazy" alt="Página CTRL: afinação, glide, mistura de modulação e velocidade do LFO"><figcaption class="lcd caption-4">CTRL</figcaption></figure>
+        <figure><img src="img/tela-osc-sb.webp" width="480" height="480" loading="lazy" alt="Página OSC: faixa e forma de onda dos três osciladores e a afinação fina dos osciladores 2 e 3"><figcaption class="lcd caption-4">OSC</figcaption></figure>
+        <figure><img src="img/tela-mix-sb.webp" width="480" height="480" loading="lazy" alt="Página MIX: volume dos três osciladores e do ruído"><figcaption class="lcd caption-4">MIX</figcaption></figure>
+        <figure><img src="img/tela-filt-sb.webp" width="480" height="480" loading="lazy" alt="Página FILT: cutoff, ênfase, contorno e acompanhamento do teclado, com a curva do filtro"><figcaption class="lcd caption-4">FILT</figcaption></figure>
+        <figure><img src="img/tela-fenv-sb.webp" width="480" height="480" loading="lazy" alt="Página F.ENV: contorno do filtro, com o desenho do envelope"><figcaption class="lcd caption-4">F.ENV</figcaption></figure>
+        <figure><img src="img/tela-aenv-sb.webp" width="480" height="480" loading="lazy" alt="Página A.ENV: contorno de volume, com o desenho do envelope"><figcaption class="lcd caption-4">A.ENV</figcaption></figure>
+        <figure><img src="img/tela-fx-sb.webp" width="480" height="480" loading="lazy" alt="Página FX: reverb, delay, chorus e drive"><figcaption class="lcd caption-4">FX</figcaption></figure>
       </div>
     </div>
   </section>
@@ -373,6 +320,6 @@
 </div>
 
 <script src="app.js?v=2" defer></script>
-<script src="kbd.js?v=2" defer></script>
+<script src="kbd.js?v=5" defer></script>
 </body>
 </html>

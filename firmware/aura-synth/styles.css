@@ -516,22 +516,19 @@ p, dd, li { text-wrap: pretty; }
 .steps h3 { margin: 0 0 var(--s-75); }
 .steps p { margin: 0; }
 
-/* ---------- A animação do SMK-37 Pro com o AURA Synth (kbd.js) ---------- */
-.intro-device .kbd { display: block; width: 100%; height: auto; transform-origin: 50% 0;
-  filter: drop-shadow(0 40px 60px rgba(8,6,4,.85)) drop-shadow(0 70px 90px rgba(40,22,8,.45)); }
-.kbd .kb-lbl { font: 500 11px var(--font-lcd); fill: #8c9096; letter-spacing: .12em; }
-.kbd .kb-btxt { font: 600 9px var(--font-lcd); fill: #c9ccd1; letter-spacing: .06em; pointer-events: none; }
-.kbd .kb-brand { font: 600 12px var(--font-lcd); fill: #6f737a; letter-spacing: .3em; }
-.kbd .kb-pad { fill: #16243f; stroke: #05070c; stroke-width: 1.5; transition: fill .25s, filter .25s; }
-.kbd .kb-pad.cur { fill: #f3f3f0; filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
-.kbd .kb-pad.hit { fill: #3c6fd6; }
-.kbd .kb-w, .kbd .kb-b { transition: fill .08s; }
-.kbd .kb-w.on { fill: #f5a524; }
-.kbd .kb-b.on { fill: #c27d0c; }
-.kbd .kb-rot { transition: transform .9s cubic-bezier(.22,1,.36,1); }
-.kbd .kb-knob.on circle:nth-child(1) { fill: #3a2a0c; filter: drop-shadow(0 0 8px rgba(245,165,36,.75)); }
-.kbd .kb-fd { transition: y .9s cubic-bezier(.22,1,.36,1); }
-.kbd .kb-btns rect.on { fill: #f5a524; }
+/* ---------- A foto do SMK-37 Pro com o AURA Synth (kbd.js): a tela ampliada e o que acende por cima da foto ---------- */
+.intro-device .kbd { display: block; width: 100%; height: auto; transform-origin: 50% 0; overflow: visible;
+  filter: drop-shadow(0 40px 50px rgba(8,6,4,.7)); }
+.kbd .kb-kr { fill: none; stroke: #f5a524; stroke-width: 3; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 0 6px rgba(245,165,36,.9)); }
+.kbd .kb-kr.on { opacity: 1; }
+.kbd .kb-bt { fill: #f5a524; opacity: 0; transition: opacity .15s; }
+.kbd .kb-bt.on { opacity: .75; }
+.kbd .kb-pad { fill: #1f3a78; opacity: .82; transition: fill .25s, opacity .25s; }
+.kbd .kb-pad.cur { fill: #ffffff; opacity: .96; filter: drop-shadow(0 0 5px rgba(255,255,255,.8)); }
+.kbd .kb-pad.on { fill: #f5a524; opacity: 1; filter: drop-shadow(0 0 7px rgba(245,165,36,.9)); }
+.kbd .kb-w, .kbd .kb-b { fill: #f5a524; opacity: 0; transition: opacity .08s; }
+.kbd .kb-w.on { opacity: .6; }
+.kbd .kb-b.on { opacity: .85; }
 .kbd image { transition: opacity .45s; }
 .kbd-cap { margin: var(--s-200) auto 0; min-height: 1.6em; text-align: center; color: var(--amber-300); letter-spacing: .14em; transition: opacity .3s; }
-@media (prefers-reduced-motion: reduce) { .kbd .kb-rot, .kbd image, .kbd .kb-fd { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kbd image, .kbd .kb-kr, .kbd .kb-pad { transition: none; } }
