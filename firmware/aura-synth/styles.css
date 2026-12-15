@@ -526,9 +526,10 @@ p, dd, li { text-wrap: pretty; }
 .kbd .kb-pad { fill: #1f3a78; opacity: .82; transition: fill .25s, opacity .25s; }
 .kbd .kb-pad.cur { fill: #ffffff; opacity: .96; filter: drop-shadow(0 0 5px rgba(255,255,255,.8)); }
 .kbd .kb-pad.on { fill: #f5a524; opacity: 1; filter: drop-shadow(0 0 7px rgba(245,165,36,.9)); }
-.kbd .kb-w, .kbd .kb-b { fill: #f5a524; opacity: 0; transition: opacity .08s; }
-.kbd .kb-w.on { opacity: .6; }
-.kbd .kb-b.on { opacity: .85; }
+.kbd .kb-w, .kbd .kb-b { opacity: 0; transition: opacity .12s ease-out; }
+.kbd .kb-w { fill: url(#kb-gw); }
+.kbd .kb-b { fill: url(#kb-gb); }
+.kbd .kb-w.on, .kbd .kb-b.on { opacity: 1; transition-duration: .04s; }
 .kbd image { transition: opacity .45s; }
 .kbd-cap { margin: var(--s-200) auto 0; min-height: 1.6em; text-align: center; color: var(--amber-300); letter-spacing: .14em; transition: opacity .3s; }
 @media (prefers-reduced-motion: reduce) { .kbd image, .kbd .kb-kr, .kbd .kb-pad { transition: none; } }
