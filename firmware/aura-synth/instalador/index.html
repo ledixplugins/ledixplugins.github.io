@@ -147,7 +147,7 @@ details>summary{cursor:pointer;color:var(--muted);font-size:13px;letter-spacing:
       <div class="sec-t"><span class="step" id="s3">2</span>Firmware</div>
       <div class="fw">
         <label><input type="radio" name="fw" value="aura" checked> <b>AURA Synth 2.6.8</b> <span class="muted">(incluso nesta página · <span id="sha"></span>)</span></label>
-        <label><input type="radio" name="fw" value="file"> Outro arquivo .fwsc <span class="muted">(um firmware da família Felucca para o SMK-37 Pro)</span></label>
+        <label><input type="radio" name="fw" value="file"> Outro arquivo .fwsc <span class="muted">(o firmware AURA Synth para o SMK-37 Pro)</span></label>
         <div class="row" id="fileRow" hidden><label class="hw sm">Escolher arquivo<input type="file" id="fwFile" accept=".fwsc"></label><span class="status" id="fwSt">Nenhum arquivo escolhido.</span></div>
       </div>
       <p class="note">Para voltar ao som de fábrica, use o atualizador oficial da M-Vave (M-UPGRADE) com o arquivo do SMK-37 Pro do site da M-Vave.</p>
@@ -177,7 +177,7 @@ details>summary{cursor:pointer;color:var(--muted);font-size:13px;letter-spacing:
 
   <div class="foot">
     AURA Synth para o SMK-37 Pro © 2026 Thiago R. Galvão · Ledix Plugins. Firmware livre (GPL-3.0); os créditos e a licença completa estão no código-fonte.<br>
-    Código-fonte: <a href="https://github.com/ledixplugins/Synth/tree/comercial/smk37-fmini">github.com/ledixplugins/Synth (pasta smk37-fmini)</a>. O código JavaScript desta página está nela, sem compactação.
+    Código-fonte: <a href="https://github.com/ledixplugins/Synth/tree/comercial/aura-synth-smk37">github.com/ledixplugins/Synth (pasta aura-synth-smk37)</a>. O código JavaScript desta página está nela, sem compactação.
     <details style="margin-top:8px"><summary>Licença GPL-3.0</summary><pre>
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
@@ -963,7 +963,7 @@ class Package {
     const h = this.headerBytes();
     enc(h, 0, 0x40);
     const hcrc = u16(h, 0), lcrc = u16(h, 2), nent = u16(h, 8);
-    if (crc16(h.subarray(2, 0x40)) !== hcrc) throw new Error("not an FM-1 .fwsc (UFW header CRC mismatch)");
+    if (crc16(h.subarray(2, 0x40)) !== hcrc) throw new Error("not a valid .fwsc package (UFW header CRC mismatch)");
     this.skew = BLOCKS * BLK - h.length;
     this.ufw = h;
     this.nent = nent;
@@ -1069,7 +1069,7 @@ class Package {
 
 // the package identity ("FM-1_904", "SMK-37 Pro_016"): one marker byte after each of the first 20 blocks
 function productOf(fwsc) {
-  if (fwsc.length < BLOCKS * BLK) throw new Error("not an FM-1 package (too short)");
+  if (fwsc.length < BLOCKS * BLK) throw new Error("not a valid package (too short)");
   let s = "";
   for (let i = 0; i < BLOCKS; i++) {
     const m = fwsc[i * BLK + KEEP];
@@ -1348,8 +1348,8 @@ class Updater {
   async install(image, product, onStep) {
     const step = onStep || (() => {});
     const dev = await this.find((id) => !IS_OTA(id));
-    this.portName = null;                          // (the picked port was for the running firmware: the loader is ours, FMini-1 Update)
-    if (!dev) throw fail("notfound", "FM-1 not found (USB cable, and no other app using it?)");
+    this.portName = null;                          // (the picked port was for the running firmware: the loader is ours)
+    if (!dev) throw fail("notfound", "Keyboard not found (USB cable, and no other app using it?)");
     const [model] = product.split("_");
     if (!sameModel(dev.id.model, model)) { dev.link.close(); throw fail("model", `the device is ${dev.id.text}, the package is for ${product}`); }
     step("start", dev.id.text);
@@ -1401,9 +1401,9 @@ class Updater {
       step("reboot");
       await sleep(3000);
       const back = await this.waitFor((id) => !IS_OTA(id) && sameModel(id.model, model), 40000);
-      if (!back) throw fail("noreturn", "The FM-1 did not return after resuming the write.");
+      if (!back) throw fail("noreturn", "The keyboard did not return after resuming the write.");
       back.link.close();
-      if (back.id.text !== product) throw fail("mismatch", "The FM-1 reports a different firmware after resuming.", back.id.text);
+      if (back.id.text !== product) throw fail("mismatch", "The keyboard reports a different firmware after resuming.", back.id.text);
       step("done", back.id.text);
     }
     return true;

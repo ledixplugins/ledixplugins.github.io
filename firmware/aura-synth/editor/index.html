@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AURA Synth Editor</title>
 <!-- SPDX-License-Identifier: GPL-3.0-only
-     FMini-1 patch editor: one self-contained page, Web MIDI + SysEx (Chrome / Edge / Android).
-     Protocol: web/EDITOR_PROTOCOL.md (cmds 2 GET, 3 SET, 4 DUMP, 5 DESC, 8 PRESET, 10 NAMES, 27 TRACK, 82/83 FMINI_GET/PUT). -->
+     AURA Synth patch editor: one self-contained page, Web MIDI + SysEx (Chrome / Edge / Android).
+     Protocol: web/EDITOR_PROTOCOL.md (cmds 2 GET, 3 SET, 4 DUMP, 5 DESC, 8 PRESET, 10 NAMES, 27 TRACK, 82/83 SYNTH_GET/PUT). -->
 <style>
   :root {
     --bg: #0d0c10; --surface: #15131a; --surface2: #1c1922; --line: #2a2631; --fg: #f4f0ea; --dim: #a29cab; --mute: #6f6a78;
@@ -288,12 +288,12 @@ const TX = {
     restdone: "Presets restored.", refused: "Restore refused on the device (or no answer).", restfail: "The device refused a write. The presets written so far stay; run the restore again.",
     badbkp: "Invalid backup file.", recfail: "The device did not return a preset.", busyread: "Reading…", loaded: "Sound loaded into the device.", saved: "Sound saved to a file." },
 };
-/* the language: PT / EN, the same choice as the site and the emulators (localStorage "fmini-lang"; else the browser's) */
-let LANG = (() => { try { const v = localStorage.getItem("fmini-lang"); if (v === "pt" || v === "en") return v; } catch (_) { /* (no storage) */ } return /^pt/i.test(navigator.language || "") ? "pt" : "en"; })();
+/* the language: PT / EN, the same choice as the site and the emulators (localStorage "aura-lang"; else the browser's) */
+let LANG = (() => { try { const v = localStorage.getItem("aura-lang"); if (v === "pt" || v === "en") return v; } catch (_) { /* (no storage) */ } return /^pt/i.test(navigator.language || "") ? "pt" : "en"; })();
 const T = (k, o) => { let t = TX[LANG][k] || k; for (const x in o || {}) t = t.replace("%" + x, o[x]); return t; };
 
 /* ---------------------------------------------------------------- protocol --- */
-const CMD = { INFO: 1, GET: 2, SET: 3, DUMP: 4, DESC: 5, PRESET: 8, NAMES: 10, TRACK: 27, FMINI_GET: 82, FMINI_PUT: 83, FMINI_PRESET: 84, FMINI_REC: 85, FMINI_RPUT: 86, FMINI_RESTORE: 87, FMINI_RESET: 88 };
+const CMD = { INFO: 1, GET: 2, SET: 3, DUMP: 4, DESC: 5, PRESET: 8, NAMES: 10, TRACK: 27, SYNTH_GET: 82, SYNTH_PUT: 83, SYNTH_PRESET: 84, SYNTH_REC: 85, SYNTH_RPUT: 86, SYNTH_RESTORE: 87, SYNTH_RESET: 88 };
 const FG = { R1: 0, R2: 1, R3: 2, W1: 3, W2: 4, W3: 5, F2: 6, F3: 7, L1: 8, L2: 9, L3: 10, LN: 11, SW1: 12, SW2: 13, TUNE: 14, MMIX: 15, KBD: 16, GLID: 17, SIZE: 32 };
 const FS = { O1: 1, O2: 2, O3: 4, NZ: 8, PINK: 16, MOSC: 32, MFLT: 64 }, FT = { GLIDE: 1, SQR: 2 };
 /* track parameters (core.h; all but E0..E7 are fixed ids) and globals */
@@ -304,7 +304,7 @@ const v14 = (n) => { n = Math.max(-8192, Math.min(8191, Math.round(n))) + 8192; 
 const rv = (a, i) => (a[i] | (a[i + 1] << 7)) - 8192;
 const cstr = (a, i) => { let s = ""; while (i < a.length && a[i]) s += String.fromCharCode(a[i++]); return [s, i + 1]; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-/* the newest firmware this page knows: keep it equal to FMINI_VER_MAJ/MIN/PATCH in firmware/src/core.h (the device reports its own, tag 0x49) */
+/* the newest firmware this page knows: keep it equal to the firmware version in firmware/src/core.h (the device reports its own, tag 0x49) */
 const FW_LATEST = [2, 6, 8], FW_LATEST_TXT = "2.6.8";
 
 const dev = { access: null, inp: null, out: null, waiter: null, chain: Promise.resolve(), open: false };
@@ -332,7 +332,7 @@ function req(cmd, args = [], ms = 900) {
 
 /* ------------------------------------------------------------------ state --- */
 const S = {
-  pe0: 103, patch: new Array(FG.SIZE).fill(0), p: [], g: [], slot: 0, engine: 0, fmini: -1, desc: {},
+  pe0: 103, patch: new Array(FG.SIZE).fill(0), p: [], g: [], slot: 0, engine: 0, synth: -1, desc: {},
   names: [], canPatch: false, extras: false, oct: 0, page: 0,
 };
 const touch = { until: 0, dragging: 0 };
@@ -427,7 +427,7 @@ async function flush() {
   } catch (e) { pending.clear(); fail(e); }
   finally { flushing = false; touch.until = Date.now() + 400; }
 }
-function putPatch() { return () => req(CMD.FMINI_PUT, [0, 0, ...S.patch, ...(S.extras ? [S.oct + 4] : [])]); }
+function putPatch() { return () => req(CMD.SYNTH_PUT, [0, 0, ...S.patch, ...(S.extras ? [S.oct + 4] : [])]); }
 function setPar(id) { return () => req(CMD.SET, [0, id, ...v14(S.p[id])]); }
 function setGlb(id) { return () => req(CMD.SET, [1, id, ...v14(S.g[id])]); }
 function commit(c, v) {
@@ -596,7 +596,7 @@ async function connect() {
     let pick = all.find((x) => x.label === $("port").value);
     if (!pick || (!MATCH.test(pick.i.name) && m.length && !user)) pick = m[0] || pick;
     if (!m.length && all.length > 1 && !user) { $("port").hidden = false; msg(T("pick")); throw 0; }
-    /* the port picked in the list, alone; else the first FMini-1 port, then the others: the first one that answers
+    /* the port picked in the list, alone; else the first AURA Synth port, then the others: the first one that answers
      * (another device can come first, an FM-1 next to an SMK-37). The list shows the one that answered */
     const cands = user ? [pick] : [pick, ...m.filter((x) => x !== pick)];
     let first = null;
@@ -658,9 +658,9 @@ async function handshake() {
   /* protocol: after the engine names, NTRK, then tag 0x56 (version 1) and the protocol number, then CHAIN_ROWS */
   const proto = a[i + 1] === 0x56 && a[i + 2] === 1 ? a[i + 3] : 0;
   if (proto < 4) throw bad("oldfw");
-  S.fmini = eng.indexOf("FMINI");
-  if (S.fmini < 0) S.fmini = eng.indexOf("FMUG");          /* firmware up to 1.7.0 named the engine FMUG */
-  if (S.fmini < 0) throw bad("noedit");
+  S.synth = eng.indexOf("FMINI");
+  if (S.synth < 0) S.synth = eng.indexOf("FMUG");          /* firmware up to 1.7.0 named the engine FMUG */
+  if (S.synth < 0) throw bad("noedit");
   S.canPatch = a.length >= 6 && [3, 6].some((k) => a[a.length - k] === 0x47 && a[a.length - k + 1] === 1 && a[a.length - k + 2] === FG.SIZE);
   S.pCount = pCount; S.gCount = gCount;
   S.extras = S.canPatch && a.length >= 6 && a[a.length - 3] === 0x48 && a[a.length - 2] === 1 && a[a.length - 1] === 1;
@@ -685,7 +685,7 @@ async function handshake() {
   await pull(true);
 }
 async function readNames() {
-  const nm = await req(CMD.NAMES, [S.fmini]);
+  const nm = await req(CMD.NAMES, [S.synth]);
   S.names = []; { let j = 1; const n = nm[j] | nm[j + 1] << 7; j += 2; for (let k = 0; k < n; k++) { let s; [s, j] = cstr(nm, j); S.names.push(s); }
     const got = S.names.filter(Boolean).length;            /* (firmware up to 1.7.1 cut the reply at 664 bytes: about 72 of the 100 names) */
     if (got < n) msg(T("nonames", { n: got })); }
@@ -700,7 +700,7 @@ function fillPreset() {
 async function pull(force) {
   if (!dev.open) return;
   const d = await req(CMD.DUMP, [], 1500);
-  if (d[0] !== S.fmini) { if (force) throw bad("noeng"); return; }
+  if (d[0] !== S.synth) { if (force) throw bad("noeng"); return; }
   S.engine = d[0]; S.preset = d[1];
   const pc = S.pCount, gc = S.gCount;
   S.p = []; S.g = [];
@@ -709,7 +709,7 @@ async function pull(force) {
   S.slot = S.p[S.pe0 + 7];
   if (S.slot < S.names.length && !pending.size) cur = S.slot;
   if (S.canPatch) {
-    const r = await req(CMD.FMINI_GET, [0, 0]);
+    const r = await req(CMD.SYNTH_GET, [0, 0]);
     if (r[2] === 0) { S.patch = r.slice(3, 3 + FG.SIZE); if (S.extras && r.length > 37) S.oct = r[37] - 4; }   /* (protocol 3: the SLOT is two bytes, r[35..36]) */
   }
   if (force) abReset();
@@ -730,7 +730,7 @@ let cur = 0;                                   /* the patch the page last asked 
 async function loadPreset(k) {
   if (!(k >= 0 && k < S.names.length)) return;
   cur = k; touch.until = Date.now() + 800;
-  try { await req(CMD.PRESET, [S.fmini, k & 127, k >> 7], 1500); await sleep(60); await pull(true); } catch (e) { fail(e); }
+  try { await req(CMD.PRESET, [S.synth, k & 127, k >> 7], 1500); await sleep(60); await pull(true); } catch (e) { fail(e); }
 }
 $("preset").addEventListener("change", (e) => loadPreset(+e.target.value));
 $("prev").addEventListener("click", () => loadPreset((cur + S.names.length - 1) % S.names.length));
@@ -761,7 +761,7 @@ function applySnap(sn) {                                  /* what differs goes t
   refreshAll();
 }
 /* the whole sound as a file object: the patch and every track parameter (kept by P_COUNT: the last 8 are E1..E8, as in user presets) */
-function soundObject(name, patch, p, g, oct) { return { fmini1: 1, name: name || "", patch: patch.slice(), p: p.slice(), g: g || {}, oct: oct || 0 }; }
+function soundObject(name, patch, p, g, oct) { return { aura1: 1, name: name || "", patch: patch.slice(), p: p.slice(), g: g || {}, oct: oct || 0 }; }
 function currentSound(name) { const g = {}; for (const i of editable().g) g[i] = S.g[i]; return soundObject(name, S.patch, S.p, g, S.oct); }
 function objectToSnap(o) {
   const sn = { patch: o.patch.map((x) => x & 127), oct: Math.max(-3, Math.min(3, o.oct | 0)), p: {}, g: o.g || {} };
@@ -777,13 +777,13 @@ function objectToSnap(o) {
   }
   return sn;
 }
-const validSound = (o) => o && o.fmini1 === 1 && Array.isArray(o.patch) && o.patch.length === FG.SIZE && (Array.isArray(o.p) || typeof o.params === "object");
+const validSound = (o) => o && (o.aura1 === 1 || o.fmini1 === 1) && Array.isArray(o.patch) && o.patch.length === FG.SIZE && (Array.isArray(o.p) || typeof o.params === "object");
 function download(obj, name) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: "application/json" })); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-const slug = (n) => (n || "fmini-sound").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "fmini-sound";
+const slug = (n) => (n || "aura-sound").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "aura-sound";
 const curName = () => (S.slot < S.names.length ? S.names[S.slot] : "") || "MY SOUND";
 
 $("save").addEventListener("click", () => { download(currentSound(curName()), slug(curName()) + ".json"); msg(T("saved")); });
@@ -792,7 +792,7 @@ $("file").addEventListener("change", async (e) => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {
     const o = JSON.parse(await f.text());
-    if (o.fmini1bkp === 1) { try { await restoreAll(o); } catch (err) { msg(T(err.code || "lost"), true); } return; }
+    if (o.aura1bkp === 1 || o.fmini1bkp === 1) { try { await restoreAll(o); } catch (err) { msg(T(err.code || "lost"), true); } return; }
     if (!validSound(o)) throw 0;
     if (!S.canPatch) throw 0;
     applySnap(objectToSnap(o)); msg(T("loaded"));
@@ -867,9 +867,9 @@ async function buildLib() {
   panel.append(g0, g1, g2);
 }
 const FACTORY_N = 200;                                 /* the factory presets: 000..199 */
-const FACTORY_NAMES = ["MINI LEAD", "MOOG BASS", "PLUCK ARP", "PAD SWELL", "SINE SOLO", "SPACE DRONE", "CS-80 BRASS", "LUSH STRINGS", "AURA ATMOS", "UFO", "EMERSON", "NUMAN", "HAMMER", "FIFTHS", "RAVE ARP", "ACID LEAD", "PULSE HERO", "TITAN", "FUZZ LEAD", "GROWL", "MOOG FLUTE", "G-FUNK", "MEGA LEAD", "BANKS", "OBOE", "SOLO VIOLIN", "DREAMER", "WHISTLE", "MELLOW PULSE", "SAX LEAD", "MINI BASS", "CHAMELEON", "SUB BASS", "WOBBLE BASS", "OCTAVE PUMP", "SEQ BASS", "REESE", "RUBBER", "FUZZ BASS", "WONDER BASS", "SOLINA", "WARM PAD", "JUNO PWM", "CHOIR", "SWEEP PAD", "ANGELS", "ECLIPSE", "PULSE PAD", "CELLOS", "AIR PAD", "MOOG BRASS", "JUMP BRASS", "TRUMPET", "FRENCH HORN", "BRASS STAB", "BRASS SWELL", "HORN RIFF", "TROMBONE", "FLUGEL", "FANFARE", "PLUCK SAW", "MARIMBA", "KALIMBA", "FUNK ARP", "NYLON", "STEELDRUM", "8-BIT ARP", "PIZZICATO", "POP PLUCK", "HARP", "CLAVINET", "PIPE ORGAN", "SYNTH PIANO", "HARPSICHORD", "VIBES", "WURLY", "TUBULAR", "MUSIC BOX", "ACCORDION", "FARFISA", "DARK DRONE", "STAR DUST", "ALIEN CHOIR", "GLASS HARP", "NORTHERN SKY", "PULSAR", "IRON DRONE", "GHOST SEQ", "HORROR", "SINGING BOWL", "JET SWEEP", "THUNDER", "WIND", "SIREN", "TELEPHONE", "POWER UP", "LASER ZAP", "HELICOPTER", "ROBOT", "CALM SEA", "SUNRISE", "NIGHT SWIM", "GLASS ARP", "I FEEL ARP", "VELVET EP", "TIN WHISTLE", "BRASS RISE", "STACCATO", "MONO SYNC", "SOUL KEYS", "OVERDRIVE", "MACHINE", "SAW WALL", "STRIKE", "BIG HOOK", "ANGRY BUZZ", "CRUNCH", "CONTROL", "SIREN LEAD", "MOSQUITO", "MELLOW MAN", "FLUTE SOFT", "HONEY LEAD", "MOONLIGHT", "SOFT CLAR", "VOICE OOH", "WARM SQR", "SILK PAD LD", "BELL LEAD", "DREAM FLUTE", "SUB SINE", "ROUND 808", "RUBBER SUB", "OCTAVE PLK", "WOBBLE", "STEP BASS", "REED BASS", "TUBE BASS", "DOUBLE SAW", "PLUCK BASS", "VELVET PAD", "AURORA", "MIST STR", "SWELL PAD", "OBOE PAD", "CHOIR SOFT", "HEAVEN", "GLOW PAD", "MIDNIGHT ST", "BREATHE", "BIG BRASS", "MUTE TRP", "SAX BRASS", "STAB 2", "HORN SECT", "SYNTH HORN", "POWER BRS", "MUTED HRN", "OCT BRASS", "BRASS DRONE", "HARP 2", "KOTO", "MARIMBA 2", "CLAV FUNK", "STEEL PLUCK", "ACOUSTIC", "TICK PLK", "BANJO", "PLUCK ARP 2", "CHIME BOX", "CLAV SOFT", "WURLI 2", "HARPSI 2", "DRAWBAR", "E.PIANO", "ELEC PIANO", "MELLOTRON", "MALLET KEY", "CHORUS EP", "HAMMOND", "DEEP SWELL 2", "GHOST CHOIR", "PULSE DRONE", "OCEAN", "STARFIELD", "MOTHER", "FOG BELLS", "MACHINE HUM", "VOID", "TIDAL", "RISER", "IMPACT", "RAYGUN", "STATIC", "CARPET", "SPACESHIP", "BEEP BOOP", "GLITCH FX", "TAPE STOP", "SUB DROP"];   /* the 200 factory names, in slot order (tools/fmini_bank.py; regenerate when the bank changes) */
+const FACTORY_NAMES = ["MINI LEAD", "MOOG BASS", "PLUCK ARP", "PAD SWELL", "SINE SOLO", "SPACE DRONE", "CS-80 BRASS", "LUSH STRINGS", "AURA ATMOS", "UFO", "EMERSON", "NUMAN", "HAMMER", "FIFTHS", "RAVE ARP", "ACID LEAD", "PULSE HERO", "TITAN", "FUZZ LEAD", "GROWL", "MOOG FLUTE", "G-FUNK", "MEGA LEAD", "BANKS", "OBOE", "SOLO VIOLIN", "DREAMER", "WHISTLE", "MELLOW PULSE", "SAX LEAD", "MINI BASS", "CHAMELEON", "SUB BASS", "WOBBLE BASS", "OCTAVE PUMP", "SEQ BASS", "REESE", "RUBBER", "FUZZ BASS", "WONDER BASS", "SOLINA", "WARM PAD", "JUNO PWM", "CHOIR", "SWEEP PAD", "ANGELS", "ECLIPSE", "PULSE PAD", "CELLOS", "AIR PAD", "MOOG BRASS", "JUMP BRASS", "TRUMPET", "FRENCH HORN", "BRASS STAB", "BRASS SWELL", "HORN RIFF", "TROMBONE", "FLUGEL", "FANFARE", "PLUCK SAW", "MARIMBA", "KALIMBA", "FUNK ARP", "NYLON", "STEELDRUM", "8-BIT ARP", "PIZZICATO", "POP PLUCK", "HARP", "CLAVINET", "PIPE ORGAN", "SYNTH PIANO", "HARPSICHORD", "VIBES", "WURLY", "TUBULAR", "MUSIC BOX", "ACCORDION", "FARFISA", "DARK DRONE", "STAR DUST", "ALIEN CHOIR", "GLASS HARP", "NORTHERN SKY", "PULSAR", "IRON DRONE", "GHOST SEQ", "HORROR", "SINGING BOWL", "JET SWEEP", "THUNDER", "WIND", "SIREN", "TELEPHONE", "POWER UP", "LASER ZAP", "HELICOPTER", "ROBOT", "CALM SEA", "SUNRISE", "NIGHT SWIM", "GLASS ARP", "I FEEL ARP", "VELVET EP", "TIN WHISTLE", "BRASS RISE", "STACCATO", "MONO SYNC", "SOUL KEYS", "OVERDRIVE", "MACHINE", "SAW WALL", "STRIKE", "BIG HOOK", "ANGRY BUZZ", "CRUNCH", "CONTROL", "SIREN LEAD", "MOSQUITO", "MELLOW MAN", "FLUTE SOFT", "HONEY LEAD", "MOONLIGHT", "SOFT CLAR", "VOICE OOH", "WARM SQR", "SILK PAD LD", "BELL LEAD", "DREAM FLUTE", "SUB SINE", "ROUND 808", "RUBBER SUB", "OCTAVE PLK", "WOBBLE", "STEP BASS", "REED BASS", "TUBE BASS", "DOUBLE SAW", "PLUCK BASS", "VELVET PAD", "AURORA", "MIST STR", "SWELL PAD", "OBOE PAD", "CHOIR SOFT", "HEAVEN", "GLOW PAD", "MIDNIGHT ST", "BREATHE", "BIG BRASS", "MUTE TRP", "SAX BRASS", "STAB 2", "HORN SECT", "SYNTH HORN", "POWER BRS", "MUTED HRN", "OCT BRASS", "BRASS DRONE", "HARP 2", "KOTO", "MARIMBA 2", "CLAV FUNK", "STEEL PLUCK", "ACOUSTIC", "TICK PLK", "BANJO", "PLUCK ARP 2", "CHIME BOX", "CLAV SOFT", "WURLI 2", "HARPSI 2", "DRAWBAR", "E.PIANO", "ELEC PIANO", "MELLOTRON", "MALLET KEY", "CHORUS EP", "HAMMOND", "DEEP SWELL 2", "GHOST CHOIR", "PULSE DRONE", "OCEAN", "STARFIELD", "MOTHER", "FOG BELLS", "MACHINE HUM", "VOID", "TIDAL", "RISER", "IMPACT", "RAYGUN", "STATIC", "CARPET", "SPACESHIP", "BEEP BOOP", "GLITCH FX", "TAPE STOP", "SUB DROP"];   /* the 200 factory names, in slot order (tools/aura_bank.py; regenerate when the bank changes) */
 async function fmReset(k) {
-  const r = await req(CMD.FMINI_RESET, [k & 127, k >> 7], 8000);
+  const r = await req(CMD.SYNTH_RESET, [k & 127, k >> 7], 8000);
   if (r[2] !== 0) throw bad("resetfail");
 }
 async function refreshPresets() {
@@ -881,23 +881,23 @@ async function askDevice(args, text) {
   let asked = false;
   try {
     await withBusy(T(waitKey()), async () => {
-      const r = await req(CMD.FMINI_RESTORE, args, 1500);
+      const r = await req(CMD.SYNTH_RESTORE, args, 1500);
       if (r[1] !== 0 || r[2] !== 1) throw bad("refused");
       asked = true;
       const t0 = Date.now();
       for (;;) {                                           /* YES (2), or NO / a silent 60 s (3) */
         await sleep(300);
-        const st = (await req(CMD.FMINI_RESTORE, [1], 1500))[2];
+        const st = (await req(CMD.SYNTH_RESTORE, [1], 1500))[2];
         if (st === 2) break;
         if (st !== 1 || Date.now() - t0 > 90000) throw bad("refused");
       }
       busy(text);
     });
   } catch (e) {
-    if (asked) { try { await req(CMD.FMINI_RESTORE, [2], 1500); } catch (_) { /* (the device ends the question on its own) */ } }
+    if (asked) { try { await req(CMD.SYNTH_RESTORE, [2], 1500); } catch (_) { /* (the device ends the question on its own) */ } }
     throw e;
   }
-  await req(CMD.FMINI_RESTORE, [2], 1500);
+  await req(CMD.SYNTH_RESTORE, [2], 1500);
 }
 async function resetOne(k) {
   if (!S.canPatch) return;
@@ -924,7 +924,7 @@ let oanchor = -1;                                      /* the slot a Shift+click
 let onames = {};                                       /* AURA: onames[slot] = its new name (only the NAME block of its record changes) */
 const ordChanged = () => !!ord && (ord.some((k, i) => k !== i) || Object.keys(onames).length > 0);
 const REN_OK = /^[A-Z0-9 -]{1,12}$/;                   /* the device's name characters (its SAVE dialog's), 1..12 */
-/* a record's blocks (fmini_rec.c: tag, length, data); null if torn */
+/* a record's blocks (the preset record: tag, length, data); null if torn */
 function recBlocks(rec) {
   const out = []; let i = 0;
   while (i < rec.length) { if (i + 2 > rec.length || i + 2 + rec[i + 1] > rec.length) return null; out.push([rec[i], rec.slice(i + 2, i + 2 + rec[i + 1])]); i += 2 + rec[i + 1]; }
@@ -1104,7 +1104,7 @@ async function saveOrder() {
 const hexOf = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 const bytesOf = (h) => Uint8Array.from(h.match(/../g) || [], (x) => parseInt(x, 16));
 async function fmRec(k) {
-  const r = await req(CMD.FMINI_REC, [k & 127, k >> 7], 3000);
+  const r = await req(CMD.SYNTH_REC, [k & 127, k >> 7], 3000);
   if (r[2] !== 0) throw bad("recfail");
   const n = r[3] | r[4] << 7, out = new Uint8Array(n);
   for (let i = 0; i < n; i++) out[i] = r[5 + 2 * i] | (r[6 + 2 * i] << 4);
@@ -1121,7 +1121,7 @@ async function backupAll() {
       }
       return out;
     });
-    download({ fmini1bkp: 1, protocol: 4, slots }, "aura-synth-backup.bkp");
+    download({ aura1bkp: 1, protocol: 4, slots }, "aura-synth-backup.bkp");
     msg(T("bakdone"));
   } catch (e) { msg(T(e.code || "lost"), true); }
 }
@@ -1139,13 +1139,13 @@ async function writeAll(recs, busyText) {
   let asked = false;
   try {
     await withBusy(T(waitKey()), async () => {
-      const r = await req(CMD.FMINI_RESTORE, [0], 1500);
+      const r = await req(CMD.SYNTH_RESTORE, [0], 1500);
       if (r[1] !== 0 || r[2] !== 1) throw bad("refused");
       asked = true;
       const t0 = Date.now();
       for (;;) {                                           /* the device answers: YES (2), or NO / a silent 60 s (3) */
         await sleep(300);
-        const st = (await req(CMD.FMINI_RESTORE, [1], 1500))[2];
+        const st = (await req(CMD.SYNTH_RESTORE, [1], 1500))[2];
         if (st === 2) break;
         if (st !== 1 || Date.now() - t0 > 90000) throw bad("refused");
       }
@@ -1153,16 +1153,16 @@ async function writeAll(recs, busyText) {
       for (let k = 0; k < 200; k++) {
         const rec = recs[k], a = [k & 127, k >> 7, rec.length & 127, rec.length >> 7];
         for (const b of rec) a.push(b & 15, b >> 4);
-        const w = await req(CMD.FMINI_RPUT, a, 8000);
+        const w = await req(CMD.SYNTH_RPUT, a, 8000);
         if (w[2] !== 0) throw bad("restfail");
         if (k % 20 === 19) busy(busyText + " " + (k + 1) + "/200");
       }
     });
   } catch (e) {
-    if (asked) { try { await req(CMD.FMINI_RESTORE, [2], 1500); } catch (_) { /* (the device ends the question on its own) */ } }
+    if (asked) { try { await req(CMD.SYNTH_RESTORE, [2], 1500); } catch (_) { /* (the device ends the question on its own) */ } }
     throw e;
   }
-  await req(CMD.FMINI_RESTORE, [2], 1500);
+  await req(CMD.SYNTH_RESTORE, [2], 1500);
 }
 /* every text of the page in LANG: at the start and when PT / EN is pressed (the connection stays) */
 function applyLang() {
@@ -1176,11 +1176,11 @@ function applyLang() {
 }
 $("lang").addEventListener("click", () => {
   LANG = LANG === "pt" ? "en" : "pt";
-  try { localStorage.setItem("fmini-lang", LANG); } catch (_) { /* (no storage) */ }
+  try { localStorage.setItem("aura-lang", LANG); } catch (_) { /* (no storage) */ }
   applyLang();
 });
 applyLang();
-window.__fmini = { S, req, connect, commit, PAGES, pull, ab, waitText: () => T(waitKey()) };   /* (the tests drive the page through this) */
+window.__aura = { S, req, connect, commit, PAGES, pull, ab, waitText: () => T(waitKey()) };   /* (the tests drive the page through this) */
 </script>
 </body>
 </html>
