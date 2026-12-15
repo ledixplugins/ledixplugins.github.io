@@ -3,3 +3,6 @@
 /aurapreampbass/* / 301
 /aurabass / 301
 /aurabass/* / 301
+# FIRMWARE (menu): por enquanto só o AURA Synth.
+/firmware /firmware/aura-synth/ 302
+/firmware/ /firmware/aura-synth/ 302
