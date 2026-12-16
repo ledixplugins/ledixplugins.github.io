@@ -1,4 +1,4 @@
-/* AURA Synth Bass — rolagem conceitual.
+/* AURA Synth — rolagem conceitual.
    Um único laço de rolagem (requestAnimationFrame) move a abertura, o zoom
    guiado pelo painel e a frase que acende palavra por palavra. */
 (function () {
@@ -240,7 +240,7 @@
     loading.hidden = false;
     demo = document.createElement("iframe");
     demo.src = DEMO_URL;
-    demo.title = "AURA Synth Bass, demonstração tocável";
+    demo.title = "AURA Synth, demonstração tocável";
     demo.allow = "autoplay; midi; bluetooth; fullscreen";
     demo.addEventListener("load", function () { clearTimeout(failTimer); loading.hidden = true; demo.classList.add("ready"); });
     failTimer = setTimeout(function () {
