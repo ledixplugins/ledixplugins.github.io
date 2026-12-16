@@ -1,4 +1,4 @@
-/* AURA Synth (firmware) — rolagem conceitual, igual à do AURA Pad.
+/* AURA Keys (firmware) — rolagem conceitual, igual à do AURA Pad.
    Um único laço de rolagem (requestAnimationFrame) move a abertura, o zoom
    e a frase que acende palavra por palavra. */
 (function () {

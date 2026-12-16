@@ -1,5 +1,5 @@
-/* AURA Synth (firmware): a foto do SMK-37 Pro "toca" sozinha. A tela (e a ampliação ao lado) mostra as páginas reais do
-   AURA Synth, o knob que mexe nelas acende, os pads mostram o preset (azul, o atual em branco) e as teclas tocam uma frase.
+/* AURA Keys (firmware): a foto do SMK-37 Pro "toca" sozinha. A tela (e a ampliação ao lado) mostra as páginas reais do
+   AURA Keys, o knob que mexe nelas acende, os pads mostram o preset (azul, o atual em branco) e as teclas tocam uma frase.
    Sem JavaScript, ou com movimento reduzido, fica parado na tela de abertura. © 2026 Ledix Plugins. */
 (function () {
   "use strict";
@@ -42,7 +42,7 @@
   }
 
   var steps = [
-    function () { show("img/tela-abertura.webp"); say("Liga o teclado: AURA Synth"); },
+    function () { show("img/tela-abertura.webp"); say("Liga o teclado: AURA Keys"); },
     function () { show("img/tela-osc-sb.webp"); press("kb-bl"); say("SCALE · os três osciladores"); knob(2); },
     function () { show("img/tela-filt-sb.webp"); say("K8 · cutoff do filtro, direto"); knob(8); },
     function () { show("img/tela-fenv-sb.webp"); say("CHORD · os contornos"); knob(3); },

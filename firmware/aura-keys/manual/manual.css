@@ -1,4 +1,4 @@
-/* Manual do firmware AURA Synth (SMK-37 Pro) — mesmo padrão visual da página do produto (tokens em /assets/vitrine.css) */
+/* Manual do firmware AURA Keys (SMK-37 Pro) — mesmo padrão visual da página do produto (tokens em /assets/vitrine.css) */
 :root{--line:rgba(242,237,230,.1);--ink2:var(--text-muted);--amber:var(--amber-500);--amber2:var(--amber-300)}
 .btn-secondary{background:var(--bg-raised);color:var(--text-primary);box-shadow:inset 0 1px 0 rgba(242,237,230,.08)}.btn-secondary:hover{background:#2e2a26}
 .mw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:112px var(--gutter) var(--s-700)}

@@ -503,7 +503,7 @@ h1, h2, h3, h4, .statement-text, .intro-sub, .hero-sub { text-wrap: balance; }
 p, dd, li { text-wrap: pretty; }
 .ln { display: inline-block; max-width: 100%; }
 
-/* ---------- Firmware AURA Synth: telas, passos de instalação ---------- */
+/* ---------- Firmware AURA Keys: telas, passos de instalação ---------- */
 .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-200); margin-top: var(--s-400); }
 @media (min-width: 768px) { .screens { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .screens figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s-75); }
@@ -516,7 +516,7 @@ p, dd, li { text-wrap: pretty; }
 .steps h3 { margin: 0 0 var(--s-75); }
 .steps p { margin: 0; }
 
-/* ---------- A foto do SMK-37 Pro com o AURA Synth (kbd.js): a tela ampliada e o que acende por cima da foto ---------- */
+/* ---------- A foto do SMK-37 Pro com o AURA Keys (kbd.js): a tela ampliada e o que acende por cima da foto ---------- */
 .intro-device .kbd { display: block; width: 100%; height: auto; transform-origin: 50% 0; overflow: visible;
   filter: drop-shadow(0 40px 50px rgba(8,6,4,.7)); }
 .kbd .kb-kr { fill: none; stroke: #f5a524; stroke-width: 3; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 0 6px rgba(245,165,36,.9)); }

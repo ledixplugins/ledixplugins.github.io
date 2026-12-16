@@ -1,21 +1,21 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual do AURA Synth · firmware para o SMK-37 Pro</title>
-<meta name="description" content="Manual completo do firmware AURA Synth para o M-Vave SMK-37 Pro: instalação, painel, as sete páginas do som, efeitos, presets, arpejador, sequenciador, MIDI, modo MIDI ONLY e editor.">
+<title>Manual do AURA Keys · firmware para o SMK-37 Pro</title>
+<meta name="description" content="Manual completo do firmware AURA Keys para o M-Vave SMK-37 Pro: instalação, painel, as sete páginas do som, efeitos, presets, arpejador, sequenciador, MIDI, modo MIDI ONLY e editor.">
 <link rel="icon" href="/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6"><meta name="theme-color" content="#0E0D0C"><link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="canonical" href="https://ledixplugins.com.br/firmware/aura-synth/manual/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://ledixplugins.com.br/firmware/aura-synth/manual/"><meta property="og:title" content="Manual do AURA Synth · firmware para o SMK-37 Pro"><meta property="og:description" content="Tudo sobre o AURA Synth no SMK-37 Pro: do primeiro som ao palco."><meta property="og:image" content="https://ledixplugins.com.br/assets/aurasynth-firmware-card.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://ledixplugins.com.br/firmware/aura-keys/manual/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ledixplugins.com.br/firmware/aura-keys/manual/"><meta property="og:title" content="Manual do AURA Keys · firmware para o SMK-37 Pro"><meta property="og:description" content="Tudo sobre o AURA Keys no SMK-37 Pro: do primeiro som ao palco."><meta property="og:image" content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR">
 <link rel="stylesheet" href="/assets/vitrine.css?v=7"><link rel="stylesheet" href="manual.css?v=1"><script defer src="/assets/stats.js?v=2"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Manual do AURA Synth (firmware para o M-Vave SMK-37 Pro)","inLanguage":"pt-BR","about":{"@type":"SoftwareApplication","name":"AURA Synth (firmware para o SMK-37 Pro)","softwareVersion":"2.6.8"},"author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Manual do AURA Keys (firmware para o M-Vave SMK-37 Pro)","inLanguage":"pt-BR","about":{"@type":"SoftwareApplication","name":"AURA Keys (firmware para o SMK-37 Pro)","softwareVersion":"2.6.8"},"author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"}}</script>
 </head><body><a class="skip" href="#main">Pular para o conteúdo</a>
 
 <nav class="nav" aria-label="Principal">
   <a class="nav-brand" href="/" aria-label="Ledix Plugins, todos os plugins"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>
   <ul class="nav-links title-4">
-    <li><a href="/firmware/aura-synth/">AURA Synth</a></li>
-    <li><a href="/firmware/aura-synth/instalador/">Instalador</a></li>
-    <li><a href="/firmware/aura-synth/editor/">Editor</a></li>
+    <li><a href="/firmware/aura-keys/">AURA Keys</a></li>
+    <li><a href="/firmware/aura-keys/instalador/">Instalador</a></li>
+    <li><a href="/firmware/aura-keys/editor/">Editor</a></li>
   </ul>
-  <a class="btn btn-primary button-sm" href="/firmware/aura-synth/#instalar">Instalar grátis</a>
+  <a class="btn btn-primary button-sm" href="/firmware/aura-keys/#instalar">Instalar grátis</a>
 </nav>
 
 <div class="mw"><aside class="side"><details class="toc" id="toc"><summary class="lcd caption-4 kicker">Índice do manual</summary>
@@ -46,12 +46,12 @@
 <a href="#problemas">25 · Solução de problemas</a>
 <a href="#glossario">26 · Glossário</a>
 </details></aside>
-<main class="mc" id="main"><p class="lcd caption-4 kicker">Manual · firmware 2.6.8</p><h1>Manual do AURA Synth</h1><p class="tgl">O SMK-37 Pro como um sintetizador de verdade. Do primeiro som ao palco.</p>
-<div class="top-actions"><a class="btn btn-primary button-sm" href="/firmware/aura-synth/#instalar">Instalar o firmware</a><a class="btn btn-secondary button-sm" href="/firmware/aura-synth/editor/">Abrir o editor</a></div>
+<main class="mc" id="main"><p class="lcd caption-4 kicker">Manual · firmware 2.6.8</p><h1>Manual do AURA Keys</h1><p class="tgl">O SMK-37 Pro como um sintetizador de verdade. Do primeiro som ao palco.</p>
+<div class="top-actions"><a class="btn btn-primary button-sm" href="/firmware/aura-keys/#instalar">Instalar o firmware</a><a class="btn btn-secondary button-sm" href="/firmware/aura-keys/editor/">Abrir o editor</a></div>
 
 <section class="wp"><h2 id="bem-vindo">1 · Bem-vindo</h2>
-<figure><img src="../img/smk37-pro.webp" width="952" height="388" alt="O teclado M-Vave SMK-37 Pro visto de cima"><figcaption>O M-Vave SMK-37 Pro. Com o AURA Synth, o som sai do próprio teclado.</figcaption></figure>
-<p>O <b>AURA Synth</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>200 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
+<figure><img src="../img/smk37-pro.webp" width="952" height="388" alt="O teclado M-Vave SMK-37 Pro visto de cima"><figcaption>O M-Vave SMK-37 Pro. Com o AURA Keys, o som sai do próprio teclado.</figcaption></figure>
+<p>O <b>AURA Keys</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>200 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
 <div class="quick">
 <div><b>200 presets</b>De 000 a 199, começando pelos baixos para tocar ao vivo.</div>
 <div><b>3 osciladores</b>Sete formas de onda, seis faixas de oitava e ruído branco ou rosa.</div>
@@ -63,24 +63,24 @@
 <div><b>Editor</b>Edite, faça backup, mude a ordem e o nome dos presets pelo computador.</div>
 </div>
 <h3>O que você precisa</h3>
-<ul><li>Um <b>M-Vave SMK-37 Pro</b>. O AURA Synth não serve para o SMK-37 Elite, o MKE-P37 nem o FM-1: o instalador confere o modelo antes de gravar.</li>
+<ul><li>Um <b>M-Vave SMK-37 Pro</b>. O AURA Keys não serve para o SMK-37 Elite, o MKE-P37 nem o FM-1: o instalador confere o modelo antes de gravar.</li>
 <li>Para instalar e para usar o editor: um <b>computador</b> com o <b>Google Chrome</b> ou o <b>Microsoft Edge</b> e um <b>cabo USB de dados</b>.</li>
 <li>Para tocar: fones ou uma caixa de som na saída de áudio do teclado.</li></ul>
-<div class="tip">O AURA Synth é software livre (licença GPL-3.0). O código-fonte está aberto em <a href="https://github.com/ledixplugins/Synth/tree/comercial/aura-synth-smk37" target="_blank" rel="noopener">github.com/ledixplugins/Synth</a>.</div>
+<div class="tip">O AURA Keys é software livre (licença GPL-3.0). O código-fonte está aberto em <a href="https://github.com/ledixplugins/Synth/tree/comercial/aura-synth-smk37" target="_blank" rel="noopener">github.com/ledixplugins/Synth</a>.</div>
 </section>
 
 <section class="wp"><h2 id="instalar">2 · Instalação</h2>
-<ol class="steps"><li><b>Prepare.</b> Num computador, abra a <a href="/firmware/aura-synth/#instalar">página do AURA Synth</a> no Chrome ou no Edge. Ligue o SMK-37 Pro pelo cabo USB de dados (o Bluetooth não instala). Feche programas que usam a porta MIDI: DAWs, o atualizador da M-Vave e outras abas do editor.</li>
+<ol class="steps"><li><b>Prepare.</b> Num computador, abra a <a href="/firmware/aura-keys/#instalar">página do AURA Keys</a> no Chrome ou no Edge. Ligue o SMK-37 Pro pelo cabo USB de dados (o Bluetooth não instala). Feche programas que usam a porta MIDI: DAWs, o atualizador da M-Vave e outras abas do editor.</li>
 <li><b>Abra o instalador</b> e toque em <b>Conectar</b>. Escolha o SMK-37 Pro na lista do navegador e permita o acesso MIDI.</li>
 <li><b>Instale.</b> Aperte <b>Instalar</b>. Leva uns 2 minutos. Não tire o cabo e não feche a página até aparecer <b>Pronto</b>.</li>
-<li><b>Toque.</b> O teclado reinicia com a abertura do AURA Synth e já toca o preset 000.</li></ol>
-<div class="tip warn">Na primeira vez que o AURA Synth liga, os ajustes do firmware de fábrica são apagados. Ao instalar uma versão com outra lista de presets de fábrica, os presets salvos no teclado também são substituídos. Antes de atualizar, faça o backup pelo editor (capítulo 22).</div>
+<li><b>Toque.</b> O teclado reinicia com a abertura do AURA Keys e já toca o preset 000.</li></ol>
+<div class="tip warn">Na primeira vez que o AURA Keys liga, os ajustes do firmware de fábrica são apagados. Ao instalar uma versão com outra lista de presets de fábrica, os presets salvos no teclado também são substituídos. Antes de atualizar, faça o backup pelo editor (capítulo 22).</div>
 <h3>Voltar ao firmware de fábrica</h3>
-<p>Use o atualizador oficial da M-Vave com o arquivo do SMK-37 Pro, baixado do site da M-Vave. O AURA Synth mantém o nome do modelo, então o atualizador aceita o arquivo de fábrica normalmente.</p>
+<p>Use o atualizador oficial da M-Vave com o arquivo do SMK-37 Pro, baixado do site da M-Vave. O AURA Keys mantém o nome do modelo, então o atualizador aceita o arquivo de fábrica normalmente.</p>
 <h3>Se a instalação for interrompida</h3>
 <p>Segure <span class="kbd">OCTAVE −</span> enquanto liga o teclado: ele abre o modo de resgate por USB. No instalador, use o botão <b>Terminar instalação interrompida</b>.</p>
 <h3>Calibrar os botões e knobs</h3>
-<p>Se algum botão ou knob responder no lugar errado, segure <span class="kbd">OCTAVE −</span> e <span class="kbd">OCTAVE +</span> juntos ao ligar o teclado. A tela pede cada botão e cada knob pelo nome impresso (o botão EFX é pedido como FX), e o AURA Synth aprende o mapa de novo.</p>
+<p>Se algum botão ou knob responder no lugar errado, segure <span class="kbd">OCTAVE −</span> e <span class="kbd">OCTAVE +</span> juntos ao ligar o teclado. A tela pede cada botão e cada knob pelo nome impresso (o botão EFX é pedido como FX), e o AURA Keys aprende o mapa de novo.</p>
 </section>
 
 <section class="wp"><h2 id="primeiro-som">3 · O primeiro som</h2>
@@ -93,7 +93,7 @@
 </section>
 
 <section class="wp"><h2 id="painel">4 · O painel do SMK-37</h2>
-<svg viewBox="0 0 640 190" class="dg" role="img" aria-label="Os oito knobs do SMK-37 e a função de cada um no AURA Synth">
+<svg viewBox="0 0 640 190" class="dg" role="img" aria-label="Os oito knobs do SMK-37 e a função de cada um no AURA Keys">
 <g font-family="Arial" text-anchor="middle">
 <g fill="#26282c" stroke="#3a3d42" stroke-width="2"><circle cx="46" cy="58" r="26"/><circle cx="124" cy="58" r="26"/><circle cx="202" cy="58" r="26"/><circle cx="280" cy="58" r="26"/><circle cx="358" cy="58" r="26"/><circle cx="436" cy="58" r="26"/><circle cx="514" cy="58" r="26"/><circle cx="592" cy="58" r="26"/></g>
 <g stroke="#F5A524" stroke-width="4" stroke-linecap="round"><path d="M46 58V38M124 58V38M202 58V38M280 58V38M358 58V38M436 58V38M514 58V38M592 58V38"/></g>
@@ -104,7 +104,7 @@
 </g></svg>
 <p class="cap">Os oito knobs, da esquerda para a direita, como estão impressos no teclado.</p>
 <h3>Knobs</h3>
-<div class="tblw"><table><tr><th>Knob</th><th>Função no AURA Synth</th></tr>
+<div class="tblw"><table><tr><th>Knob</th><th>Função no AURA Keys</th></tr>
 <tr><td><span class="kbd">K1</span></td><td><b>Volume geral</b> (MASTER). A tela mostra o valor de 0 a 100 por um instante.</td></tr>
 <tr><td><span class="kbd">K2</span> a <span class="kbd">K5</span></td><td>Os <b>quatro knobs da página que está na tela</b>, na mesma ordem dos knobs desenhados. O botão <b>KNOB BANK</b> troca esse banco: página da tela (de fábrica) → FILTER → LFO → FX → página da tela. Fora do banco da tela, girar mostra a página do banco por 1 segundo.</td></tr>
 <tr><td><span class="kbd">K6</span></td><td><b>SELECT</b>: anda pelos controles da página (os 4 knobs e depois as chaves e formas de onda) e pelas linhas dos menus.</td></tr>
@@ -121,7 +121,7 @@
 <tr><td>Roda MOD</td><td>Vibrato: o LFO na afinação, até ±1 semitom com a roda no máximo.</td></tr>
 <tr><td>Teclas</td><td>As 37 teclas tocam com intensidade do toque (velocity). Se o VELOCITY SENS. do preset estiver em OFF, todas as notas soam no mesmo volume.</td></tr></table></div>
 <h3>Botões</h3>
-<div class="tblw"><table><tr><th>Botão</th><th>No AURA Synth</th></tr>
+<div class="tblw"><table><tr><th>Botão</th><th>No AURA Keys</th></tr>
 <tr><td>PATCH</td><td>Volta à página <b>FILT</b> e fecha as janelas abertas.</td></tr>
 <tr><td>PARA</td><td>Abre a página FILT. Apertado de novo na FILT, abre o <b>PRESET SETTINGS</b>. Na janela de tap tempo, é o botão de bater o tempo.</td></tr>
 <tr><td>SCALE</td><td>Abre a página <b>OSC</b>. De novo, a página <b>MIX</b>. Na janela do delay, bate o tempo.</td></tr>
@@ -306,7 +306,7 @@
 <tr><td>NOTE PRIORITY</td><td>No modo MONO, qual nota vale quando você segura mais de uma: LAST (a última, de fábrica), LOW (a mais grave) ou HIGH (a mais aguda).</td></tr>
 <tr><td>PEDAL POLARITY</td><td>NORMAL ou REVERSE. Se o pedal de sustain funcionar ao contrário (segura ao soltar), troque.</td></tr>
 <tr><td>FACTORY RESET</td><td>Volta os 200 presets aos de fábrica e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
-<tr><td>CREDITS</td><td>Os créditos do AURA Synth e a versão.</td></tr>
+<tr><td>CREDITS</td><td>Os créditos do AURA Keys e a versão.</td></tr>
 <tr><td>ABOUT</td><td>A tela de abertura com a versão instalada.</td></tr></table></div>
 <div class="cols2"><figure><img class="scr" src="img/factory-reset.webp" width="480" height="480" alt="Pergunta FACTORY RESET" loading="lazy"><figcaption>A pergunta do FACTORY RESET. NO vem escolhido.</figcaption></figure><figure><img class="scr" src="img/credits.webp" width="480" height="480" alt="Tela CREDITS" loading="lazy"><figcaption>CREDITS.</figcaption></figure></div>
 <div class="tip warn">O FACTORY RESET apaga todos os presets que você salvou. Faça um backup pelo editor antes.</div>
@@ -318,7 +318,7 @@
 <div class="tblw"><table><tr><th>Linha</th><th>Opções</th></tr>
 <tr><td>MIDI OUT</td><td>Para onde vai o MIDI: ALL (USB e TRS, de fábrica), USB ou TRS.</td></tr>
 <tr><td>MIDI OUT CH</td><td>O canal de saída das teclas, rodas, arpejo e sequência: 1 a 16 (1 de fábrica).</td></tr>
-<tr><td>MIDI IN CH</td><td>O canal que o AURA Synth escuta: ANY (todos, de fábrica) ou 1 a 16.</td></tr>
+<tr><td>MIDI IN CH</td><td>O canal que o AURA Keys escuta: ANY (todos, de fábrica) ou 1 a 16.</td></tr>
 <tr><td>MIDI IN CC</td><td>A lista de controles e o CC que cada um recebe. Na lista, envie um CC do seu controlador para aprender (MIDI LEARN) ou escolha o número com K7.</td></tr>
 <tr><td>MIDI CLOCK</td><td>OFF (andamento interno) ou USB (segue o clock do computador).</td></tr>
 <tr><td>MIDI IN MONITOR</td><td>As últimas mensagens que chegaram, para conferir a ligação.</td></tr>
@@ -327,7 +327,7 @@
 <div class="tblw"><table><tr><th>Controle</th><th>Mensagem</th></tr>
 <tr><td>37 teclas</td><td>Notas com velocity, no MIDI OUT CH, já com a oitava.</td></tr>
 <tr><td>16 pads</td><td>Notas 36 a 43 (fileira de baixo) e 44 a 51 (fileira de cima), no canal 10. Continuam escolhendo presets.</td></tr>
-<tr><td>K1 a K8</td><td>CC 102 a 109 no MIDI OUT CH, seja qual for a função no AURA Synth.</td></tr>
+<tr><td>K1 a K8</td><td>CC 102 a 109 no MIDI OUT CH, seja qual for a função no AURA Keys.</td></tr>
 <tr><td>Faders 1 a 4</td><td>CC 110 a 113 no MIDI OUT CH.</td></tr>
 <tr><td>Rodas</td><td>Pitch bend e CC 1 (modulação).</td></tr></table></div>
 <h3>O que o teclado recebe</h3>
@@ -336,7 +336,7 @@
 </section>
 
 <section class="wp"><h2 id="midi-only">21 · MIDI ONLY: só controlador</h2>
-<p>Com o <b>MIDI ONLY</b> ligado, o som interno do AURA Synth fica mudo e o SMK-37 vira só um <b>controlador MIDI USB</b>, para tocar sons do computador, do tablet ou de um app.</p>
+<p>Com o <b>MIDI ONLY</b> ligado, o som interno do AURA Keys fica mudo e o SMK-37 vira só um <b>controlador MIDI USB</b>, para tocar sons do computador, do tablet ou de um app.</p>
 <ol class="steps"><li>Ligue o SMK-37 ao computador ou ao tablet pelo cabo USB.</li>
 <li>Aperte <span class="kbd">GLOBE</span>, escolha <b>MIDI SETTINGS</b> com <span class="kbd">K6</span> e entre com <span class="kbd">K7</span>.</li>
 <li>Vá até <b>MIDI ONLY</b> e gire <span class="kbd">K7</span> para a direita: <b>ON</b>.</li>
@@ -346,7 +346,7 @@
 </section>
 
 <section class="wp"><h2 id="editor">22 · O editor no computador</h2>
-<p>O <a href="/firmware/aura-synth/editor/">editor do AURA Synth</a> abre no Chrome ou no Edge, com o teclado ligado pelo cabo USB. Toque em <b>Conectar</b> e escolha o SMK-37 Pro.</p>
+<p>O <a href="/firmware/aura-keys/editor/">editor do AURA Keys</a> abre no Chrome ou no Edge, com o teclado ligado pelo cabo USB. Toque em <b>Conectar</b> e escolha o SMK-37 Pro.</p>
 <div class="tblw"><table><tr><th>Recurso</th><th>O que faz</th></tr>
 <tr><td>Painel na tela</td><td>Todas as páginas do som com knobs na tela. Mexa enquanto toca no teclado.</td></tr>
 <tr><td>Salvar som / Abrir som</td><td>Guarda o som atual num arquivo e abre de volta, para trocar sons com outras pessoas.</td></tr>
@@ -408,7 +408,7 @@
 <tr><td>Preset</td><td>Um som salvo com todos os ajustes.</td></tr>
 <tr><td>Program Change</td><td>Mensagem MIDI que troca o preset.</td></tr>
 <tr><td>Velocity</td><td>A força do toque na tecla.</td></tr></table></div>
-<p class="cap">Firmware AURA Synth 2.6.8 para o M-Vave SMK-37 Pro. Software livre sob a licença GPL-3.0. M-Vave e SMK-37 são marcas dos seus donos; não há afiliação. As telas deste manual são do firmware e podem variar entre versões.</p>
+<p class="cap">Firmware AURA Keys 2.6.8 para o M-Vave SMK-37 Pro. Software livre sob a licença GPL-3.0. M-Vave e SMK-37 são marcas dos seus donos; não há afiliação. As telas deste manual são do firmware e podem variar entre versões.</p>
 </section>
 </main></div>
 <script>var L=[].slice.call(document.querySelectorAll('.side a')),H=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
@@ -416,7 +416,7 @@ addEventListener('scroll',function(){var y=scrollY+120,c=0;H.forEach(function(h,
 <footer class="footer">
   <div class="wrap footer-inner caption-4 muted">
     <a href="/">Todos os plugins</a>
-    <a href="/firmware/aura-synth/">AURA Synth (firmware)</a>
+    <a href="/firmware/aura-keys/">AURA Keys (firmware)</a>
     <a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
     <a href="https://www.instagram.com/ledixplugins/" target="_blank" rel="noopener">@ledixplugins</a>
     <p class="footer-legal">© 2026 Ledix Plugins, de Thiago R. Galvão. Firmware livre sob a licença GPL-3.0.<br>Nomes de outros fabricantes citados pertencem a seus donos; não há afiliação.</p>

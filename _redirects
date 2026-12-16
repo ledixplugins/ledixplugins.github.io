@@ -3,6 +3,10 @@
 /aurapreampbass/* / 301
 /aurabass / 301
 /aurabass/* / 301
-# FIRMWARE (menu): por enquanto só o AURA Synth.
-/firmware /firmware/aura-synth/ 302
-/firmware/ /firmware/aura-synth/ 302
+# FIRMWARE (menu): por enquanto só o AURA Keys.
+/firmware /firmware/aura-keys/ 302
+/firmware/ /firmware/aura-keys/ 302
+# O firmware se chamava AURA Synth: os endereços antigos levam ao AURA Keys.
+/firmware/aura-synth/aura-synth-2.6.8-smk37.fwsc /firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc 301
+/firmware/aura-synth /firmware/aura-keys/ 301
+/firmware/aura-synth/* /firmware/aura-keys/:splat 301
