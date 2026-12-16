@@ -9,7 +9,7 @@ QUEM="$1"; ANTES="$2"; DEPOIS="$3"
 # Tudo o que não estiver aqui é a área do Lednard (conta lednard-UI): o visual do site.
 area_thiago() {
   case "$1" in
-    synth/*|demo/*|aurasynthbass/AURA-Synth-Bass-Manual.pdf) return 0 ;;
+    synth/*|demo/*|aurasynth/AURA-Synth-Manual.pdf) return 0 ;;
     *) return 1 ;;
   esac
 }

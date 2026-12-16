@@ -10,3 +10,8 @@
 /firmware/aura-synth/aura-synth-2.6.8-smk37.fwsc /firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc 301
 /firmware/aura-synth /firmware/aura-keys/ 301
 /firmware/aura-synth/* /firmware/aura-keys/:splat 301
+# O AURA Synth Bass virou AURA Synth: os endereços antigos levam ao novo.
+/aurasynthbass/AURA-Synth-Bass-Manual.pdf /aurasynth/AURA-Synth-Manual.pdf 301
+/aurasynthbass /aurasynth/ 301
+/aurasynthbass/ /aurasynth/ 301
+/aurasynthbass/* /aurasynth/:splat 301
