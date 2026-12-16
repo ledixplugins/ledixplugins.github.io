@@ -51,9 +51,9 @@
 
 <section class="wp"><h2 id="bem-vindo">1 · Bem-vindo</h2>
 <figure><img src="../img/smk37-pro.webp" width="952" height="388" alt="O teclado M-Vave SMK-37 Pro visto de cima"><figcaption>O M-Vave SMK-37 Pro. Com o AURA Keys, o som sai do próprio teclado.</figcaption></figure>
-<p>O <b>AURA Keys</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>200 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
+<p>O <b>AURA Keys</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>28 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
 <div class="quick">
-<div><b>200 presets</b>De 000 a 199, começando pelos baixos para tocar ao vivo.</div>
+<div><b>28 presets</b>De 000 a 027, os baixos usados ao vivo. Os seus entram depois deles.</div>
 <div><b>3 osciladores</b>Sete formas de onda, seis faixas de oitava e ruído branco ou rosa.</div>
 <div><b>Filtro ladder</b>Passa-baixa de 24 dB/oitava, ênfase, contorno e modo passa-alta.</div>
 <div><b>Mono ou poly</b>Mono para baixos e solos, com glide. Poly com até 12 vozes.</div>
@@ -231,19 +231,16 @@
 </section>
 
 <section class="wp"><h2 id="presets">14 · Presets</h2>
-<p>São <b>200 presets</b>, de <b>000</b> a <b>199</b>. Todos podem ser trocados por um som seu: não há preset bloqueado.</p>
+<p>De fábrica são <b>28 presets</b>, de <b>000</b> a <b>027</b>. Todos podem ser trocados por um som seu: não há preset bloqueado.</p>
 <div class="tblw"><table><tr><th>Faixa</th><th>O que tem</th></tr>
-<tr><td>000 – 026</td><td><b>Baixos</b> para tocar ao vivo: sub-graves, baixos de sintetizador, com drive e com oitava.</td></tr>
-<tr><td>027 – 059</td><td>Vitrine e <b>leads</b>: solos fortes e suaves, arpejos, sopros e alguns baixos.</td></tr>
-<tr><td>060 – 079</td><td><b>Pads e cordas</b> e <b>metais</b>.</td></tr>
-<tr><td>080 – 099</td><td><b>Plucks</b> (cordas pinçadas, marimbas) e <b>teclas</b> (pianos elétricos, órgãos, cravos).</td></tr>
-<tr><td>100 – 119</td><td><b>Atmosferas</b>, drones e <b>efeitos</b>.</td></tr>
-<tr><td>120 – 148</td><td>Mais <b>leads</b>, do agressivo ao suave.</td></tr>
-<tr><td>149 – 199</td><td>Mais baixos, pads, metais, plucks, teclas e atmosferas.</td></tr></table></div>
+<tr><td>000 – 026</td><td><b>Baixos</b> para tocar ao vivo: sub-graves, baixos de sintetizador, um pad sub, com drive, com arpejo e com oitava.</td></tr>
+<tr><td>027</td><td>Um <b>lead</b>.</td></tr>
+<tr><td>028 em diante</td><td>Os <b>seus presets</b>: cada som novo que você salva entra no fim da lista (028, 029…), até 199.</td></tr></table></div>
+<p>A lista só tem presets de verdade: as setas e os pads passam só por eles, e do último volta ao 000. Lugares vazios não aparecem.</p>
 <h3>Trocar de preset</h3>
 <ul><li><span class="kbd">&lt;</span> e <span class="kbd">&gt;</span>: um a um ou, segurando, correndo pela lista (carrega ao soltar).</li>
 <li><b>16 pads</b>: os 16 presets da página atual. Para ir a outra página de 16, use as setas até ela.</li>
-<li><b>Program Change</b> por MIDI: o número do programa escolhe o preset. Com Bank Select (CC 0) em 1, soma 100: banco 1, programa 5 = preset 105.</li></ul>
+<li><b>Program Change</b> por MIDI: o número do programa escolhe o preset. Com Bank Select (CC 0) em 1, soma 100: banco 1, programa 5 = preset 105. Um número sem preset é ignorado.</li></ul>
 <p>Ao trocar de preset, a página aberta na tela continua a mesma, para você seguir mexendo no mesmo bloco.</p>
 <h3>Categorias</h3>
 <p>Cada preset tem uma categoria (BASS, LEAD, PAD, PLUCK, KEYS ou FX), usada pelo filtro de categorias do teclado. A categoria fica com a posição do preset.</p>
@@ -252,12 +249,12 @@
 <section class="wp"><h2 id="salvar">15 · Salvar um preset</h2>
 <div class="cols2"><figure><img class="scr" src="img/salvar.webp?v=3" width="480" height="480" alt="Janela SAVE PRESET" loading="lazy"><figcaption>Aperte BT: a janela SAVE PRESET.</figcaption></figure><figure><img class="scr" src="img/salvar-confirma.webp?v=3" width="480" height="480" alt="Pergunta OVERWRITE" loading="lazy"><figcaption>BT de novo: a confirmação.</figcaption></figure></div>
 <ol class="steps"><li>Ajuste o som e aperte <span class="kbd">BT</span>. A janela abre no lugar do preset que está tocando.</li>
-<li>Para gravar em outro lugar, gire o <span class="kbd">K8</span>, use <span class="kbd">&lt;</span> <span class="kbd">&gt;</span> ou toque um pad.</li>
+<li>Para gravar em outro lugar, gire o <span class="kbd">K8</span>, use <span class="kbd">&lt;</span> <span class="kbd">&gt;</span> ou toque um pad. Depois do último preset aparece o lugar <b>NEW</b>: é ali que um som novo entra na lista, sem apagar nenhum outro.</li>
 <li>O nome: <span class="kbd">K6</span> anda pelas letras e <span class="kbd">K7</span> troca a letra (espaço, A–Z, 0–9 e hífen, até 12 caracteres).</li>
-<li>Aperte <span class="kbd">BT</span>. A tela pergunta <b>OVERWRITE</b> e mostra o preset que será substituído. Gire o <span class="kbd">K7</span> até <b>YES</b> e aperte <span class="kbd">BT</span>. A tela confirma com SAVED.</li></ol>
+<li>Aperte <span class="kbd">BT</span>. No lugar <b>NEW</b> grava na hora. Num preset que já existe, a tela pergunta <b>OVERWRITE</b> e mostra o preset que será substituído: gire o <span class="kbd">K7</span> até <b>YES</b> e aperte <span class="kbd">BT</span>. A tela confirma com SAVED.</li></ol>
 <p>Qualquer botão de página (PATCH, PARA, SCALE, CHORD, NOTE REPEAT, EFX) cancela sem gravar. Na pergunta, NO volta para o nome.</p>
 <p>O preset salvo guarda tudo: osciladores, mixer, filtro, contornos, LFO, efeitos e seus ajustes, arpejador, oitava e o PRESET SETTINGS. A sequência do sequenciador não vai junto.</p>
-<div class="tip warn">Gravar substitui o preset que estava no lugar. Se ele for importante, faça um backup pelo editor antes.</div>
+<div class="tip warn">Gravar por cima substitui o preset que estava no lugar. Para guardar um som sem perder nenhum, use o lugar NEW. Se um preset for importante, faça um backup pelo editor antes.</div>
 </section>
 
 <section class="wp"><h2 id="arp">16 · Arpejador</h2>
@@ -305,7 +302,7 @@
 <tr><td>TRANSPOSE</td><td>Transpõe o teclado de −12 a +12 semitons. Bom para tocar num tom difícil com o desenho de um tom fácil.</td></tr>
 <tr><td>NOTE PRIORITY</td><td>No modo MONO, qual nota vale quando você segura mais de uma: LAST (a última, de fábrica), LOW (a mais grave) ou HIGH (a mais aguda).</td></tr>
 <tr><td>PEDAL POLARITY</td><td>NORMAL ou REVERSE. Se o pedal de sustain funcionar ao contrário (segura ao soltar), troque.</td></tr>
-<tr><td>FACTORY RESET</td><td>Volta os 200 presets aos de fábrica e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
+<tr><td>FACTORY RESET</td><td>Volta aos 28 presets de fábrica (apaga os que você criou) e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
 <tr><td>CREDITS</td><td>Os créditos do AURA Keys e a versão.</td></tr>
 <tr><td>ABOUT</td><td>A tela de abertura com a versão instalada.</td></tr></table></div>
 <div class="cols2"><figure><img class="scr" src="img/factory-reset.webp?v=3" width="480" height="480" alt="Pergunta FACTORY RESET" loading="lazy"><figcaption>A pergunta do FACTORY RESET. NO vem escolhido.</figcaption></figure><figure><img class="scr" src="img/credits.webp?v=3" width="480" height="480" alt="Tela CREDITS" loading="lazy"><figcaption>CREDITS.</figcaption></figure></div>
@@ -352,11 +349,11 @@
 <tr><td>Salvar som / Abrir som</td><td>Guarda o som atual num arquivo e abre de volta, para trocar sons com outras pessoas.</td></tr>
 <tr><td>A / B</td><td>Compara dois ajustes e copia um para o outro.</td></tr>
 <tr><td>Aleatorizar</td><td>Cria variações do som atual, com a quantidade de variação que você escolher.</td></tr>
-<tr><td>Fazer backup (.bkp)</td><td>Lê os 200 presets do teclado e salva num arquivo.</td></tr>
-<tr><td>Restaurar backup (.bkp)</td><td>Grava os 200 presets de um backup. O teclado pergunta antes: gire o <span class="kbd">K7</span> até YES e aperte <span class="kbd">BT</span>. Também dá para restaurar presets um a um.</td></tr>
-<tr><td>Alterar ordem</td><td>Arraste os presets para a nova posição. Para mover vários, clique no primeiro e Shift+clique no último. Salvar no dispositivo grava os 200 e confere um por um.</td></tr>
+<tr><td>Fazer backup (.bkp)</td><td>Lê todos os presets do teclado, os seus também, e salva num arquivo.</td></tr>
+<tr><td>Restaurar backup (.bkp)</td><td>Grava os presets de um backup. O teclado pergunta antes: gire o <span class="kbd">K7</span> até YES e aperte <span class="kbd">BT</span>. Também dá para restaurar presets um a um.</td></tr>
+<tr><td>Alterar ordem</td><td>Arraste os presets para a nova posição. Para mover vários, clique no primeiro e Shift+clique no último. Salvar no dispositivo grava todos e confere um por um.</td></tr>
 <tr><td>Renomear</td><td>Dentro de Alterar ordem, dê dois cliques num preset e digite o nome novo. Só o nome muda: o som, os ajustes e a categoria ficam iguais.</td></tr>
-<tr><td>Presets de fábrica</td><td>Restaura um preset, ou os 200, ao original de fábrica.</td></tr></table></div>
+<tr><td>Presets de fábrica</td><td>Restaura um preset, ou os 28, ao original de fábrica. Restaurar todos apaga os presets que você criou.</td></tr></table></div>
 <div class="tip">O editor muda o som que está tocando. Para guardar no teclado, use o <span class="kbd">BT</span> do próprio teclado (capítulo 15), ou grave pelo Alterar ordem / Restaurar.</div>
 </section>
 
