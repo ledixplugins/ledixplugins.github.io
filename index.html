@@ -14,21 +14,21 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className = "js";</script>
-<title>Ledix Plugins · sintetizador e pads para o louvor e qualquer palco</title>
-<meta name="description" content="Ferramentas de som para quem toca. AURA Synth: sintetizador para o culto, a banda e o estúdio. AURA Pad: pads infinitos, drum pads e setlist para o louvor. Windows e Mac, teste grátis por 15 dias.">
+<title>Ledix Plugins · AURA Keys, AURA Synth e AURA Pad para o louvor e qualquer palco</title>
+<meta name="description" content="Ferramentas de som para quem toca. AURA Keys: firmware grátis que transforma o teclado M-Vave SMK-37 Pro num sintetizador. AURA Synth: sintetizador para o culto, a banda e o estúdio. AURA Pad: pads infinitos, drum pads e setlist para o louvor. Windows e Mac, teste grátis por 15 dias.">
 <link rel="canonical" href="https://ledixplugins.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ledix Plugins">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://ledixplugins.com.br/">
 <meta property="og:title" content="Ledix Plugins · som feito para quem toca">
-<meta property="og:description" content="AURA Synth e AURA Pad para Windows e Mac. Teste grátis por 15 dias.">
+<meta property="og:description" content="AURA Keys, o firmware grátis que transforma o SMK-37 Pro num sintetizador, mais AURA Synth e AURA Pad para Windows e Mac.">
 <meta property="og:image" content="https://ledixplugins.com.br/assets/ledix-card.jpg?v=11"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ledix Plugins: AURA Synth e AURA Pad">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0D0C">
 <link rel="icon" href="assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="stylesheet" href="assets/vitrine.css?v=8">
+<link rel="stylesheet" href="assets/vitrine.css?v=10">
 <script defer src="/assets/stats.js?v=2"></script>
 </head>
 <body>
@@ -37,31 +37,54 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
 <nav class="nav" aria-label="Principal">
   <a class="nav-brand" href="#topo" aria-label="Ledix Plugins, voltar ao topo"><img src="assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>
   <ul class="nav-links title-4">
-    <li><a href="#plugins">Plugins</a></li>
+    <li><a class="nav-hl" href="/firmware/aura-keys/">AURA Keys</a></li>
     <li><a href="/aurasynth/">AURA Synth</a></li>
     <li><a href="/aurapad/">AURA Pad</a></li>
-    <li><a href="/firmware/aura-keys/">AURA Keys</a></li>
+    <li><a href="/auratone/">AURA Tone</a></li>
   </ul>
-  <a class="btn btn-primary button-sm" href="/aurasynth/#baixar">Baixar grátis</a>
+  <a class="btn btn-primary button-sm" href="/firmware/aura-keys/#instalar">Instalar AURA Keys</a>
 </nav>
 
 <main id="main">
 
-  <section class="hero" id="topo" aria-labelledby="hero-title">
+  <section class="hero hero-keys" id="topo" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="lcd caption-4 kicker">Ledix Plugins</p>
-      <h1 class="hero-title" id="hero-title">Som feito para<br>quem toca</h1>
-      <p class="hero-sub">Nascidos no louvor, prontos para qualquer palco. Sintetizador, pads e bateria para o culto, a banda e o estúdio. No Windows e no Mac, como programa ou plugin.</p>
+      <p class="lcd caption-4 kicker">Destaque · AURA Keys · firmware grátis</p>
+      <h1 class="hero-title" id="hero-title">Seu teclado vira<br>um sintetizador</h1>
+      <p class="hero-sub">O AURA Keys troca o firmware do M-Vave SMK-37 Pro: três osciladores, filtro ladder, 28 presets, arpejador e sequenciador dentro do teclado. Grátis, instalado pelo navegador.</p>
       <div class="actions">
-        <a class="btn btn-primary button-md" href="/aurasynth/">Conhecer o AURA Synth</a>
-        <a class="link button-md" href="/aurapad/">Conhecer o AURA Pad<span aria-hidden="true">›</span></a>
+        <a class="btn btn-primary button-md" href="/firmware/aura-keys/#instalar">Instalar grátis</a>
+        <a class="link button-md" href="/firmware/aura-keys/">Conhecer o AURA Keys<span aria-hidden="true">›</span></a>
       </div>
+      <a class="hero-device" href="/firmware/aura-keys/" tabindex="-1" aria-hidden="true">
+        <img src="firmware/aura-keys/img/smk37-pro.webp" width="952" height="388" alt="">
+      </a>
+      <p class="hero-more caption-4 muted">Também: <a href="/aurasynth/">AURA Synth</a> · <a href="/aurapad/">AURA Pad</a> · <a href="/auratone/">AURA Tone</a></p>
     </div>
   </section>
 
   <section class="catalog" id="plugins" aria-labelledby="plugins-title">
     <div class="wrap">
       <h2 class="heading-2 rv" id="plugins-title">Todos os plugins</h2>
+
+      <article class="feature feature-star rv">
+        <div class="feature-text">
+          <p class="lcd caption-4 kicker">Destaque · firmware para o SMK-37 Pro</p>
+          <h3 class="heading-3">AURA Keys</h3>
+          <p class="body-3 muted">Transforme o seu M-Vave SMK-37 Pro num sintetizador de verdade. Três osciladores, filtro ladder, 28 presets de fábrica, arpejador e sequenciador, direto no teclado, sem computador no palco.</p>
+          <ul class="chips lcd caption-4" aria-label="Formatos e sistemas">
+            <li>Grátis</li><li>No navegador</li><li>Windows</li><li>Mac</li>
+          </ul>
+          <p class="body-6 muted">Instala pelo Chrome ou Edge, pelo cabo USB. Sem cadastro.</p>
+          <div class="actions">
+            <a class="btn btn-primary button-md" href="/firmware/aura-keys/#instalar">Instalar grátis</a>
+            <a class="link button-md" href="/firmware/aura-keys/">Conhecer<span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <a class="feature-art" href="/firmware/aura-keys/" tabindex="-1" aria-hidden="true">
+          <img class="star-screen" src="firmware/aura-keys/img/tela-osc-sb.webp" width="480" height="480" loading="lazy" alt="">
+        </a>
+      </article>
 
       <article class="feature rv">
         <div class="feature-text">

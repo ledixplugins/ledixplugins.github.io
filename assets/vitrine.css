@@ -176,3 +176,16 @@ em { font-style: normal; color: var(--amber-500); }
 /* Quebras de linha equilibradas, sem palavra sozinha na última linha */
 h1, h2, h3, h4, .statement-text, .intro-sub, .hero-sub { text-wrap: balance; }
 p, dd, li { text-wrap: pretty; }
+
+/* AURA Keys em destaque */
+.nav-links a.nav-hl { color: var(--amber-500); font-weight: 600; }
+.hero-keys { padding-bottom: var(--s-600); }
+.hero-device { display: block; position: relative; max-width: 880px; margin: var(--s-500) auto 0; }
+.hero-device::before { content: ""; position: absolute; inset: -10% -6%; background: radial-gradient(closest-side, rgba(208,160,14,.22), transparent); pointer-events: none; }
+.hero-device img { position: relative; width: 100%; height: auto; border-radius: 10px; filter: drop-shadow(0 30px 50px rgba(0,0,0,.65)); }
+.hero-more { margin-top: var(--s-400); }
+.hero-more a { color: var(--text-muted); text-decoration: none; border-bottom: 1px solid rgba(242,237,230,.2); }
+.hero-more a:hover { color: var(--text-primary); }
+.feature-star { border-color: rgba(208,160,14,.45); box-shadow: 0 0 0 1px rgba(208,160,14,.12), 0 20px 60px rgba(208,160,14,.08); }
+@media (max-width: 767px) { .hero-keys { padding-top: 112px; } .hero-device { margin-top: var(--s-400); } }
+.feature-art .star-screen { width: min(100%, 340px); border-radius: 14px; border: 1px solid rgba(242,237,230,.12); }
