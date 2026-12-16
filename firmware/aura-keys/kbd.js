@@ -42,7 +42,7 @@
   }
 
   var steps = [
-    function () { show("img/tela-abertura.webp"); say("Liga o teclado: AURA Keys"); },
+    function () { show("img/tela-abertura.webp?v=2"); say("Liga o teclado: AURA Keys"); },
     function () { show("img/tela-osc-sb.webp"); press("kb-bl"); say("SCALE · os três osciladores"); knob(2); },
     function () { show("img/tela-filt-sb.webp"); say("K8 · cutoff do filtro, direto"); knob(8); },
     function () { show("img/tela-fenv-sb.webp"); say("CHORD · os contornos"); knob(3); },
