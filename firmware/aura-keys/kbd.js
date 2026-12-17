@@ -9,7 +9,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var cap = $("kbd-cap");
   var imgs = [svg.querySelector(".kb-s0"), svg.querySelector(".kb-s1")], zoom = [svg.querySelector(".kb-z0"), svg.querySelector(".kb-z1")], front = 0;
-  var preset = 32;                                   /* 032 SUB BASS, o preset das telas */
+  var preset = 0;                                    /* 000 WORSHIP SUB, o preset das telas */
   function pads() {
     for (var i = 0; i < 16; i++) { var p = $("kb-p" + i); p.classList.toggle("cur", i === preset % 16); }
   }
