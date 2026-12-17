@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className = "js";</script>
+<title>Apoie · Ledix Plugins</title>
+<meta name="description" content="Os plugins da Ledix Plugins são grátis. Se eles ajudam o seu som, você pode apoiar com o valor que quiser, ou nada.">
+<link rel="canonical" href="https://ledixplugins.com.br/apoiar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledix Plugins">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ledixplugins.com.br/apoiar/">
+<meta property="og:title" content="Apoie a Ledix Plugins">
+<meta property="og:description" content="Os plugins são grátis. Apoie com o valor que quiser, ou nada.">
+<meta property="og:image" content="https://ledixplugins.com.br/assets/ledix-card.jpg?v=11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0D0C">
+<link rel="icon" href="/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6">
+<link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
+<link rel="stylesheet" href="/assets/vitrine.css?v=11">
+<script defer src="/assets/stats.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<nav class="nav" aria-label="Principal">
+  <a class="nav-brand" href="/" aria-label="Ledix Plugins, voltar ao topo"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>
+  <ul class="nav-links title-4">
+    <li><a class="nav-hl" href="/firmware/aura-keys/">AURA Keys</a></li>
+    <li><a href="/aurasynth/">AURA Synth</a></li>
+    <li><a href="/aurapad/">AURA Pad</a></li>
+    <li><a href="/auratone/">AURA Tone</a></li>
+  </ul>
+  <a class="btn btn-primary button-sm" href="/firmware/aura-keys/#instalar">Instalar AURA Keys</a>
+</nav>
+
+<main id="main">
+  <section class="hero apoio" id="topo" aria-labelledby="apoio-title">
+    <div class="wrap">
+      <p class="lcd caption-4 kicker">Apoie</p>
+      <h1 class="hero-title" id="apoio-title">Grátis para você.<br>Apoie se quiser</h1>
+      <p class="hero-sub">O AURA Keys, o AURA Synth, o AURA Pad e o AURA Tone são gratuitos, com todos os recursos liberados. Se eles ajudam o seu som, o seu culto ou a sua banda, você pode contribuir com o valor que achar justo. Ou nada: está tudo bem.</p>
+      <div class="actions">
+        <a class="btn btn-primary button-md" id="apoio-btn" href="#como" aria-describedby="apoio-nota">Apoie com o valor que quiser</a>
+      </div>
+      <p class="caption-4 muted apoio-nota" id="apoio-nota" hidden>Em breve. Estamos escolhendo a melhor forma de receber o seu apoio.</p>
+    </div>
+  </section>
+
+  <section class="wrap worship" id="como" aria-labelledby="como-title">
+    <h2 class="heading-2 rv" id="como-title">Para onde vai o seu apoio</h2>
+    <div class="points">
+      <div class="point rv"><h3 class="title-1">Mais plugins</h3><p class="body-6 muted">Novos sons, melhorias e ferramentas para quem toca, sempre gratuitos.</p></div>
+      <div class="point rv"><h3 class="title-1">Manutenção</h3><p class="body-6 muted">Correções, novas versões para Windows e Mac e suporte para quem usa.</p></div>
+      <div class="point rv"><h3 class="title-1">Sem obrigação</h3><p class="body-6 muted">Você escolhe o valor, uma vez ou quando quiser. Nada fica bloqueado para quem não contribui.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner caption-4 muted">
+    <a href="/">Todos os plugins</a>
+    <a href="/aurasynth/">AURA Synth</a>
+    <a href="/aurapad/">AURA Pad</a>
+    <a href="/auratone/">AURA Tone</a>
+    <a href="/firmware/aura-keys/">AURA Keys</a>
+    <a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
+    <a href="https://www.instagram.com/ledixplugins/" target="_blank" rel="noopener">@ledixplugins</a>
+    <p class="footer-legal">Uma criação Ledix Plugins · © 2026 Ledix Plugins. Todos os direitos reservados.<br>Nomes de outros fabricantes citados pertencem a seus donos; não há afiliação.</p>
+  </div>
+</footer>
+
+<script>
+/* Para ligar o apoio: coloque o endereço de pagamento em APOIO_URL e o botão passa a abrir esse endereço. */
+(function () {
+  var APOIO_URL = "";
+  var b = document.getElementById("apoio-btn"), n = document.getElementById("apoio-nota");
+  if (APOIO_URL) { b.href = APOIO_URL; b.target = "_blank"; b.rel = "noopener"; }
+  else { b.setAttribute("aria-disabled", "true"); b.addEventListener("click", function (e) { e.preventDefault(); n.hidden = false; }); }
+})();
+</script>
+<script src="/assets/vitrine.js?v=1" defer></script>
+</body>
+</html>
