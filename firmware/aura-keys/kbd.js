@@ -43,12 +43,12 @@
 
   var steps = [
     function () { show("img/tela-abertura.webp?v=2"); say("Liga o teclado: AURA Keys"); },
-    function () { show("img/tela-osc-sb.webp"); press("kb-bl"); say("SCALE · os três osciladores"); knob(2); },
-    function () { show("img/tela-filt-sb.webp"); say("K8 · cutoff do filtro, direto"); knob(8); },
-    function () { show("img/tela-fenv-sb.webp"); say("CHORD · os contornos"); knob(3); },
-    function () { show("img/tela-fx-sb.webp"); say("FX · reverb, delay, chorus e drive"); knob(4); },
-    function () { press("kb-p0"); show("img/tela-ctrl-sb.webp"); say("< e > ou os 16 pads escolhem o preset"); },
-    function () { show("img/tela-mix-sb.webp"); say("K2 a K5 · os knobs da página na tela"); knob(5); }
+    function () { show("img/tela-osc-sb.webp?v=2"); press("kb-bl"); say("SCALE · os três osciladores"); knob(2); },
+    function () { show("img/tela-filt-sb.webp?v=2"); say("K8 · cutoff do filtro, direto"); knob(8); },
+    function () { show("img/tela-fenv-sb.webp?v=2"); say("CHORD · os contornos"); knob(3); },
+    function () { show("img/tela-fx-sb.webp?v=2"); say("FX · reverb, delay, chorus e drive"); knob(4); },
+    function () { press("kb-p0"); show("img/tela-ctrl-sb.webp?v=2"); say("< e > ou os 16 pads escolhem o preset"); },
+    function () { show("img/tela-mix-sb.webp?v=2"); say("K2 a K5 · os knobs da página na tela"); knob(5); }
   ];
   var si = 0, timer = 0, notes = 0;
   function step() { steps[si % steps.length](); si++; }
