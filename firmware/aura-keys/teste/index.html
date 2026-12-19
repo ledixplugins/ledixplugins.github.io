@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURA Keys · Teste no navegador</title>
-<meta name="description" content="Toque o AURA Keys no navegador, num SMK-37 Pro virtual, antes de instalar no teclado.">
+<title>AURA Keys · Teclado virtual (teste no navegador)</title>
+<meta name="description" content="Teclado virtual: toque o AURA Keys no navegador, num SMK-37 Pro virtual, antes de instalar no teclado.">
+<link rel="canonical" href="https://ledixplugins.com.br/firmware/aura-keys/teste/">
+<meta name="theme-color" content="#0E0D0C">
+<link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
+<link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=7">
+<script defer src="/assets/stats.js?v=2"></script>
 <style>
 :root{--bg:#0E0D0C;--amber:#F5A524;--text:#F2EDE6;--muted:#9a948b;--line:rgba(242,237,230,.1)}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;user-select:none;-webkit-user-select:none}
-header{width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-header a{color:var(--text);text-decoration:none}
-.brand{font-weight:700;letter-spacing:.12em}.brand small{color:var(--amber);font-weight:500;letter-spacing:.08em;margin-left:8px}
-.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:600 14px system-ui,sans-serif;cursor:pointer;background:var(--amber);color:#1a1100;text-decoration:none}
+.page{display:flex;flex-direction:column;align-items:center;padding:104px 12px 40px;user-select:none;-webkit-user-select:none}
+.vhead{width:100%;max-width:1200px;text-align:center;margin-bottom:22px}.vhead h1{font-size:40px;line-height:44px;font-weight:700;font-variation-settings:"wdth" 70;letter-spacing:-.02em;margin:6px 0 10px}.vhead p{color:var(--muted);max-width:640px;margin:0 auto}
+@media(max-width:620px){.nav .btn{display:none}.nav-home b{display:none}.nav{padding-right:var(--s-300)}}
+.tag{color:var(--amber);font-family:var(--font-lcd);text-transform:uppercase;letter-spacing:.08em;font-size:11px;border:1px solid rgba(245,165,36,.4);border-radius:6px;padding:2px 7px;margin-left:10px;white-space:nowrap}
 .btn.sec{background:#2b2926;color:var(--text)}
-#start{position:fixed;inset:0;background:rgba(14,13,12,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;text-align:center;padding:24px}
+#start{position:fixed;inset:0;background:rgba(14,13,12,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:60;text-align:center;padding:24px}
 #start h1{margin:0;font-size:34px}#start p{max-width:460px;color:var(--muted);margin:0;line-height:1.5}
 .stage{position:relative;width:100%;max-width:1200px;aspect-ratio:952/388;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);touch-action:none}
 .stage{background:transparent}
@@ -30,20 +34,36 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
 .themes{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.themes button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}.themes button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.35)}
 .hint{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.55;max-width:1200px;width:100%}
 .hint kbd{background:#2b2926;border-radius:4px;padding:1px 6px}
-footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-width:760px;line-height:1.5}
+.note{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-width:760px;line-height:1.5}
 </style>
 </head>
 <body>
 <div id="start">
   <h1>AURA Keys no navegador</h1>
-  <p>Um SMK-37 Pro virtual com o firmware AURA Keys de verdade. Toque nas teclas, mexa nos knobs e escolha os presets antes de instalar no seu teclado.</p>
-  <button class="btn" id="go">Ligar o teclado</button>
+  <p>Teclado virtual: um SMK-37 Pro com o firmware AURA Keys de verdade. Toque nas teclas, mexa nos knobs e escolha os presets antes de instalar no seu teclado.</p>
+  <button class="btn btn-primary button-md" id="go">Ligar o teclado</button>
   <p id="msg" style="font-size:13px"></p>
 </div>
-<header>
-  <div class="brand"><a href="https://ledixplugins.com.br/firmware/aura-keys/">LEDIX</a><small>AURA KEYS · TESTE NO NAVEGADOR</small></div>
-  <div><a class="btn sec" href="../">Voltar à página</a> <a class="btn" href="../instalador/">Instalar no meu teclado</a></div>
-</header>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<nav class="nav" aria-label="Principal">
+  <a class="nav-home" href="/" aria-label="Ledix Plugins, ver todos os plugins"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>
+  <a class="nav-brand" href="../" aria-label="AURA Keys firmware"><b>AURA Keys</b><span class="tag">Teclado virtual</span></a>
+  <ul class="nav-links title-4">
+    <li><a href="../">Página do firmware</a></li>
+    <li><a href="./" aria-current="true">Teclado virtual</a></li>
+    <li><a href="../instalador/">Instalar</a></li>
+    <li><a href="../editor/">Editor</a></li>
+    <li><a href="../manual/">Manual</a></li>
+    <li class="nav-out"><a href="/#plugins">Plugins</a></li>
+  </ul>
+  <a class="btn btn-primary button-sm" href="../instalador/">Instalar grátis</a>
+</nav>
+<main id="main" class="page">
+<div class="vhead">
+  <p class="lcd caption-4 kicker">Teclado virtual · SMK-37 Pro</p>
+  <h1>Teste o AURA Keys no navegador</h1>
+  <p>Um SMK-37 Pro virtual rodando o firmware de verdade. Toque, mexa nos controles e escolha os presets antes de instalar no seu teclado.</p>
+</div>
 <div class="stage" id="stage">
     <canvas id="scr" width="240" height="240"></canvas>
   <svg class="ov" id="ov" viewBox="0 0 952 388" preserveAspectRatio="none" role="img" aria-label="SMK-37 Pro">
@@ -92,7 +112,21 @@ footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-w
 </div>
 <div class="themes" id="themes" role="group" aria-label="Cor do teclado"><span>Cor do teclado</span></div>
 <p class="hint">Knobs K1 a K8: arraste para cima ou para baixo, ou use a roda do mouse. Teclas: clique, ou toque no teclado do computador (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). Os botões <kbd>&lt;</kbd> <kbd>&gt;</kbd> trocam de preset; os 16 pads escolhem o preset da página.</p>
-<footer>Esta é uma simulação do firmware rodando no navegador, sem o teclado de verdade. O som e a resposta dos controles podem diferir um pouco do aparelho. O AURA Keys é software livre (GPL-3.0): <a style="color:inherit" href="https://github.com/ledixplugins/aura-keys">código-fonte</a>. Versão 2.6.8.</footer>
+<p class="note">Esta é uma simulação do firmware rodando no navegador, sem o teclado de verdade. O som e a resposta dos controles podem diferir um pouco do aparelho. O AURA Keys é software livre (GPL-3.0): <a style="color:inherit" href="https://github.com/ledixplugins/aura-keys">código-fonte</a>. Versão 2.6.8.</p>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner caption-4 muted">
+    <a href="/">Todos os plugins</a>
+    <a href="/aurasynth/">AURA Synth</a>
+    <a href="/aurapad/">AURA Pad</a>
+    <a href="/auratone/">AURA Tone</a>
+    <a href="/firmware/aura-keys/">AURA Keys</a>
+    <a href="/apoiar/">Apoie</a>
+    <a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
+    <a href="https://www.instagram.com/ledixplugins/" target="_blank" rel="noopener">@ledixplugins</a>
+    <p class="footer-legal">© 2026 Ledix Plugins, de Thiago R. Galvão. Firmware livre sob a licença GPL-3.0.<br>Nomes de outros fabricantes citados pertencem a seus donos; não há afiliação.</p>
+  </div>
+</footer>
 <script type="module">
 const NS="http://www.w3.org/2000/svg",$=s=>document.querySelector(s),ui=$("#ov #ui"),padv=$("#padv");
 const el=(t,a,p=ui)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
@@ -121,10 +155,10 @@ B.forEach((r,i)=>{const [x,y,w,h]=r;
  const up=()=>{if(e.classList.contains("dn")){e.classList.remove("dn");send({type:"buttons",mask:(window.__m&=~(1<<i))>>>0})}};
  e.addEventListener("pointerdown",dn);e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up);
 });window.__m=0;
-/* pads: top row 8..15 (y80..117), bottom 0..7 (y123..159) */
+/* pads (hardware order): top row 0..7, bottom row 8..15 */
 const PX=[249,305,361,417,474,530,586,642],PW=[44,44,45,45,45,45,45,44];
 const pv=[];
-for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?8+c:c,y=r===0?80:123,h=r===0?37:36;
+for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?c:8+c,y=r===0?80:123,h=r===0?37:36;
  pv[p]=el("rect",{class:"padv",x:PX[c],y,width:PW[c],height:h,rx:4,fill:"#3b3f48"},padv);
  const e=el("rect",{class:"pad",x:PX[c],y,width:PW[c],height:h,rx:4});
  e.addEventListener("pointerdown",ev=>{ev.preventDefault();pv[p].setAttribute("stroke","#fff");e.setPointerCapture(ev.pointerId);send({type:"pad",p,vel:100})});
