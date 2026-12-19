@@ -13,8 +13,8 @@
 <script defer src="/assets/stats.js?v=2"></script>
 <style>
 :root{--bg:#0E0D0C;--amber:#F5A524;--text:#F2EDE6;--muted:#9a948b;--line:rgba(242,237,230,.1)}
-.page{display:flex;flex-direction:column;align-items:center;padding:104px 12px 40px;user-select:none;-webkit-user-select:none}
-.vhead{width:100%;max-width:1200px;text-align:center;margin-bottom:22px}.vhead h1{font-size:40px;line-height:44px;font-weight:700;font-variation-settings:"wdth" 70;letter-spacing:-.02em;margin:6px 0 10px}.vhead p{color:var(--muted);max-width:640px;margin:0 auto}
+.page{display:flex;flex-direction:column;align-items:center;padding:92px 12px 40px;user-select:none;-webkit-user-select:none}
+.vhead{width:100%;max-width:1200px;text-align:center;margin:34px 0 6px}.vhead h1{font-size:40px;line-height:44px;font-weight:700;font-variation-settings:"wdth" 70;letter-spacing:-.02em;margin:6px 0 10px}.vhead p{color:var(--muted);max-width:640px;margin:0 auto}
 @media(max-width:620px){.nav .btn{display:none}.nav-home b{display:none}.nav{padding-right:var(--s-300)}}
 .tag{color:var(--amber);font-family:var(--font-lcd);text-transform:uppercase;letter-spacing:.08em;font-size:11px;border:1px solid rgba(245,165,36,.4);border-radius:6px;padding:2px 7px;margin-left:10px;white-space:nowrap}
 .btn.sec{background:#2b2926;color:var(--text)}
@@ -59,11 +59,6 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
   <a class="btn btn-primary button-sm" href="../instalador/">Instalar grátis</a>
 </nav>
 <main id="main" class="page">
-<div class="vhead">
-  <p class="lcd caption-4 kicker">Teclado virtual · SMK-37 Pro</p>
-  <h1>Teste o AURA Keys no navegador</h1>
-  <p>Um SMK-37 Pro virtual rodando o firmware de verdade. Toque, mexa nos controles e escolha os presets antes de instalar no seu teclado.</p>
-</div>
 <div class="stage" id="stage">
     <canvas id="scr" width="240" height="240"></canvas>
   <svg class="ov" id="ov" viewBox="0 0 952 388" preserveAspectRatio="none" role="img" aria-label="SMK-37 Pro">
@@ -111,6 +106,11 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
   </svg>
 </div>
 <div class="themes" id="themes" role="group" aria-label="Cor do teclado"><span>Cor do teclado</span></div>
+<div class="vhead">
+  <p class="lcd caption-4 kicker">Teclado virtual · SMK-37 Pro</p>
+  <h1>Teste o AURA Keys no navegador</h1>
+  <p>Um SMK-37 Pro virtual rodando o firmware de verdade. Toque, mexa nos controles e escolha os presets antes de instalar no seu teclado.</p>
+</div>
 <p class="hint">Knobs K1 a K8: arraste para cima ou para baixo, ou use a roda do mouse. Teclas: clique, ou toque no teclado do computador (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). Os botões <kbd>&lt;</kbd> <kbd>&gt;</kbd> trocam de preset; os 16 pads escolhem o preset da página.</p>
 <p class="note">Esta é uma simulação do firmware rodando no navegador, sem o teclado de verdade. O som e a resposta dos controles podem diferir um pouco do aparelho. O AURA Keys é software livre (GPL-3.0): <a style="color:inherit" href="https://github.com/ledixplugins/aura-keys">código-fonte</a>. Versão 2.6.8.</p>
 </main>
