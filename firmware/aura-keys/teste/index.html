@@ -32,6 +32,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
 .cap{fill:#d6d4cf!important;stroke-width:1!important}.cap.el{fill:#f26a21!important}.handle{fill:#2b2b2d;stroke:#000;stroke-width:.8;pointer-events:none}
 .wl{stroke:#fff;stroke-width:1.2;opacity:.8;pointer-events:none}
 .themes{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.themes button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}.themes button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.35)}
+.midi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted);max-width:1200px;width:100%}.midi select{background:#2b2926;color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 10px;font:inherit}.midi .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-size:13px}
 .hint{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.55;max-width:1200px;width:100%}
 .hint kbd{background:#2b2926;border-radius:4px;padding:1px 6px}
 .note{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-width:760px;line-height:1.5}
@@ -106,6 +107,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
   </svg>
 </div>
 <div class="themes" id="themes" role="group" aria-label="Cor do teclado"><span>Cor do teclado</span></div>
+<div class="midi" id="midiBox"><button class="btn sec" id="midiBtn" type="button">Conectar meu controlador MIDI</button><select id="midiSel" aria-label="Entrada MIDI" hidden></select><span id="midiMsg" role="status"></span></div>
 <p class="hint">Knobs K1 a K8: arraste para cima ou para baixo, ou use a roda do mouse. Teclas: clique, ou toque no teclado do computador (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). Os botões <kbd>&lt;</kbd> <kbd>&gt;</kbd> trocam de preset; os 16 pads escolhem o preset da página.</p>
 <p class="note">Esta é uma simulação do firmware rodando no navegador, sem o teclado de verdade. O som e a resposta dos controles podem diferir um pouco do aparelho.</p>
 </main>
@@ -242,6 +244,25 @@ $("#go").addEventListener("click",async()=>{
   document.addEventListener("visibilitychange",()=>send({type:"visible",on:!document.hidden}));
  }catch(err){$("#msg").textContent="Não deu para iniciar: "+err.message}
 });
+
+/* controlador MIDI do usuário (Web MIDI): as mensagens vão direto ao firmware, como se viessem do USB */
+(function(){
+ const btn=$("#midiBtn"),sel=$("#midiSel"),msg=$("#midiMsg");let acc=null,cur=null;
+ if(!navigator.requestMIDIAccess){btn.disabled=true;msg.textContent="Este navegador não tem Web MIDI. Use o Chrome ou o Edge no computador.";return}
+ const onmsg=e=>{const d=e.data;if(!d||d.length<2)return;const st=d[0];if(st>=0xF0)return;
+  send({type:"midi",data:[st,d[1],d.length>2?d[2]:0]});
+  const t=st&0xF0,k=d[1]-53;if((t===0x90||t===0x80)&&keyEl[k]){keyEl[k].classList.toggle("dn",t===0x90&&d[2]>0)}};
+ function pick(){if(cur)cur.onmidimessage=null;cur=null;const id=sel.value;if(!id)return;cur=acc.inputs.get(id);if(cur){cur.onmidimessage=onmsg;msg.textContent="Conectado: "+cur.name+". Toque no seu teclado."}}
+ function list(){const ins=[...acc.inputs.values()];sel.innerHTML="";
+  if(!ins.length){sel.hidden=true;msg.textContent="Nenhum controlador encontrado. Ligue o cabo USB e clique de novo.";if(cur){cur.onmidimessage=null;cur=null}return}
+  ins.forEach(i=>{const o=document.createElement("option");o.value=i.id;o.textContent=i.name||"Entrada MIDI";sel.appendChild(o)});
+  sel.hidden=ins.length<2;pick()}
+ btn.addEventListener("click",async()=>{
+  if(!node){msg.textContent="Ligue o teclado primeiro (botão do início).";return}
+  try{acc=await navigator.requestMIDIAccess({sysex:false});acc.onstatechange=list;list();btn.textContent="Procurar de novo"}
+  catch(err){msg.textContent="O navegador não deixou acessar o MIDI. Permita o acesso e tente de novo."}});
+ sel.addEventListener("change",pick);
+})();
 </script>
 </body>
 </html>
