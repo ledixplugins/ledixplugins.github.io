@@ -25,7 +25,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
 .hit.dn{fill:rgba(245,165,36,.45)}
 .led{fill:#3a2a08;stroke:none}.led.on{fill:var(--amber);filter:drop-shadow(0 0 3px var(--amber))}
 .padv{pointer-events:none}.knobline{stroke:#fff;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
-.handle{fill:#2b2b2d;stroke:#000;stroke-width:.8;pointer-events:none}
+.cap{fill:#d6d4cf!important;stroke-width:1!important}.cap.el{fill:#f26a21!important}.handle{fill:#2b2b2d;stroke:#000;stroke-width:.8;pointer-events:none}
 .wl{stroke:#fff;stroke-width:1.2;opacity:.8;pointer-events:none}
 .themes{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.themes button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}.themes button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.35)}
 .hint{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.55;max-width:1200px;width:100%}
@@ -132,9 +132,9 @@ for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?8+c:c,y=r===0?80:123,h=r=
 /* faders 1..4: x centers, track y 50..132 */
 const FX=[727,786,845,899],FT=46,FB=116,fh=[];
 FX.forEach((x,i)=>{el("rect",{x:x-2,y:FT-4,width:4,height:FB-FT+8,rx:2,fill:"rgba(0,0,0,.45)"});
- const hd=el("rect",{class:"handle",x:x-11,y:FB-7,width:22,height:14,rx:2,visibility:"hidden"});fh[i]=hd;
+ const hd=el("rect",{x:x-11,y:FB-7,width:22,height:14,rx:2,class:"handle cap"});fh[i]=hd;
  const t=el("rect",{class:"fd",x:x-16,y:FT-8,width:32,height:FB-FT+16});
- const move=e=>{const y=Math.max(FT,Math.min(FB,pt(e).y)),v=Math.round((FB-y)/(FB-FT)*127);hd.setAttribute("y",y-7);hd.setAttribute("visibility","visible");send({type:"fader",i,v})};
+ const move=e=>{const y=Math.max(FT,Math.min(FB,pt(e).y)),v=Math.round((FB-y)/(FB-FT)*127);hd.setAttribute("y",y-7);send({type:"fader",i,v})};
  let on=false;t.addEventListener("pointerdown",e=>{on=true;t.setPointerCapture(e.pointerId);move(e)});t.addEventListener("pointermove",e=>on&&move(e));t.addEventListener("pointerup",()=>on=false);});
 /* wheels: pitch x38..75, mod x83..118, y55..140 (spring on pitch) */
 [["pitch",56,0,535,true],["mod",100,1,615,false]].forEach(([n,x,i,rest,spring])=>{
@@ -156,7 +156,7 @@ addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)re
 const THEMES=[["Branco","#e9e7e2","#1d1d1f"],["Vermelho","#a91f29","#f6e9e6"],["Preto","#1e1e20","#e9e7e2"],["Rosa","#f0b3c2","#2a1a1e"],["Cinza Elite","#6e7176","#f1ece4",1]];
 var PADOFF="#3b3f48";const body=$("#body");
 const bel=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!==undefined)e.textContent=tx;body.appendChild(e);return e};
-function drawBody(ti){const [,c,ink,el]=THEMES[ti];body.textContent="";PADOFF=el?"#f3e9d6":"#3b3f48";
+function drawBody(ti){const [,c,ink,el]=THEMES[ti];body.textContent="";PADOFF=el?"#f3e9d6":"#3b3f48";fh.forEach(h=>h.classList.toggle("el",!!el));
  const sg=(id,a)=>{const st=document.querySelectorAll("#"+id+" stop");a.forEach((v,i)=>st[i].setAttribute("stop-color",v))};
  sg("gb",el?["#ff7a30","#d9500f"]:["#3a3a3c","#0b0b0c"]);sg("gn",el?["#ffb184","#f26a21","#b8440c"]:["#6d6d72","#232326","#0c0c0d"]);sg("gw",el?["#c4470d","#ff7a30","#c4470d"]:["#0c0c0d","#3a3a3d","#0c0c0d"]);
  bel("rect",{x:3,y:3,width:946,height:382,rx:16,fill:c,stroke:"rgba(0,0,0,.45)","stroke-width":1.5});
