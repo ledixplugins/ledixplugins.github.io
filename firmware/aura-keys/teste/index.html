@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA Keys · Teste no navegador</title>
+<meta name="description" content="Toque o AURA Keys no navegador, num SMK-37 Pro virtual, antes de instalar no teclado.">
+<style>
+:root{--bg:#0E0D0C;--panel:#1b1a18;--panel2:#242220;--amber:#F5A524;--text:#F2EDE6;--muted:#9a948b;--line:rgba(242,237,230,.1)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+header{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+header a{color:var(--text);text-decoration:none}
+.brand{font-weight:700;letter-spacing:.12em}.brand small{color:var(--amber);font-weight:500;letter-spacing:.08em;margin-left:8px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:var(--amber);color:#1a1100;text-decoration:none}
+.btn.sec{background:#2b2926;color:var(--text)}
+#start{position:fixed;inset:0;background:rgba(14,13,12,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;text-align:center;padding:24px}
+#start h1{margin:0;font-size:34px}#start p{max-width:460px;color:var(--muted);margin:0;line-height:1.5}
+.device{width:100%;max-width:1100px;background:linear-gradient(#2a2826,#1d1c1a);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.screen{width:240px;height:240px;border-radius:8px;border:2px solid #000;background:#000;image-rendering:pixelated;box-shadow:0 0 0 4px #121110}
+.ctrl{display:grid;gap:12px}
+.knobs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.knob{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.knob b{display:block;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a6762,#2c2a27 70%);border:2px solid #0d0c0b;position:relative;cursor:ns-resize;touch-action:none}
+.knob b i{position:absolute;left:50%;top:5px;width:3px;height:14px;margin-left:-1.5px;background:var(--amber);border-radius:2px;transform-origin:50% 19px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btns{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.b{font:600 10px inherit;font-family:inherit;letter-spacing:.04em;color:var(--text);background:#35322f;border:1px solid #0d0c0b;border-radius:6px;padding:9px 2px;cursor:pointer;position:relative}
+.b:active,.b.dn{background:#4a4642}.b.lit{box-shadow:inset 0 -3px 0 var(--amber)}
+.mid{display:grid;grid-template-columns:auto 1fr auto;gap:14px;margin-top:14px;align-items:end}
+.faders{display:flex;gap:14px}
+.fader{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.fader input{writing-mode:vertical-lr;direction:rtl;height:110px;width:22px;accent-color:var(--amber)}
+.pads{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pad{height:44px;border-radius:6px;background:#2a2926;border:1px solid #0d0c0b;cursor:pointer;touch-action:none}
+.pad.dn{filter:brightness(1.6)}
+.wheels{display:flex;gap:10px}
+.keys{position:relative;height:150px;margin-top:14px;background:#0a0a0a;border-radius:6px;overflow:hidden;touch-action:none}
+.wk{position:absolute;top:0;bottom:0;background:linear-gradient(#f3f0ea,#d9d5cc);border:1px solid #777;border-radius:0 0 4px 4px}
+.bk{position:absolute;top:0;height:60%;background:linear-gradient(#2b2b2b,#050505);border-radius:0 0 3px 3px;z-index:2}
+.wk.dn{background:#f5b944}.bk.dn{background:#c77f10}
+.hint{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.5;max-width:1100px;width:100%}
+.hint kbd{background:#2b2926;border-radius:4px;padding:1px 6px}
+footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-width:760px;line-height:1.5}
+@media(max-width:820px){.top{grid-template-columns:1fr}.screen{margin:0 auto}.btns{grid-template-columns:repeat(6,1fr)}.mid{grid-template-columns:1fr}.knobs{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="start">
+  <h1>AURA Keys no navegador</h1>
+  <p>Um SMK-37 Pro virtual com o firmware AURA Keys de verdade. Toque nas teclas, mexa nos knobs e escolha os presets antes de instalar no seu teclado.</p>
+  <button class="btn" id="go">Ligar o teclado</button>
+  <p id="msg" style="font-size:13px"></p>
+</div>
+<header>
+  <div class="brand"><a href="https://ledixplugins.com.br/firmware/aura-keys/">LEDIX</a><small>AURA KEYS · TESTE NO NAVEGADOR</small></div>
+  <div><a class="btn sec" href="https://ledixplugins.com.br/firmware/aura-keys/">Voltar à página</a> <a class="btn" href="https://ledixplugins.com.br/firmware/aura-keys/instalador/">Instalar no meu teclado</a></div>
+</header>
+<div class="device">
+  <div class="top">
+    <canvas class="screen" id="scr" width="240" height="240"></canvas>
+    <div class="ctrl">
+      <div class="knobs" id="knobs"></div>
+      <div class="btns" id="btns"></div>
+    </div>
+  </div>
+  <div class="mid">
+    <div class="faders" id="faders"></div>
+    <div class="pads" id="pads"></div>
+    <div class="wheels"><div class="fader">PITCH<input type="range" id="wp" min="0" max="1023" value="535" orient="vertical"></div><div class="fader">MOD<input type="range" id="wm" min="0" max="1023" value="615" orient="vertical"></div></div>
+  </div>
+  <div class="keys" id="keys"></div>
+</div>
+<p class="hint">Knobs: arraste para cima ou para baixo, ou use a roda do mouse. Teclas: clique, ou toque no teclado do computador (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). Os botões <kbd>&lt;</kbd> <kbd>&gt;</kbd> trocam de preset; K6 escolhe o controle e K7 muda o valor.</p>
+<footer>Esta é uma simulação do firmware rodando no navegador, sem o teclado de verdade. O som e a resposta dos controles podem diferir um pouco do aparelho. O AURA Keys é software livre (GPL-3.0): <a style="color:inherit" href="https://github.com/ledixplugins/aura-keys">código-fonte</a>. Versão 2.6.8.</footer>
+<script type="module">
+const $=s=>document.querySelector(s);
+const BTN=["KNOB BANK","FADER BANK","<",">","OCT −","OCT +","ARP","NOTE REP","SCALE","CHORD","GLOBE","BT","PATCH","PARA","EFX","SEQ","PLAY","REC"];
+const WHITE=[],BLACK=[];
+const isBlack=k=>[1,3,6,8,10].includes(k%12);
+let node=null,ctx=null,lit=0;
+const send=m=>node&&node.port.postMessage(m);
+/* knobs */
+const kn=$("#knobs");const kang=[];
+for(let i=0;i<8;i++){const d=document.createElement("div");d.className="knob";d.innerHTML=`<b><i></i></b>K${i+1}`;kn.appendChild(d);kang[i]=-135+ (i===0?200:135);
+ const b=d.querySelector("b"),needle=b.firstChild;
+ const draw=()=>needle.style.transform=`rotate(${kang[i]}deg)`;draw();
+ const step=n=>{kang[i]=Math.max(-135,Math.min(135,kang[i]+n*8));draw();send({type:"enc",e:i,n})};
+ let y0=null;b.addEventListener("pointerdown",e=>{y0=e.clientY;b.setPointerCapture(e.pointerId)});
+ b.addEventListener("pointermove",e=>{if(y0===null)return;const dy=y0-e.clientY;if(Math.abs(dy)>=6){step(dy>0?1:-1);y0=e.clientY}});
+ b.addEventListener("pointerup",()=>y0=null);
+ b.addEventListener("wheel",e=>{e.preventDefault();step(e.deltaY<0?1:-1)},{passive:false});}
+/* buttons */
+const bt=$("#btns");const bel=[];
+BTN.forEach((n,i)=>{const b=document.createElement("button");b.className="b";b.textContent=n;bel[i]=b;bt.appendChild(b);
+ let held=0;const push=()=>send({type:"buttons",mask:held});
+ const dn=e=>{e.preventDefault();held|=1<<i;b.classList.add("dn");push()},up=()=>{if(held&(1<<i)){held&=~(1<<i);b.classList.remove("dn");push()}};
+ b.addEventListener("pointerdown",dn);b.addEventListener("pointerup",up);b.addEventListener("pointerleave",up);});
+/* faders */
+const fd=$("#faders");for(let i=0;i<4;i++){const d=document.createElement("div");d.className="fader";d.innerHTML=`<input type="range" min="0" max="127" value="0" orient="vertical">F${i+1}`;fd.appendChild(d);d.querySelector("input").addEventListener("input",e=>send({type:"fader",i,v:+e.target.value}))}
+$("#wp").addEventListener("input",e=>send({type:"wheel",i:0,raw:+e.target.value}));$("#wp").addEventListener("pointerup",e=>{e.target.value=535;send({type:"wheel",i:0,raw:535})});
+$("#wm").addEventListener("input",e=>send({type:"wheel",i:1,raw:+e.target.value}));
+/* pads */
+const pd=$("#pads");const padEl=[];
+for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?8+c:c;} // pad index: top row 8..15, bottom 0..7
+[8,9,10,11,12,13,14,15,0,1,2,3,4,5,6,7].forEach(p=>{const d=document.createElement("div");d.className="pad";padEl[p]=d;pd.appendChild(d);
+ d.addEventListener("pointerdown",e=>{d.classList.add("dn");d.setPointerCapture(e.pointerId);send({type:"pad",p,vel:100})});
+ const up=()=>{if(d.classList.contains("dn")){d.classList.remove("dn");send({type:"pad",p,vel:0})}};d.addEventListener("pointerup",up);d.addEventListener("pointercancel",up);});
+/* keys: 37, C to C */
+const kb=$("#keys");const keyEl=[];let wc=0;for(let k=0;k<37;k++)if(!isBlack(k))wc++;const ww=100/wc;let wi=0;
+for(let k=0;k<37;k++){const el=document.createElement("div");keyEl[k]=el;
+ if(!isBlack(k)){el.className="wk";el.style.left=wi*ww+"%";el.style.width=ww+"%";wi++}
+ else{el.className="bk";el.style.left=(wi*ww-ww*0.3)+"%";el.style.width=ww*0.6+"%"}
+ kb.appendChild(el);
+ const vel=e=>{const r=el.getBoundingClientRect();return Math.max(30,Math.min(127,Math.round(40+87*((e.clientY-r.top)/r.height))))};
+ el.addEventListener("pointerdown",e=>{e.preventDefault();el.classList.add("dn");el.setPointerCapture(e.pointerId);send({type:"key",k,vel:vel(e)})});
+ const up=()=>{if(el.classList.contains("dn")){el.classList.remove("dn");send({type:"key",k,vel:0})}};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);}
+/* computer keyboard */
+const KM={a:12,w:13,s:14,e:15,d:16,f:17,t:18,g:19,y:20,h:21,u:22,j:23,k:24,o:25,l:26,p:27,";":28,"'":29,z:0,x:2,c:4,v:5,b:7,n:9,m:11};
+const keyDown=new Set();
+addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyDown.add(e.key);keyEl[k].classList.add("dn");send({type:"key",k,vel:96})});
+addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.remove("dn");send({type:"key",k,vel:0})});
+/* screen */
+const cv=$("#scr"),cx=cv.getContext("2d"),img=cx.createImageData(240,240);
+function showFrame(fb){const d=img.data;for(let i=0;i<57600;i++){const x=fb[i],v=((x&255)<<8)|(x>>8);d[i*4]=((v>>11)&31)*255/31;d[i*4+1]=((v>>5)&63)*255/63;d[i*4+2]=(v&31)*255/31;d[i*4+3]=255}cx.putImageData(img,0,0)}
+function showLeds(m,pads){bel.forEach((b,i)=>b.classList.toggle("lit",!!(m>>i&1)));if(pads)pads.forEach((c,i)=>{const e=padEl[i];if(e)e.style.background=c?`#${(c&0xffffff).toString(16).padStart(6,"0")}`:"#2a2926"})}
+/* start */
+$("#go").addEventListener("click",async()=>{
+ $("#msg").textContent="Carregando…";
+ try{
+  ctx=new AudioContext({latencyHint:"interactive"});
+  await ctx.audioWorklet.addModule("worklet.js");
+  const wasm=await (await fetch("felucca.wasm")).arrayBuffer();
+  node=new AudioWorkletNode(ctx,"fmini-smk",{outputChannelCount:[2]});
+  node.connect(ctx.destination);
+  let saved={};try{saved=JSON.parse(localStorage.getItem("aurakeys-emu")||"{}")}catch(e){}
+  node.port.onmessage=e=>{const m=e.data;
+   if(m.type==="ready"){$("#start").remove()}
+   else if(m.type==="error"){$("#msg").textContent="Erro: "+m.message}
+   else if(m.type==="frame"){if(m.fb)showFrame(m.fb);if(m.leds!==undefined)showLeds(m.leds,m.pads);
+    if(m.sectors){try{const o={};for(const k in m.sectors)o[k]=Array.from(m.sectors[k]);localStorage.setItem("aurakeys-emu",JSON.stringify({sectors:o}))}catch(e){}}}};
+  node.port.postMessage({type:"load",wasm,sectors:saved.sectors,faders:[0,0,0,0]});
+  document.addEventListener("visibilitychange",()=>send({type:"visible",on:!document.hidden}));
+ }catch(err){$("#msg").textContent="Não deu para iniciar: "+err.message}
+});
+</script>
+</body>
+</html>
