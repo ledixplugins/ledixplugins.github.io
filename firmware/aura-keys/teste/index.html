@@ -46,7 +46,7 @@ footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-w
 </header>
 <div class="stage" id="stage">
     <canvas id="scr" width="240" height="240"></canvas>
-  <svg class="ov" id="ov" viewBox="0 0 952 388" preserveAspectRatio="none" role="img" aria-label="M-Vave SMK-37 Pro">
+  <svg class="ov" id="ov" viewBox="0 0 952 388" preserveAspectRatio="none" role="img" aria-label="SMK-37 Pro">
     <defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcf9"/><stop offset="1" stop-color="#dcd8d0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient><radialGradient id="gn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6d6d72"/><stop offset=".6" stop-color="#232326"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient><linearGradient id="gw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0d"/><stop offset=".5" stop-color="#3a3a3d"/><stop offset="1" stop-color="#0c0c0d"/></linearGradient></defs>
     <g id="body"></g>
     <g id="padv"></g>
@@ -153,7 +153,7 @@ addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.remove("dn");send({type:"key",k,vel:0})});
 
 /* visual do SMK-37 Pro desenhado em SVG; a cor troca o chassi */
-const THEMES=[["Branco","#e9e7e2","#1d1d1f"],["Rosa","#f0b3c2","#2a1a1e"],["Grafite","#3d4046","#e9e7e2"],["Preto","#1e1e20","#e9e7e2"],["Vermelho","#a91f29","#f6e9e6"]];
+const THEMES=[["Branco","#e9e7e2","#1d1d1f"],["Vermelho","#a91f29","#f6e9e6"],["Rosa","#f0b3c2","#2a1a1e"],["Grafite","#3d4046","#e9e7e2"],["Preto","#1e1e20","#e9e7e2"]];
 const body=$("#body");
 const bel=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!==undefined)e.textContent=tx;body.appendChild(e);return e};
 function drawBody(ti){const [,c,ink]=THEMES[ti];body.textContent="";
@@ -164,7 +164,7 @@ function drawBody(ti){const [,c,ink]=THEMES[ti];body.textContent="";
  bel("rect",{x:24,y:197,width:904,height:186,rx:6,fill:"#0c0c0d"});
  /* rodas */
  [["PITCH",56],["MOD",100]].forEach(([n,x])=>{tx(x,31,n,8,700);bel("rect",{x:x-19,y:40,width:38,height:112,rx:10,fill:"#0a0a0b"});bel("rect",{x:x-15,y:46,width:30,height:100,rx:8,fill:"url(#gw)"});for(let y=58;y<140;y+=7)bel("line",{x1:x-14,x2:x+14,y1:y,y2:y,stroke:"rgba(255,255,255,.07)"})});
- bel("text",{x:38,y:180,"font-size":22,"font-weight":800,fill:ink,"font-family":"system-ui,sans-serif","letter-spacing":".02em"},"M-VAVE");
+ bel("text",{x:38,y:180,"font-size":22,"font-weight":800,fill:ink,"font-family":"system-ui,sans-serif","letter-spacing":".02em"},"SMK 37");
  /* tela */
  bel("rect",{x:136,y:27,width:80,height:78,rx:7,fill:"#050506",stroke:"rgba(0,0,0,.6)"});
  /* banco de pads */
