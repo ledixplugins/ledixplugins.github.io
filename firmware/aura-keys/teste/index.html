@@ -153,10 +153,12 @@ addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.remove("dn");send({type:"key",k,vel:0})});
 
 /* visual do SMK-37 Pro desenhado em SVG; a cor troca o chassi */
-const THEMES=[["Branco","#e9e7e2","#1d1d1f"],["Vermelho","#a91f29","#f6e9e6"],["Rosa","#f0b3c2","#2a1a1e"],["Grafite","#3d4046","#e9e7e2"],["Preto","#1e1e20","#e9e7e2"]];
-const body=$("#body");
+const THEMES=[["Branco","#e9e7e2","#1d1d1f"],["Vermelho","#a91f29","#f6e9e6"],["Preto","#1e1e20","#e9e7e2"],["Rosa","#f0b3c2","#2a1a1e"],["Cinza Elite","#6e7176","#f1ece4",1]];
+var PADOFF="#3b3f48";const body=$("#body");
 const bel=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!==undefined)e.textContent=tx;body.appendChild(e);return e};
-function drawBody(ti){const [,c,ink]=THEMES[ti];body.textContent="";
+function drawBody(ti){const [,c,ink,el]=THEMES[ti];body.textContent="";PADOFF=el?"#f3e9d6":"#3b3f48";
+ const sg=(id,a)=>{const st=document.querySelectorAll("#"+id+" stop");a.forEach((v,i)=>st[i].setAttribute("stop-color",v))};
+ sg("gb",el?["#ff7a30","#d9500f"]:["#3a3a3c","#0b0b0c"]);sg("gn",el?["#ffb184","#f26a21","#b8440c"]:["#6d6d72","#232326","#0c0c0d"]);sg("gw",el?["#c4470d","#ff7a30","#c4470d"]:["#0c0c0d","#3a3a3d","#0c0c0d"]);
  bel("rect",{x:3,y:3,width:946,height:382,rx:16,fill:c,stroke:"rgba(0,0,0,.45)","stroke-width":1.5});
  bel("rect",{x:3,y:3,width:946,height:60,rx:16,fill:"rgba(255,255,255,.06)"});
  const tx=(x,y,t,sz=7,w=600,an="middle",o=.85)=>bel("text",{x,y,"text-anchor":an,"font-size":sz,"font-weight":w,fill:ink,opacity:o,"font-family":"system-ui,sans-serif","letter-spacing":".04em"},t);
@@ -180,19 +182,20 @@ function drawBody(ti){const [,c,ink]=THEMES[ti];body.textContent="";
  /* faders */
  FX.forEach((x,i)=>{tx(x,24,"FADER"+(i+1),6.5);bel("rect",{x:x-3,y:FT-6,width:6,height:FB-FT+12,rx:3,fill:"#0a0a0b"});for(let y=FT;y<=FB;y+=13)bel("line",{x1:x-9,x2:x-5,y1:y,y2:y,stroke:ink,opacity:.4})});
  /* rotulos dos botoes do painel esquerdo e direito */
- BTN_L.forEach((l,i)=>{const r=B[i];bel("rect",{x:r[0],y:r[1],width:r[2],height:r[3],rx:3,fill:"#2b2b2f",stroke:"#000"});bel("text",{x:r[0]+r[2]/2,y:r[1]+r[3]/2+2.4,"text-anchor":"middle","font-size":l.length>7?4.3:l.length>5?4.9:5.6,"font-weight":700,fill:"#e8e8ea","font-family":"system-ui,sans-serif"},l)});
+ BTN_L.forEach((l,i)=>{const r=B[i];bel("rect",{x:r[0],y:r[1],width:r[2],height:r[3],rx:3,fill:el?"#f26a21":"#2b2b2f",stroke:el?"#a53a08":"#000"});bel("text",{x:r[0]+r[2]/2,y:r[1]+r[3]/2+2.4,"text-anchor":"middle","font-size":l.length>7?4.3:l.length>5?4.9:5.6,"font-weight":700,fill:el?"#fff4ea":"#e8e8ea","font-family":"system-ui,sans-serif"},l)});
  /* legendas das teclas (faixa impressa) */
  tx(476,193,"PRE 1…PRE 8",6,500,"middle",.45);
 }
 const BTN_L=["KNOB BANK","FADER BANK","<",">","OCTAVE −","OCTAVE +","ARP","NOTE REPEAT","SCALE","CHORD","GLOBE","BT","PATCH","PARA","EFX","SEQ","SEQ PLAY","SEQ REC"];
-const paint=t=>{drawBody(t);try{localStorage.setItem("aurakeys-tema",t)}catch(e){}document.querySelectorAll("#themes button").forEach((b,j)=>b.setAttribute("aria-pressed",j===t))};
+const padFill=e=>{const c=e.dataset.c;if(!c)return e.setAttribute("fill",PADOFF);const [r,g,b]=c.split(",").map(Number);e.setAttribute("fill",PADOFF!=="#3b3f48"&&r+g+b<90?PADOFF:`rgb(${r},${g},${b})`)};
+const paint=t=>{drawBody(t);pv.forEach(e=>e&&padFill(e));try{localStorage.setItem("aurakeys-tema",t)}catch(e){}document.querySelectorAll("#themes button").forEach((b,j)=>b.setAttribute("aria-pressed",j===t))};
 THEMES.forEach((t,i)=>{const b=document.createElement("button");b.style.background=t[1];b.title=t[0];b.setAttribute("aria-label",t[0]);b.setAttribute("aria-pressed",i===0);b.addEventListener("click",()=>paint(i));$("#themes").appendChild(b)});
 let t0=0;try{t0=+localStorage.getItem("aurakeys-tema")||0}catch(e){}paint(t0);
 /* screen and LEDs */
 const cv=$("#scr"),cx=cv.getContext("2d"),img=cx.createImageData(240,240);
 function showFrame(fb){const d=img.data;for(let i=0;i<57600;i++){const x=fb[i],v=((x&255)<<8)|(x>>8);d[i*4]=((v>>11)&31)*255/31;d[i*4+1]=((v>>5)&63)*255/63;d[i*4+2]=(v&31)*255/31;d[i*4+3]=255}cx.putImageData(img,0,0)}
 function showLeds(m,pads){leds.forEach((l,i)=>l.classList.toggle("on",!!(m>>i&1)));
- if(pads)pads.forEach((c,i)=>{const e=pv[i];if(!e)return;const rgb=c&0xffffff;if(rgb){const r=rgb>>16,g=rgb>>8&255,b=rgb&255;e.setAttribute("fill",`rgb(${r},${g},${b})`)}else e.setAttribute("fill","#3b3f48")})}
+ if(pads)pads.forEach((c,i)=>{const e=pv[i];if(!e)return;const rgb=c&0xffffff;if(rgb){const r=rgb>>16,g=rgb>>8&255,b=rgb&255;e.dataset.c=r+","+g+","+b;padFill(e)}else{e.dataset.c="";padFill(e)}})}
 $("#go").addEventListener("click",async()=>{
  $("#msg").textContent="Carregando…";
  try{
