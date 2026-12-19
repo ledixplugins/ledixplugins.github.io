@@ -17,11 +17,11 @@ header a{color:var(--text);text-decoration:none}
 #start{position:fixed;inset:0;background:rgba(14,13,12,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;text-align:center;padding:24px}
 #start h1{margin:0;font-size:34px}#start p{max-width:460px;color:var(--muted);margin:0;line-height:1.5}
 .stage{position:relative;width:100%;max-width:1200px;aspect-ratio:952/388;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);touch-action:none}
-.stage>#bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#scr{position:absolute;left:15.02%;top:9.02%;width:6.72%;height:16.49%;image-rendering:pixelated;background:#000;border-radius:2px}
+.stage{background:transparent}
+#scr{position:absolute;left:15.02%;top:9.02%;width:6.72%;height:16.49%;image-rendering:pixelated;background:#000;border-radius:2px;z-index:2;pointer-events:none}
 svg.ov{position:absolute;inset:0;width:100%;height:100%}
-.key,.hit,.pad,.fd,.wh{fill:transparent;cursor:pointer}
-.key.dn.w{fill:rgba(245,165,36,.55)}.key.dn.b{fill:rgba(245,165,36,.75)}
+.hit,.pad,.fd,.wh{fill:transparent;cursor:pointer}.key{cursor:pointer}.key.w{fill:url(#gk);stroke:#9d998f;stroke-width:.8}.key.b{fill:url(#gb);stroke:#000;stroke-width:.8}
+.key.dn.w{fill:#f5b944}.key.dn.b{fill:#b87410}
 .hit.dn{fill:rgba(245,165,36,.45)}
 .led{fill:#3a2a08;stroke:none}.led.on{fill:var(--amber);filter:drop-shadow(0 0 3px var(--amber))}
 .padv{pointer-events:none}.knobline{stroke:#fff;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
@@ -45,9 +45,10 @@ footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-w
   <div><a class="btn sec" href="../">Voltar à página</a> <a class="btn" href="../instalador/">Instalar no meu teclado</a></div>
 </header>
 <div class="stage" id="stage">
-  <canvas id="bg" width="952" height="388" role="img" aria-label="M-Vave SMK-37 Pro"></canvas>
-  <canvas id="scr" width="240" height="240"></canvas>
-  <svg class="ov" id="ov" viewBox="0 0 952 388" preserveAspectRatio="none">
+    <canvas id="scr" width="240" height="240"></canvas>
+  <svg class="ov" id="ov" viewBox="0 0 952 388" preserveAspectRatio="none" role="img" aria-label="M-Vave SMK-37 Pro">
+    <defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcf9"/><stop offset="1" stop-color="#dcd8d0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient><radialGradient id="gn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6d6d72"/><stop offset=".6" stop-color="#232326"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient><linearGradient id="gw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0d"/><stop offset=".5" stop-color="#3a3a3d"/><stop offset="1" stop-color="#0c0c0d"/></linearGradient></defs>
+    <g id="body"></g>
     <g id="padv"></g>
     <g id="keys"><path class="key w" data-k="0" d="M42 211 L65 211 L65 314 L80 314 L80 376 L42 376 Z"/>
 <path class="key w" data-k="2" d="M82 314 L91 314 L91 211 L112 211 L112 314 L120 314 L120 376 L82 376 Z"/>
@@ -124,12 +125,12 @@ B.forEach((r,i)=>{const [x,y,w,h]=r;
 const PX=[249,305,361,417,474,530,586,642],PW=[44,44,45,45,45,45,45,44];
 const pv=[];
 for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?8+c:c,y=r===0?80:123,h=r===0?37:36;
- pv[p]=el("rect",{class:"padv",x:PX[c],y,width:PW[c],height:h,rx:4,fill:"rgba(10,12,20,.78)"},padv);
+ pv[p]=el("rect",{class:"padv",x:PX[c],y,width:PW[c],height:h,rx:4,fill:"#3b3f48"},padv);
  const e=el("rect",{class:"pad",x:PX[c],y,width:PW[c],height:h,rx:4});
  e.addEventListener("pointerdown",ev=>{ev.preventDefault();pv[p].setAttribute("stroke","#fff");e.setPointerCapture(ev.pointerId);send({type:"pad",p,vel:100})});
  const up=()=>{if(pv[p].getAttribute("stroke")){pv[p].removeAttribute("stroke");send({type:"pad",p,vel:0})}};e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up);}
 /* faders 1..4: x centers, track y 50..132 */
-const FX=[727,786,845,899],FT=50,FB=132,fh=[];
+const FX=[727,786,845,899],FT=46,FB=116,fh=[];
 FX.forEach((x,i)=>{el("rect",{x:x-2,y:FT-4,width:4,height:FB-FT+8,rx:2,fill:"rgba(0,0,0,.45)"});
  const hd=el("rect",{class:"handle",x:x-11,y:FB-7,width:22,height:14,rx:2,visibility:"hidden"});fh[i]=hd;
  const t=el("rect",{class:"fd",x:x-16,y:FT-8,width:32,height:FB-FT+16});
@@ -151,23 +152,47 @@ const KM={a:12,w:13,s:14,e:15,d:16,f:17,t:18,g:19,y:20,h:21,u:22,j:23,k:24,o:25,
 addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.add("dn");send({type:"key",k,vel:96})});
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.remove("dn");send({type:"key",k,vel:0})});
 
-/* cor do teclado: troca o tom do chassi na foto (teclas, knobs e pads ficam como estão) */
-const THEMES=[["Branco","#f2f2f0",null],["Rosa","#f4b6c6",[244,182,198]],["Grafite","#4a4c52",[58,60,66]],["Preto","#1c1c1e",[28,28,30]],["Vermelho","#b0202a",[176,32,42]]];
-const bg=$("#bg"),bx=bg.getContext("2d",{willReadFrequently:true}),photo=new Image();let orig=null;
-const paint=t=>{if(!orig)return;const tint=THEMES[t][2],im=new ImageData(new Uint8ClampedArray(orig.data),952,388);
- if(tint){const d=im.data;for(let y=0;y<388;y++)for(let x=0;x<952;x++){if(y>=206&&x>=38&&x<=913&&y<=377)continue;
-  const i=(y*952+x)*4,r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn>45||d[i+3]<20)continue;
-  const l=(r*.3+g*.59+b*.11)/255;let w=(l-.45)/.3;w=w<0?0:w>1?1:w;if(!w)continue;const k=l/.93;
-  d[i]+= (Math.min(255,tint[0]*k)-r)*w;d[i+1]+=(Math.min(255,tint[1]*k)-g)*w;d[i+2]+=(Math.min(255,tint[2]*k)-b)*w}}
- bx.putImageData(im,0,0);try{localStorage.setItem("aurakeys-tema",t)}catch(e){}
- document.querySelectorAll("#themes button").forEach((b,j)=>b.setAttribute("aria-pressed",j===t))};
+/* visual do SMK-37 Pro desenhado em SVG; a cor troca o chassi */
+const THEMES=[["Branco","#e9e7e2","#1d1d1f"],["Rosa","#f0b3c2","#2a1a1e"],["Grafite","#3d4046","#e9e7e2"],["Preto","#1e1e20","#e9e7e2"],["Vermelho","#a91f29","#f6e9e6"]];
+const body=$("#body");
+const bel=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!==undefined)e.textContent=tx;body.appendChild(e);return e};
+function drawBody(ti){const [,c,ink]=THEMES[ti];body.textContent="";
+ bel("rect",{x:3,y:3,width:946,height:382,rx:16,fill:c,stroke:"rgba(0,0,0,.45)","stroke-width":1.5});
+ bel("rect",{x:3,y:3,width:946,height:60,rx:16,fill:"rgba(255,255,255,.06)"});
+ const tx=(x,y,t,sz=7,w=600,an="middle",o=.85)=>bel("text",{x,y,"text-anchor":an,"font-size":sz,"font-weight":w,fill:ink,opacity:o,"font-family":"system-ui,sans-serif","letter-spacing":".04em"},t);
+ /* faixa do teclado */
+ bel("rect",{x:24,y:197,width:904,height:186,rx:6,fill:"#0c0c0d"});
+ /* rodas */
+ [["PITCH",56],["MOD",100]].forEach(([n,x])=>{tx(x,31,n,8,700);bel("rect",{x:x-19,y:40,width:38,height:112,rx:10,fill:"#0a0a0b"});bel("rect",{x:x-15,y:46,width:30,height:100,rx:8,fill:"url(#gw)"});for(let y=58;y<140;y+=7)bel("line",{x1:x-14,x2:x+14,y1:y,y2:y,stroke:"rgba(255,255,255,.07)"})});
+ bel("text",{x:38,y:180,"font-size":22,"font-weight":800,fill:ink,"font-family":"system-ui,sans-serif","letter-spacing":".02em"},"M-VAVE");
+ /* tela */
+ bel("rect",{x:136,y:27,width:80,height:78,rx:7,fill:"#050506",stroke:"rgba(0,0,0,.6)"});
+ /* banco de pads */
+ bel("rect",{x:141,y:111,width:70,height:58,rx:6,fill:"#17171a"});
+ /* knobs */
+ KX.forEach((x,i)=>{tx(x,20,"K"+(i+1),7);bel("circle",{cx:x,cy:KY,r:21,fill:"rgba(0,0,0,.22)"});bel("circle",{cx:x,cy:KY,r:18,fill:"url(#gn)",stroke:"#000"});bel("circle",{cx:x,cy:KY,r:12,fill:"none",stroke:"rgba(255,255,255,.08)"})});
+ /* pads: moldura */
+ bel("rect",{x:243,y:74,width:450,height:92,rx:8,fill:"rgba(0,0,0,.18)"});
+ /* transporte impresso */
+ ["▶","⏸","●","«","»","◁","▷"].forEach((g,i)=>tx(PX[i]+22,181,g,9,700,"middle",.7));tx(PX[7]+22,181,"UNDO",6.5);
+ /* botoes da direita */
+ bel("rect",{x:711,y:128,width:205,height:46,rx:6,fill:"#17171a"});
+ /* faders */
+ FX.forEach((x,i)=>{tx(x,24,"FADER"+(i+1),6.5);bel("rect",{x:x-3,y:FT-6,width:6,height:FB-FT+12,rx:3,fill:"#0a0a0b"});for(let y=FT;y<=FB;y+=13)bel("line",{x1:x-9,x2:x-5,y1:y,y2:y,stroke:ink,opacity:.4})});
+ /* rotulos dos botoes do painel esquerdo e direito */
+ BTN_L.forEach((l,i)=>{const r=B[i];bel("rect",{x:r[0],y:r[1],width:r[2],height:r[3],rx:3,fill:"#2b2b2f",stroke:"#000"});bel("text",{x:r[0]+r[2]/2,y:r[1]+r[3]/2+2.4,"text-anchor":"middle","font-size":l.length>7?4.3:l.length>5?4.9:5.6,"font-weight":700,fill:"#e8e8ea","font-family":"system-ui,sans-serif"},l)});
+ /* legendas das teclas (faixa impressa) */
+ tx(476,193,"PRE 1…PRE 8",6,500,"middle",.45);
+}
+const BTN_L=["KNOB BANK","FADER BANK","<",">","OCTAVE −","OCTAVE +","ARP","NOTE REPEAT","SCALE","CHORD","GLOBE","BT","PATCH","PARA","EFX","SEQ","SEQ PLAY","SEQ REC"];
+const paint=t=>{drawBody(t);try{localStorage.setItem("aurakeys-tema",t)}catch(e){}document.querySelectorAll("#themes button").forEach((b,j)=>b.setAttribute("aria-pressed",j===t))};
 THEMES.forEach((t,i)=>{const b=document.createElement("button");b.style.background=t[1];b.title=t[0];b.setAttribute("aria-label",t[0]);b.setAttribute("aria-pressed",i===0);b.addEventListener("click",()=>paint(i));$("#themes").appendChild(b)});
-photo.onload=()=>{bx.drawImage(photo,0,0,952,388);orig=bx.getImageData(0,0,952,388);let t=0;try{t=+localStorage.getItem("aurakeys-tema")||0}catch(e){}paint(t)};photo.src="../img/smk37-pro.webp";
+let t0=0;try{t0=+localStorage.getItem("aurakeys-tema")||0}catch(e){}paint(t0);
 /* screen and LEDs */
 const cv=$("#scr"),cx=cv.getContext("2d"),img=cx.createImageData(240,240);
 function showFrame(fb){const d=img.data;for(let i=0;i<57600;i++){const x=fb[i],v=((x&255)<<8)|(x>>8);d[i*4]=((v>>11)&31)*255/31;d[i*4+1]=((v>>5)&63)*255/63;d[i*4+2]=(v&31)*255/31;d[i*4+3]=255}cx.putImageData(img,0,0)}
 function showLeds(m,pads){leds.forEach((l,i)=>l.classList.toggle("on",!!(m>>i&1)));
- if(pads)pads.forEach((c,i)=>{const e=pv[i];if(!e)return;const rgb=c&0xffffff;if(rgb){const r=rgb>>16,g=rgb>>8&255,b=rgb&255;e.setAttribute("fill",`rgba(${r},${g},${b},.62)`)}else e.setAttribute("fill","rgba(10,12,20,.78)")})}
+ if(pads)pads.forEach((c,i)=>{const e=pv[i];if(!e)return;const rgb=c&0xffffff;if(rgb){const r=rgb>>16,g=rgb>>8&255,b=rgb&255;e.setAttribute("fill",`rgb(${r},${g},${b})`)}else e.setAttribute("fill","#3b3f48")})}
 $("#go").addEventListener("click",async()=>{
  $("#msg").textContent="Carregando…";
  try{
