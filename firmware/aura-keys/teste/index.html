@@ -32,7 +32,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
 .cap{fill:#d6d4cf!important;stroke-width:1!important}.cap.el{fill:#f26a21!important}.handle{fill:#2b2b2d;stroke:#000;stroke-width:.8;pointer-events:none}
 .wl{stroke:#fff;stroke-width:1.2;opacity:.8;pointer-events:none}
 .themes{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.themes button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}.themes button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.35)}
-.midi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted);max-width:1200px;width:100%}.midi select{background:#2b2926;color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 10px;font:inherit}.midi .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-size:13px}
+.midi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted);max-width:1200px;width:100%}.mir{display:flex;gap:6px;align-items:center;cursor:pointer}.midi select{background:#2b2926;color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 10px;font:inherit}.midi .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-size:13px}
 .hint{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.55;max-width:1200px;width:100%}
 .hint kbd{background:#2b2926;border-radius:4px;padding:1px 6px}
 .note{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-width:760px;line-height:1.5}
@@ -107,7 +107,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
   </svg>
 </div>
 <div class="themes" id="themes" role="group" aria-label="Cor do teclado"><span>Cor do teclado</span></div>
-<div class="midi" id="midiBox"><button class="btn sec" id="midiBtn" type="button">Conectar meu controlador MIDI</button><select id="midiSel" aria-label="Entrada MIDI" hidden></select><span id="midiMsg" role="status"></span></div>
+<div class="midi" id="midiBox"><button class="btn sec" id="midiBtn" type="button">Conectar meu controlador MIDI</button><select id="midiSel" aria-label="Entrada MIDI" hidden></select><label class="mir"><input type="checkbox" id="midiMir"> Espelhar knobs, faders, rodas e pads (SMK-37)</label><span id="midiMsg" role="status"></span></div>
 <p class="hint">Knobs K1 a K8: arraste para cima ou para baixo, ou use a roda do mouse. Teclas: clique, ou toque no teclado do computador (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). Os botões <kbd>&lt;</kbd> <kbd>&gt;</kbd> trocam de preset; os 16 pads escolhem o preset da página.</p>
 <p class="note">Esta é uma simulação do firmware rodando no navegador, sem o teclado de verdade. O som e a resposta dos controles podem diferir um pouco do aparelho.</p>
 </main>
@@ -130,13 +130,13 @@ const el=(t,a,p=ui)=>{const e=document.createElementNS(NS,t);for(const k in a)e.
 let node=null,ctx=null;const send=m=>node&&node.port.postMessage(m);
 const pt=(e)=>{const s=$("#ov").getBoundingClientRect();return{x:(e.clientX-s.left)/s.width*952,y:(e.clientY-s.top)/s.height*388}};
 /* knobs K1..K8 */
-const KX=[271,328,385,440,497,551,608,666],KY=48,ang=KX.map((_,i)=>i===0?60:0),lines=[];
+const KX=[271,328,385,440,497,551,608,666],KY=48,ang=KX.map((_,i)=>i===0?60:0),lines=[],KS=[],FS=[],WS=[],PSET=[];
 KX.forEach((x,i)=>{
  const l=el("line",{class:"knobline",x1:x,y1:KY-4,x2:x,y2:KY-14});lines[i]=l;
  const draw=()=>l.setAttribute("transform",`rotate(${ang[i]} ${x} ${KY})`);draw();
  const h=el("circle",{class:"hit",cx:x,cy:KY,r:19});h.style.cursor="ns-resize";
  const step=n=>{ang[i]=Math.max(-135,Math.min(135,ang[i]+n*9));draw();send({type:"enc",e:i,n})};
- let y0=null;h.addEventListener("pointerdown",e=>{y0=e.clientY;h.setPointerCapture(e.pointerId)});
+ KS[i]=step;let y0=null;h.addEventListener("pointerdown",e=>{y0=e.clientY;h.setPointerCapture(e.pointerId)});
  h.addEventListener("pointermove",e=>{if(y0===null)return;const dy=y0-e.clientY;if(Math.abs(dy)>=6){step(dy>0?1:-1);y0=e.clientY}});
  h.addEventListener("pointerup",()=>y0=null);h.addEventListener("wheel",e=>{e.preventDefault();step(e.deltaY<0?1:-1)},{passive:false});
 });
@@ -159,6 +159,7 @@ for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?c:8+c,y=r===0?80:123,h=r=
  pv[p]=el("rect",{class:"padv",x:PX[c],y,width:PW[c],height:h,rx:4,fill:"#3b3f48"},padv);
  const e=el("rect",{class:"pad",x:PX[c],y,width:PW[c],height:h,rx:4});
  e.addEventListener("pointerdown",ev=>{ev.preventDefault();pv[p].setAttribute("stroke","#fff");e.setPointerCapture(ev.pointerId);send({type:"pad",p,vel:100})});
+ PSET[p]=(v)=>{if(v){pv[p].setAttribute("stroke","#fff");send({type:"pad",p,vel:v})}else{pv[p].removeAttribute("stroke");send({type:"pad",p,vel:0})}};
  const up=()=>{if(pv[p].getAttribute("stroke")){pv[p].removeAttribute("stroke");send({type:"pad",p,vel:0})}};e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up);}
 /* faders 1..4: x centers, track y 50..132 */
 const FX=[727,786,845,899],FT=46,FB=116,fh=[];
@@ -166,12 +167,14 @@ FX.forEach((x,i)=>{el("rect",{x:x-2,y:FT-4,width:4,height:FB-FT+8,rx:2,fill:"rgb
  const hd=el("rect",{x:x-11,y:FB-7,width:22,height:14,rx:2,class:"handle cap"});fh[i]=hd;
  const t=el("rect",{class:"fd",x:x-16,y:FT-8,width:32,height:FB-FT+16});
  const move=e=>{const y=Math.max(FT,Math.min(FB,pt(e).y)),v=Math.round((FB-y)/(FB-FT)*127);hd.setAttribute("y",y-7);send({type:"fader",i,v})};
+ FS[i]=v=>{hd.setAttribute("y",FB-v/127*(FB-FT)-7);send({type:"fader",i,v})};
  let on=false;t.addEventListener("pointerdown",e=>{on=true;t.setPointerCapture(e.pointerId);move(e)});t.addEventListener("pointermove",e=>on&&move(e));t.addEventListener("pointerup",()=>on=false);});
 /* wheels: pitch x38..75, mod x83..118, y55..140 (spring on pitch) */
 [["pitch",56,0,535,true],["mod",100,1,615,false]].forEach(([n,x,i,rest,spring])=>{
  const y0=60,y1=138,mid=(y0+y1)/2;const ln=el("rect",{class:"handle",x:x-16,y:spring?mid-2:y1-4,width:32,height:4,rx:1,opacity:.9});
  const t=el("rect",{class:"wh",x:x-19,y:y0-6,width:38,height:y1-y0+12});
  const move=e=>{const y=Math.max(y0,Math.min(y1,pt(e).y)),raw=Math.round((y1-y)/(y1-y0)*1023);ln.setAttribute("y",y-2);send({type:"wheel",i,raw})};
+ WS[i]=raw=>{ln.setAttribute("y",y1-raw/1023*(y1-y0)-2);send({type:"wheel",i,raw})};
  let on=false;t.addEventListener("pointerdown",e=>{on=true;t.setPointerCapture(e.pointerId);move(e)});t.addEventListener("pointermove",e=>on&&move(e));
  t.addEventListener("pointerup",()=>{on=false;if(spring){ln.setAttribute("y",mid-2);send({type:"wheel",i,raw:rest})}});});
 /* keys */
@@ -249,10 +252,19 @@ $("#go").addEventListener("click",async()=>{
 (function(){
  const btn=$("#midiBtn"),sel=$("#midiSel"),msg=$("#midiMsg");let acc=null,cur=null;
  if(!navigator.requestMIDIAccess){btn.disabled=true;msg.textContent="Este navegador não tem Web MIDI. Use o Chrome ou o Edge no computador.";return}
+ const mir=$("#midiMir"),last={};let lastK=[64,64,64,64,64,64,64,64];
  const onmsg=e=>{const d=e.data;if(!d||d.length<2)return;const st=d[0];if(st>=0xF0)return;
-  send({type:"midi",data:[st,d[1],d.length>2?d[2]:0]});
-  const t=st&0xF0,k=d[1]-53;if((t===0x90||t===0x80)&&keyEl[k]){keyEl[k].classList.toggle("dn",t===0x90&&d[2]>0)}};
- function pick(){if(cur)cur.onmidimessage=null;cur=null;const id=sel.value;if(!id)return;cur=acc.inputs.get(id);if(cur){cur.onmidimessage=onmsg;msg.textContent="Conectado: "+cur.name+". Toque no seu teclado."}}
+  const t=st&0xF0,ch=st&15,a=d[1],b=d.length>2?d[2]:0;
+  if(mir.checked){
+   if(t===0xB0&&a>=102&&a<=109){const i=a-102,n=b-lastK[i];lastK[i]=b;if(n&&KS[i]){ang[i]=Math.max(-135,Math.min(135,ang[i]+n*9));lines[i].setAttribute("transform",`rotate(${ang[i]} ${KX[i]} ${KY})`);send({type:"enc",e:i,n})}return}
+   if(t===0xB0&&a>=110&&a<=113){FS[a-110](b);return}
+   if(t===0xB0&&a===1){WS[1](Math.round(b/127*1023));return}
+   if(t===0xE0){const v=(b<<7)|a;WS[0](Math.round(v>=8192?535+(v-8192)/8191*488:v/8192*535));return}
+   if(ch===9&&(t===0x90||t===0x80)&&a>=36&&a<=51){PSET[a<44?8+a-36:a-44](t===0x90&&b>0?b:0);return}
+   if((t===0x90||t===0x80)&&keyEl[a-53]){const k=a-53,on=t===0x90&&b>0;keyEl[k].classList.toggle("dn",on);send({type:"key",k,vel:on?b:0});return}}
+  send({type:"midi",data:[st,a,b]});
+  const k=a-53;if((t===0x90||t===0x80)&&keyEl[k]){keyEl[k].classList.toggle("dn",t===0x90&&b>0)}};
+ function pick(){if(cur)cur.onmidimessage=null;cur=null;const id=sel.value;if(!id)return;cur=acc.inputs.get(id);if(cur){cur.onmidimessage=onmsg;if(/smk|vave/i.test(cur.name||""))mir.checked=true;lastK=[64,64,64,64,64,64,64,64];msg.textContent="Conectado: "+cur.name+(mir.checked?". Os controles do desenho acompanham o seu teclado.":". Toque no seu teclado.")}}
  function list(){const ins=[...acc.inputs.values()];sel.innerHTML="";
   if(!ins.length){sel.hidden=true;msg.textContent="Nenhum controlador encontrado. Ligue o cabo USB e clique de novo.";if(cur){cur.onmidimessage=null;cur=null}return}
   ins.forEach(i=>{const o=document.createElement("option");o.value=i.id;o.textContent=i.name||"Entrada MIDI";sel.appendChild(o)});
