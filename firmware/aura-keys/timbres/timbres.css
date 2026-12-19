@@ -1,0 +1,18 @@
+/* Timbres do AURA Keys */
+.tm{padding-top:112px;padding-bottom:48px}
+.th{margin-bottom:40px}.th h1{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 70;font-weight:800;font-size:clamp(48px,9vw,96px);line-height:.95;margin:8px 0 12px;text-transform:uppercase}
+.tgl{color:var(--text-muted);max-width:56ch;font-size:18px;line-height:1.5}.top-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grp{margin:56px 0}.gh h2{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 70;font-weight:800;font-size:clamp(32px,5vw,48px);margin:4px 0;text-transform:uppercase}
+.gs{color:var(--text-muted);margin:0 0 20px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tc{background:var(--bg-panel);border:1px solid rgba(242,237,230,.08);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tc header{display:flex;justify-content:space-between;align-items:center}
+.tn{color:var(--amber-500);font-size:13px}.tcat{color:var(--text-muted);font-size:11px}
+.tc h3{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 70;font-weight:800;font-size:28px;margin:0;line-height:1}
+.osc{color:var(--lcd);font-size:11px;margin:0;line-height:1.5}
+.tc p{margin:0;color:var(--text-primary);line-height:1.5;font-size:15px}.tc p.osc{color:var(--lcd);font-size:11px;margin:0;line-height:1.5}
+.envrow{display:flex;align-items:center;gap:10px;color:var(--amber-500)}.env{width:120px;height:36px;background:var(--bg-base);border-radius:6px}.envl{font-size:10px;color:var(--text-muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips i{font-style:normal;font-family:var(--font-lcd);font-size:10px;letter-spacing:.06em;color:var(--text-muted);border:1px solid rgba(242,237,230,.14);border-radius:999px;padding:3px 8px}
+.btn-secondary{background:transparent;color:var(--text-primary);border:1px solid rgba(242,237,230,.25)}.btn-secondary:hover{border-color:var(--amber-500)}
+@media(max-width:620px){.nav .btn{display:none}.tm{padding-top:96px}}
