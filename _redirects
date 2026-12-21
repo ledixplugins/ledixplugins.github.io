@@ -7,7 +7,7 @@
 /firmware /firmware/aura-keys/ 302
 /firmware/ /firmware/aura-keys/ 302
 # O firmware se chamava AURA Synth: os endereços antigos levam ao AURA Keys.
-/firmware/aura-synth/aura-synth-2.6.8-smk37.fwsc /firmware/aura-keys/aura-keys-2.6.9-smk37.fwsc 301
+/firmware/aura-synth/aura-synth-2.6.8-smk37.fwsc /firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc 301
 /firmware/aura-synth /firmware/aura-keys/ 301
 /firmware/aura-synth/* /firmware/aura-keys/:splat 301
 # O AURA Synth Bass virou AURA Synth: os endereços antigos levam ao novo.
@@ -15,7 +15,3 @@
 /aurasynthbass /aurasynth/ 301
 /aurasynthbass/ /aurasynth/ 301
 /aurasynthbass/* /aurasynth/:splat 301
-/firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc /firmware/aura-keys/aura-keys-2.6.9-smk37.fwsc 301
-/firmware/aura-keys/aura-keys-2.6.8-elite.fwsc /firmware/aura-keys/aura-keys-2.6.9-elite.fwsc 301
-/firmware/aura-keys/aura-keys-2.6.8-mke.fwsc /firmware/aura-keys/aura-keys-2.6.9-mke.fwsc 301
-/firmware/aura-keys/aura-keys-2.6.8-fm1.fwsc /firmware/aura-keys/aura-keys-2.6.9-fm1.fwsc 301
