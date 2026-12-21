@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>AURA Keys manual · firmware for the SMK-37 Pro</title>
+<meta content="Complete manual for the AURA Keys firmware for the M-Vave SMK-37 Pro: installation, panel, the seven sound pages, effects, presets, arpeggiator, sequencer, MIDI, MIDI ONLY mode and editor." name="description"/>
+<link href="/assets/ledix-icon.svg?v=6" rel="icon" type="image/svg+xml"/><link href="/assets/apple-touch-icon.png?v=6" rel="apple-touch-icon"/><meta content="#0E0D0C" name="theme-color"/><link as="font" crossorigin="" href="/assets/fonts/Archivo-var-latin.woff" rel="preload" type="font/woff"/>
+<link href="https://ledixplugins.com.br/firmware/aura-keys/en/manual/" rel="canonical"/><link href="https://ledixplugins.com.br/firmware/aura-keys/manual/" hreflang="x-default" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/en/manual/" hreflang="en" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/manual/" hreflang="pt-BR" rel="alternate"/>
+<meta content="article" property="og:type"/><meta content="https://ledixplugins.com.br/firmware/aura-keys/en/manual/" property="og:url"/><meta content="AURA Keys manual · firmware for the SMK-37 Pro" property="og:title"/><meta content="Everything about AURA Keys on the SMK-37 Pro: from your first sound to the stage." property="og:description"/><meta content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=1" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="en_US" property="og:locale"/>
+<link href="/assets/vitrine.css?v=7" rel="stylesheet"/><link href="/firmware/aura-keys/manual/manual.css?v=1" rel="stylesheet"/><script defer="" src="/assets/stats.js?v=2"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AURA Keys manual (firmware for the M-Vave SMK-37 Pro)","inLanguage":"en","about":{"@type":"SoftwareApplication","name":"AURA Keys (firmware for the SMK-37 Pro)","softwareVersion":"2.6.8"},"author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"}}</script>
+<style id="langsw-css">.langsw{display:flex;gap:8px;align-items:center;margin:0 4px 0 auto;flex:none}.langsw a{display:block;line-height:0;border-radius:5px;opacity:.5;outline-offset:3px;transition:opacity .2s}.langsw a:hover,.langsw a:focus-visible{opacity:1}.langsw a[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px #F5A524}.langsw svg{display:block;width:26px;height:auto}@media(max-width:639px){.langsw{gap:6px}.langsw svg{width:22px}}.nav .langsw+.btn{margin-left:0}</style></head><body><a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main" class="nav">
+<a aria-label="Ledix Plugins, all plugins" class="nav-brand" href="/"><img alt="" height="28" src="/assets/ledix-logo.png?v=3" width="54"/><b>LEDIX</b></a>
+<ul class="nav-links title-4">
+<li><a href="/firmware/aura-keys/en/">AURA Keys</a></li>
+<li><a href="/firmware/aura-keys/instalador/">Installer</a></li>
+<li><a href="/firmware/aura-keys/editor/">Editor</a></li>
+</ul>
+<div aria-label="Idioma / Language" class="langsw" role="group"><a aria-label="Português (Brasil)" href="/firmware/aura-keys/manual/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('aura-lang','pt')}catch(e){}" title="Português (Brasil)"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 28 20" width="28"><rect fill="#1b9a46" height="20" rx="3" width="28"></rect><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#f7d417"></path><circle cx="14" cy="10" fill="#27418f" r="4.1"></circle><path d="M10.2 9.2c2.7-.6 5.6-.1 7.7 1.3" fill="none" stroke="#fff" stroke-width=".9"></path></svg></a><a aria-current="true" aria-label="English" href="/firmware/aura-keys/en/manual/" hreflang="en" lang="en" onclick="try{localStorage.setItem('aura-lang','en')}catch(e){}" title="English"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 28 20" width="28"><rect fill="#1d2f6f" height="20" rx="3" width="28"></rect><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4"></path><path d="M0 0 28 20M28 0 0 20" stroke="#c8102e" stroke-width="1.6"></path><path d="M14 0v20M0 10h28" stroke="#fff" stroke-width="6.5"></path><path d="M14 0v20M0 10h28" stroke="#c8102e" stroke-width="3.6"></path></svg></a></div><a class="btn btn-primary button-sm" href="/firmware/aura-keys/en/#instalar">Install for free</a>
+</nav>
+<div class="mw"><aside class="side"><details class="toc" id="toc"><summary class="lcd caption-4 kicker">Manual contents</summary>
+<a href="#bem-vindo">1 · Welcome</a>
+<a href="#instalar">2 · Installation</a>
+<a href="#primeiro-som">3 · Your first sound</a>
+<a href="#painel">4 · The SMK-37 panel</a>
+<a href="#tela">5 · The screen</a>
+<a href="#caminho">6 · How the sound is made</a>
+<a href="#ctrl">7 · CTRL: controllers</a>
+<a href="#osc">8 · OSC: oscillators</a>
+<a href="#mix">9 · MIX: mixer</a>
+<a href="#filt">10 · FILT: filter</a>
+<a href="#env">11 · F.ENV and A.ENV: envelopes</a>
+<a href="#fx">12 · FX: effects</a>
+<a href="#preset-settings">13 · Preset Settings</a>
+<a href="#presets">14 · Presets</a>
+<a href="#salvar">15 · Saving a preset</a>
+<a href="#arp">16 · Arpeggiator</a>
+<a href="#seq">17 · Sequencer</a>
+<a href="#tempo">18 · Tempo and tap tempo</a>
+<a href="#global">19 · GLOBAL: general settings</a>
+<a href="#midi">20 · MIDI</a>
+<a href="#midi-only">21 · MIDI ONLY: controller only</a>
+<a href="#editor">22 · The editor on your computer</a>
+<a href="#palco">23 · On stage</a>
+<a href="#receitas">24 · Sound recipes</a>
+<a href="#problemas">25 · Troubleshooting</a>
+<a href="#glossario">26 · Glossary</a>
+</details></aside>
+<main class="mc" id="main"><p class="lcd caption-4 kicker">Manual · firmware 2.6.8</p><h1>AURA Keys manual</h1><p class="tgl">The SMK-37 Pro as a real synthesizer. From your first sound to the stage.</p>
+<div class="top-actions"><a class="btn btn-primary button-sm" href="/firmware/aura-keys/en/#instalar">Install the firmware</a><a class="btn btn-secondary button-sm" href="/firmware/aura-keys/editor/">Open the editor</a></div>
+<section class="wp"><h2 id="bem-vindo">1 · Welcome</h2>
+<figure><img alt="The M-Vave SMK-37 Pro keyboard seen from above" height="388" src="/firmware/aura-keys/img/smk37-pro.webp" width="952"/><figcaption>The M-Vave SMK-37 Pro. With AURA Keys, the sound comes from the keyboard itself.</figcaption></figure>
+<p><b>AURA Keys</b> is free firmware that turns the M-Vave SMK-37 Pro into a monophonic and polyphonic synthesizer with <b>three oscillators</b>, a 24 dB per octave <b>ladder filter</b>, two envelopes, an LFO, four effects, an <b>arpeggiator</b>, a <b>64-step sequencer</b> and <b>28 presets</b>. Everything runs inside the keyboard: once installed, you plug headphones or a speaker into the SMK-37 output and play, no computer needed.</p>
+<div class="quick">
+<div><b>28 presets</b>From 000 to 027, the basses used live. Yours go after them.</div>
+<div><b>3 oscillators</b>Seven waveforms, six octave ranges and white or pink noise.</div>
+<div><b>Ladder filter</b>24 dB/octave low-pass, emphasis, contour and a high-pass mode.</div>
+<div><b>Mono or poly</b>Mono for basses and solos, with glide. Poly with up to 12 voices.</div>
+<div><b>4 effects</b>Reverb, delay, chorus and drive, stored with every preset.</div>
+<div><b>Arpeggio and sequence</b>14 arpeggio modes and a sequencer recorded on the keyboard.</div>
+<div><b>MIDI over USB</b>Plays and is played over MIDI. With MIDI ONLY, it becomes just a controller.</div>
+<div><b>Editor</b>Edit, back up, and change the order and names of presets from your computer.</div>
+</div>
+<h3>What you need</h3>
+<ul><li>An <b>M-Vave SMK-37 Pro</b>. AURA Keys is not meant for the SMK-37 Elite, the MKE-P37 or the FM-1: the installer checks the model before writing.</li>
+<li>To install and to use the editor: a <b>computer</b> with <b>Google Chrome</b> or <b>Microsoft Edge</b> and a <b>USB data cable</b>.</li>
+<li>To play: headphones or a speaker on the keyboard's audio output.</li></ul>
+<div class="tip">AURA Keys is free software (GPL-3.0 license). The source code is open at <a href="https://github.com/ledixplugins/Synth/tree/comercial/aura-synth-smk37" rel="noopener" target="_blank">github.com/ledixplugins/Synth</a>.</div>
+</section>
+<section class="wp"><h2 id="instalar">2 · Installation</h2>
+<ol class="steps"><li><b>Prepare.</b> On a computer, open the <a href="/firmware/aura-keys/en/#instalar">AURA Keys page</a> in Chrome or Edge. Plug the SMK-37 Pro in with a USB data cable (Bluetooth cannot install). Close programs that use the MIDI port: DAWs, the M-Vave updater and other editor tabs.</li>
+<li><b>Open the installer</b> and tap <b>Connect</b>. Pick the SMK-37 Pro in the browser's list and allow MIDI access.</li>
+<li><b>Install.</b> Press <b>Install</b>. It takes about 2 minutes. Do not unplug the cable or close the page until it says <b>Done</b>.</li>
+<li><b>Play.</b> The keyboard restarts with the AURA Keys intro and plays preset 000.</li></ol>
+<div class="tip warn">The first time AURA Keys starts, the factory firmware's settings are erased. When you install a version with a different list of factory presets, the presets saved on the keyboard are replaced too. Before updating, back up with the editor (chapter 22).</div>
+<h3>Going back to the factory firmware</h3>
+<p>Use the official M-Vave updater with the SMK-37 Pro file downloaded from the M-Vave website. AURA Keys keeps the model name, so the updater accepts the factory file normally.</p>
+<h3>If the installation is interrupted</h3>
+<p>Hold <span class="kbd">OCTAVE −</span> while you power the keyboard on: it opens the USB rescue mode. In the installer, use the <b>Finish interrupted installation</b> button.</p>
+<h3>Calibrating the buttons and knobs</h3>
+<p>If a button or knob responds in the wrong place, hold <span class="kbd">OCTAVE −</span> and <span class="kbd">OCTAVE +</span> together while powering on. The screen asks for each button and knob by its printed name (the EFX button is asked for as FX), and AURA Keys learns the map again.</p>
+</section>
+<section class="wp"><h2 id="primeiro-som">3 · Your first sound</h2>
+<ol class="steps"><li>Plug headphones or a speaker into the SMK-37 output and play a key. Preset <b>000 WORSHIP SUB</b> is already loaded.</li>
+<li>Turn <span class="kbd">K1</span> to set the <b>master volume</b>. The screen shows MASTER VOLUME from 0 to 100.</li>
+<li>Press <span class="kbd">&gt;</span> and <span class="kbd">&lt;</span> to step through the presets. Held down, the list runs faster and faster. The preset loads when you release the button.</li>
+<li>Or tap one of the <b>16 pads</b>: each pad loads one of the 16 presets of the page you are on (for example, 000 to 015). The current preset's pad turns white.</li>
+<li>Turn <span class="kbd">K8</span> while you play: it opens and closes the <b>filter</b> (CUTOFF), the control that changes the tone the most.</li></ol>
+<div class="tip">Went too far and want the original sound back? Choose the same preset again with <span class="kbd">&lt;</span> <span class="kbd">&gt;</span> or with the pad. Nothing is saved until you save (chapter 15).</div>
+</section>
+<section class="wp"><h2 id="painel">4 · The SMK-37 panel</h2>
+<svg aria-label="The eight SMK-37 knobs and what each does in AURA Keys" class="dg" role="img" viewbox="0 0 640 190">
+<g font-family="Arial" text-anchor="middle">
+<g fill="#26282c" stroke="#3a3d42" stroke-width="2"><circle cx="46" cy="58" r="26"></circle><circle cx="124" cy="58" r="26"></circle><circle cx="202" cy="58" r="26"></circle><circle cx="280" cy="58" r="26"></circle><circle cx="358" cy="58" r="26"></circle><circle cx="436" cy="58" r="26"></circle><circle cx="514" cy="58" r="26"></circle><circle cx="592" cy="58" r="26"></circle></g>
+<g stroke="#F5A524" stroke-linecap="round" stroke-width="4"><path d="M46 58V38M124 58V38M202 58V38M280 58V38M358 58V38M436 58V38M514 58V38M592 58V38"></path></g>
+<g fill="#e9ebee" font-size="13" font-weight="bold"><text x="46" y="20">K1</text><text x="124" y="20">K2</text><text x="202" y="20">K3</text><text x="280" y="20">K4</text><text x="358" y="20">K5</text><text x="436" y="20">K6</text><text x="514" y="20">K7</text><text x="592" y="20">K8</text></g>
+<path d="M104 104H378" stroke="#F5A524" stroke-width="2"></path><path d="M104 98v6M378 98v6" stroke="#F5A524" stroke-width="2"></path>
+<g fill="#F5A524" font-size="12" font-weight="bold"><text x="46" y="112">VOLUME</text><text x="241" y="124">THE PAGE'S 4 KNOBS</text><text x="436" y="112">SELECT</text><text x="514" y="112">ALGORITHM</text><text x="592" y="112">CUTOFF</text></g>
+<g fill="#9a978f" font-size="11"><text x="46" y="130">master</text><text x="241" y="142">KNOB BANK switches the bank</text><text x="436" y="130">chooses</text><text x="514" y="130">changes the value</text><text x="592" y="130">of the filter</text><text x="436" y="146">the control</text><text x="592" y="146">(when saving:</text><text x="592" y="162">the slot)</text></g>
+</g></svg>
+<p class="cap">The eight knobs, left to right, as printed on the keyboard.</p>
+<h3>Knobs</h3>
+<div class="tblw"><table><tr><th>Knob</th><th>Function in AURA Keys</th></tr>
+<tr><td><span class="kbd">K1</span></td><td><b>Master volume</b> (MASTER). The screen briefly shows the value from 0 to 100.</td></tr>
+<tr><td><span class="kbd">K2</span> to <span class="kbd">K5</span></td><td>The <b>four knobs of the page on screen</b>, in the same order as the knobs drawn there. The <b>KNOB BANK</b> button switches this bank: screen page (default) → FILTER → LFO → FX → screen page. Outside the screen bank, turning a knob shows the bank's page for 1 second.</td></tr>
+<tr><td>Numbers</td><td>Knobs and faders show values from <b>0 to 127</b> and go up or down <b>one at a time</b> when you turn slowly; turning faster makes the knob accelerate so you can sweep the range quickly (TUNE and DET keep their own scale).</td></tr>
+<tr><td><span class="kbd">K6</span></td><td><b>SELECT</b>: steps through the page's controls (the 4 knobs, then the switches and waveforms) and through the menu lines.</td></tr>
+<tr><td><span class="kbd">K7</span></td><td><b>ALGORITHM</b>: changes the value of the control chosen with SELECT. On a switch, turning right turns it on and left turns it off. In questions (save, restore, FACTORY RESET), it picks NO or YES.</td></tr>
+<tr><td><span class="kbd">K8</span></td><td>Filter <b>CUTOFF</b>, direct, on any page. When you turn it, the screen shows the FILT page for 1 second and goes back to the previous one, like the faders. Inside the save window, it picks the preset slot.</td></tr></table></div>
+<h3>Faders, pads, wheels and arrows</h3>
+<div class="tblw"><table><tr><th>Control</th><th>Function</th></tr>
+<tr><td>Faders 1 to 4</td><td>The four controls of the bank chosen with <b>FADER BANK</b>: volume envelope (A.ENV, default) → filter envelope (F.ENV) → MIXER → screen page. A fader only takes over after you move it, so nothing jumps in value when you switch banks.</td></tr>
+<tr><td>FADER BANK and KNOB BANK</td><td>They switch the bank of the faders and of knobs K2 to K5. The screen shows the new bank for 1.2 seconds. The button stays lit while the bank is not the default one.</td></tr>
+<tr><td>16 pads</td><td>They choose the preset: the 16 of the current preset page, in blue, with the current preset in white. In the save window, they choose the slot. In the sequencer, they show 16 of the 64 steps.</td></tr>
+<tr><td><span class="kbd">&lt;</span> and <span class="kbd">&gt;</span></td><td>Previous and next preset. Held for 0.66 s, the list runs, one preset at a time: 10 per second, and 20 per second after 2 s. The chosen preset loads on release.</td></tr>
+<tr><td><span class="kbd">OCTAVE −</span> and <span class="kbd">OCTAVE +</span></td><td>Move the keyboard down and up by octaves, from −3 to +3. The button stays lit away from octave 0.</td></tr>
+<tr><td>PITCH wheel</td><td>Pitch bend, in the range chosen in PRESET SETTINGS (from ±2 to +2/−24 semitones).</td></tr>
+<tr><td>MOD wheel</td><td>Vibrato: the LFO on pitch, up to ±1 semitone with the wheel all the way up.</td></tr>
+<tr><td>Keys</td><td>The 37 keys play with touch intensity (velocity). If the preset's VELOCITY SENS. is OFF, all notes sound at the same volume.</td></tr></table></div>
+<h3>Buttons</h3>
+<div class="tblw"><table><tr><th>Button</th><th>In AURA Keys</th></tr>
+<tr><td>PATCH</td><td>Goes back to the <b>FILT</b> page and closes any open windows.</td></tr>
+<tr><td>PARA</td><td>Opens the FILT page. Pressed again on FILT, it opens <b>PRESET SETTINGS</b>. In the tap tempo window, it is the button you tap the tempo on.</td></tr>
+<tr><td>SCALE</td><td>Opens the <b>OSC</b> page. Again, the <b>MIX</b> page. In the delay window, it taps the tempo.</td></tr>
+<tr><td>CHORD</td><td>Opens the <b>F.ENV</b> page. Again, <b>A.ENV</b>.</td></tr>
+<tr><td>NOTE REPEAT</td><td>Opens the <b>CTRL</b> page (controllers and LFO).</td></tr>
+<tr><td>EFX</td><td>Opens the <b>FX</b> page. Again, the REVERB, DELAY, CHORUS and DRIVE windows, one at a time, and then back to the page.</td></tr>
+<tr><td>GLOBE</td><td>Opens <b>GLOBAL</b>, with the general settings.</td></tr>
+<tr><td>BT</td><td><b>SAVE</b>: opens the save window. In the window, it moves on to the confirmation and writes.</td></tr>
+<tr><td>ARP</td><td>One tap turns the <b>arpeggiator</b> on or off. Held, it turns HOLD on or off.</td></tr>
+<tr><td>SEQ</td><td>Opens the <b>sequencer</b> grid. Inside it, a tap closes and holding opens the settings.</td></tr>
+<tr><td>SEQ PLAY</td><td>Plays and stops the sequence.</td></tr>
+<tr><td>SEQ REC</td><td>Arms sequence recording. Held, it clears all 64 steps.</td></tr></table></div>
+</section>
+<section class="wp"><h2 id="tela">5 · The screen</h2>
+<div class="shot"><figure><img alt="Screen of the FILT page with preset 000 WORSHIP SUB" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/filt.webp?v=8" width="480"/><figcaption>The FILT page with preset 000.</figcaption></figure>
+<div><ol class="leg"><li><b>Tabs</b>: CTRL, OSC, MIX, FILT, F.ENV, A.ENV and FX, always in view at the top. The open page sits in an amber pill.</li><li><b>Page title</b> on the left (for example, Filter) and the page number (4 / 7) on the right. In MIDI ONLY mode, <b>MIDI ONLY</b> appears in amber next to the number.</li><li><b>Knobs</b>: the page's four knobs, each with a ring showing the position and the value inside it, and the scale around the ring (0, 5 and 10; on cutoff −5, 0 and +5; on range selectors, the ends). The control chosen with SELECT gets a thicker amber ring, an amber value and a white name. The others stay gray.</li><li><b>Page controls</b>: switches (amber when on), selectors such as MONO | POLY and LP | HP, and the page's graph, in gray panels. The chosen control gets an amber outline.</li><li><b>Footer</b>: the preset number in amber, the name in capital letters and the battery.</li></ol></div></div>
+<p>Windows such as ARPEGGIATOR, SEQUENCER, SAVE PRESET and GLOBAL open over the page, with an amber frame, and hide the title and knobs while they are open. The last line of each window reminds you of the controls: for example, <i>K6 K7 GLOBE=BACK</i> means “K6 chooses, K7 changes, GLOBE goes back”.</p>
+</section>
+<section class="wp"><h2 id="caminho">6 · How the sound is made</h2>
+<svg aria-label="Signal path: oscillators and noise, mixer, filter, volume, effects and output" class="dg" role="img" viewbox="0 0 640 96"><g fill="#e9ebee" font-family="Arial" font-size="11" text-anchor="middle"><g fill="#26282c" stroke="#F5A524" stroke-width="2">
+<rect height="30" rx="6" width="92" x="4" y="10"></rect><rect height="30" rx="6" width="92" x="4" y="54"></rect>
+<rect height="30" rx="6" width="80" x="124" y="32"></rect><rect height="30" rx="6" width="80" x="232" y="32"></rect><rect height="30" rx="6" width="80" x="340" y="32"></rect><rect height="30" rx="6" width="80" x="448" y="32"></rect><rect height="30" rx="6" width="80" x="556" y="32"></rect></g>
+<text x="50" y="30">OSC 1 · 2 · 3</text><text x="50" y="74">NOISE</text><text x="164" y="52">MIX</text><text x="272" y="52">FILT</text><text x="380" y="52">A.ENV</text><text x="488" y="52">FX</text><text x="596" y="52">OUTPUT</text></g>
+<g fill="none" stroke="#9a978f" stroke-width="2"><path d="M96 25H110V47H124M96 69H110V47"></path><path d="M204 47H232M312 47H340M420 47H448M528 47H556"></path></g></svg>
+<p class="cap">Each page of the screen is one block of this path. CTRL (glide, modulation and LFO) and F.ENV (the filter envelope) act on the blocks.</p>
+<div class="cols2"><div><h3>Oscillator</h3><p>Generates the wave that gives the tone. Saw is bright, square is hollow, triangle and sine are soft. Three oscillators together, slightly detuned, thicken the sound.</p><h3>Filter</h3><p>Cuts the highs above the <b>CUTOFF</b>. Closed, the sound is dark. Open, it is bright. <b>EMPHASIS</b> boosts the region around the cutoff and, when high, makes the filter “sing”.</p></div>
+<div><h3>Envelope</h3><p>How something changes from the key press until after release: <b>ATTACK</b> (rise), <b>DECAY</b> (fall), <b>SUSTAIN</b> (level while the key is held) and <b>RELEASE</b> (the end after release). There is one for the filter and one for volume.</p><h3>LFO</h3><p>A slow wave that sways another parameter: on pitch it gives <b>vibrato</b>; on the filter, <b>wah</b>.</p></div></div>
+</section>
+<section class="wp"><h2 id="ctrl">7 · CTRL: controllers</h2>
+<div class="shot"><figure><img alt="CTRL page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/ctrl.webp?v=8" width="480"/><figcaption>NOTE REPEAT button.</figcaption></figure>
+<div><div class="tblw"><table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>TUNE</td><td>Fine tuning of the preset, around A 440 (5.0 = centered).</td></tr>
+<tr><td>GLIDE (knob)</td><td>The slide time between one note and the next.</td></tr>
+<tr><td>MOD MIX</td><td>The modulation source: from 0 (LFO only) to 10 (noise only, a random movement).</td></tr>
+<tr><td>LFO RATE</td><td>LFO speed.</td></tr>
+<tr><td>MOD OSC</td><td>Switch: sends the modulation to the oscillators' pitch.</td></tr>
+<tr><td>MOD FLT</td><td>Switch: sends the modulation to the filter.</td></tr>
+<tr><td>GLIDE (switch)</td><td>Turns glide on or off.</td></tr>
+<tr><td>LFO SQR</td><td>Switch: changes the LFO wave to square (a “trill”).</td></tr>
+<tr><td>MONO / POLY</td><td>Mono plays one note at a time, with glide and envelopes on. Poly plays up to 12 notes.</td></tr></table></div></div></div>
+<div class="tip">The switches and the MONO/POLY selector have no knob of their own: choose with <span class="kbd">K6</span> and change with <span class="kbd">K7</span>.</div>
+</section>
+<section class="wp"><h2 id="osc">8 · OSC: oscillators</h2>
+<div class="shot"><figure><img alt="OSC page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/osc.webp?v=8" width="480"/><figcaption>SCALE button.</figcaption></figure>
+<div><div class="tblw"><table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>OSC 1, 2, 3 (knobs)</td><td>Each oscillator's range: LO, 32', 16', 8', 4' and 2'. Each step is an octave; 32' is the lowest and LO is an extra-low range.</td></tr>
+<tr><td>DET 2 and DET 3</td><td>Tuning of oscillator 2 and 3 relative to 1. Slightly detuned thickens; at intervals (fifth, octave) it forms chords.</td></tr>
+<tr><td>Waveforms</td><td>The three boxes at the bottom: TRI (triangle), SHARK (shark fin), SAW (sawtooth), SQR (square), PLS W (wide pulse), PLS N (narrow pulse) and SIN (sine).</td></tr></table></div></div></div>
+</section>
+<section class="wp"><h2 id="mix">9 · MIX: mixer</h2>
+<div class="shot"><figure><img alt="MIX page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/mix.webp?v=8" width="480"/><figcaption>SCALE button twice.</figcaption></figure>
+<div><div class="tblw"><table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>OSC 1, OSC 2, OSC 3</td><td>The volume of each oscillator before the filter.</td></tr>
+<tr><td>NOISE</td><td>The volume of the noise: air, breath, percussion.</td></tr>
+<tr><td>ON / OFF switches</td><td>Turn each source on or off without losing the volume you set.</td></tr>
+<tr><td>WHITE / PINK</td><td>White noise (bright) or pink (darker).</td></tr></table></div>
+<div class="tip">High volume on several sources saturates the filter input and gives a fatter sound. It is part of the instrument's character.</div></div></div>
+</section>
+<section class="wp"><h2 id="filt">10 · FILT: filter</h2>
+<div class="shot"><figure><img alt="FILT page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/filt.webp?v=8" width="480"/><figcaption>PATCH or PARA button.</figcaption></figure>
+<div><div class="tblw"><table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>CUTOFF</td><td>The cutoff frequency, from −5 to +5. Also on <span class="kbd">K8</span>, on any page.</td></tr>
+<tr><td>EMPHASIS</td><td>Resonance: boosts the cutoff. Near 8 to 10, the filter starts to whistle by itself.</td></tr>
+<tr><td>CONTOUR</td><td>How much the filter envelope (F.ENV) opens the cutoff on each note.</td></tr>
+<tr><td>KBD CTRL</td><td>How much the filter follows the note: high notes get brighter.</td></tr>
+<tr><td>MODE LP / HP</td><td>Low-pass (LP, the classic) or high-pass (HP, cuts the lows).</td></tr>
+<tr><td>FILT. MOD</td><td>Turns modulation (LFO or noise) on the filter. It is the same MOD FLT switch as on the CTRL page.</td></tr></table></div>
+<p>The graph shows the filter curve with the current values. The dotted line marks the cutoff.</p></div></div>
+</section>
+<section class="wp"><h2 id="env">11 · F.ENV and A.ENV: envelopes</h2>
+<div class="cols2"><figure><img alt="F.ENV page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/fenv.webp?v=8" width="480"/><figcaption>F.ENV: the filter envelope (CHORD).</figcaption></figure><figure><img alt="A.ENV page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/aenv.webp?v=8" width="480"/><figcaption>A.ENV: the volume envelope (CHORD twice).</figcaption></figure></div>
+<p>Both pages have the same four knobs: <b>ATTACK</b>, <b>DECAY</b>, <b>SUSTAIN</b> and <b>RELEASE</b>. The graph draws the envelope with the current values.</p>
+<ul><li><b>F.ENV</b> moves the filter on each note. The amount comes from the CONTOUR knob on the FILT page. A short attack and short decay give a bass's “thump”; a long attack gives a slow wah.</li>
+<li><b>A.ENV</b> shapes the volume. A long release lets the note keep sounding after you release the key; low sustain with a short decay becomes a pluck.</li></ul>
+<div class="tip">By default, the four faders control A.ENV. Live, fader 4 (RELEASE) is great for shortening or lengthening the notes.</div>
+</section>
+<section class="wp"><h2 id="fx">12 · FX: effects</h2>
+<div class="shot"><figure><img alt="FX page" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/fx.webp?v=8" width="480"/><figcaption>EFX button.</figcaption></figure>
+<div><p>The FX page has the amount of each effect: <b>REVERB</b>, <b>DELAY</b> and <b>CHORUS</b> (MIX) and <b>DRIVE</b> (GAIN). At 0 the effect is off.</p><p>Press <span class="kbd">EFX</span> again to open each effect's window, one at a time. In the windows, <span class="kbd">K2</span> to <span class="kbd">K5</span> change the four values.</p></div></div>
+<p class="cap">In the on-screen hints, the EFX button appears as FX (for example, <i>FX=NEXT</i> and <i>Press FX to edit effects</i>).</p>
+<div class="cols2"><figure><img alt="Reverb window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/fx-reverb.webp?v=8" width="480"/><figcaption>REVERB window.</figcaption></figure><figure><img alt="Delay window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/fx-delay.webp?v=8" width="480"/><figcaption>DELAY window.</figcaption></figure></div>
+<div class="tblw"><table><tr><th>Effect</th><th>The four values</th></tr>
+<tr><td>REVERB</td><td>MIX · TYPE (ROOM, HALL, PLATE, SPRING, CLOUD) · DECAY (size) · TONE (brightness).</td></tr>
+<tr><td>DELAY</td><td>MIX · TYPE (ANALOG, A-SYNC, DIGITAL, TAPE, P-PONG, MULTI, SLAP, REVERSE) · TIME · FEEDBK (repeats). On A-SYNC, the time is a note value at the tempo. In this window, <span class="kbd">SCALE</span> taps the tempo.</td></tr>
+<tr><td>CHORUS</td><td>MIX · TYPE (three types: stereo, classic and multi) · DEPTH · RATE.</td></tr>
+<tr><td>DRIVE</td><td>GAIN · TYPE (SOFT or TUBE) · TONE · OUTPUT.</td></tr></table></div>
+<div class="tip">Each preset carries its own effects: when you change preset, reverb, delay, chorus and drive change with it.</div>
+</section>
+<section class="wp"><h2 id="preset-settings">13 · Preset Settings</h2>
+<div class="shot"><figure><img alt="PRESET SETTINGS window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/preset-settings.webp?v=8" width="480"/><figcaption>On the FILT page, press PARA.</figcaption></figure>
+<div><p>Settings stored in each preset. Choose the line with <span class="kbd">K6</span> and change with <span class="kbd">K7</span>. Press <span class="kbd">PARA</span> again to close.</p>
+<div class="tblw"><table><tr><th>Line</th><th>Options</th></tr>
+<tr><td>VOLUME</td><td>The preset's volume, from 0 to 127. Use it to even out louder and quieter presets.</td></tr>
+<tr><td>MODE</td><td>MONO or POLY (the same selector as on the CTRL page).</td></tr>
+<tr><td>PITCH BEND</td><td>PITCH wheel range: ±2, ±12, +2/−12 or +2/−24 semitones.</td></tr>
+<tr><td>MOD WHEEL</td><td>The MOD wheel's starting position when the preset loads (vibrato already on).</td></tr>
+<tr><td>VELOCITY SENS.</td><td>ON: the volume follows how hard you play. OFF: all notes at the same volume.</td></tr></table></div></div></div>
+</section>
+<section class="wp"><h2 id="presets">14 · Presets</h2>
+<p>Out of the box there are <b>28 presets</b>, from <b>000</b> to <b>027</b>. All of them can be replaced by a sound of your own: no preset is locked.</p>
+<div class="tblw"><table><tr><th>Range</th><th>What is in it</th></tr>
+<tr><td>000 – 026</td><td><b>Basses</b> for playing live: sub-basses, synth basses, a sub pad, with drive, with arpeggio and with octave.</td></tr>
+<tr><td>027</td><td>A <b>lead</b>.</td></tr>
+<tr><td>028 onwards</td><td><b>Your presets</b>: every new sound you save goes at the end of the list (028, 029…), up to 199.</td></tr></table></div>
+<p>The list only has real presets: the arrows and pads step through only those, and from the last it wraps back to 000. Empty slots do not appear.</p>
+<h3>Changing preset</h3>
+<ul><li><span class="kbd">&lt;</span> and <span class="kbd">&gt;</span>: one at a time or, held down, running through the list (loads on release).</li>
+<li><b>16 pads</b>: the 16 presets of the current page. To go to another page of 16, use the arrows until you get there.</li>
+<li><b>Program Change</b> over MIDI: the program number chooses the preset. With Bank Select (CC 0) at 1, it adds 100: bank 1, program 5 = preset 105. A number with no preset is ignored.</li></ul>
+<p>When you change preset, the page open on screen stays the same, so you can keep working on the same block.</p>
+<h3>Categories</h3>
+<p>Each preset has a category (BASS, LEAD, PAD, PLUCK, KEYS or FX), used by the keyboard's category filter. The category stays with the preset's position.</p>
+</section>
+<section class="wp"><h2 id="salvar">15 · Saving a preset</h2>
+<div class="cols2"><figure><img alt="SAVE PRESET window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/salvar.webp?v=8" width="480"/><figcaption>Press BT: the SAVE PRESET window.</figcaption></figure><figure><img alt="OVERWRITE question" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/salvar-confirma.webp?v=8" width="480"/><figcaption>BT again: the confirmation.</figcaption></figure></div>
+<ol class="steps"><li>Set the sound and press <span class="kbd">BT</span>. The window opens on the slot of the preset that is playing.</li>
+<li>To write somewhere else, turn <span class="kbd">K8</span>, use <span class="kbd">&lt;</span> <span class="kbd">&gt;</span> or tap a pad. After the last preset the <b>NEW</b> slot appears: that is where a new sound enters the list, without erasing any other.</li>
+<li>The name: <span class="kbd">K6</span> moves along the letters and <span class="kbd">K7</span> changes the letter (space, A–Z, 0–9 and hyphen, up to 12 characters).</li>
+<li>Press <span class="kbd">BT</span>. On the <b>NEW</b> slot it writes immediately. On an existing preset, the screen asks <b>OVERWRITE</b> and shows the preset that will be replaced: turn <span class="kbd">K7</span> to <b>YES</b> and press <span class="kbd">BT</span>. The screen confirms with SAVED.</li></ol>
+<p>Any page button (PATCH, PARA, SCALE, CHORD, NOTE REPEAT, EFX) cancels without saving. At the question, NO goes back to the name.</p>
+<p>The saved preset keeps everything: oscillators, mixer, filter, envelopes, LFO, effects and their settings, arpeggiator, octave and PRESET SETTINGS. The sequencer's sequence does not go with it.</p>
+<div class="tip warn">Writing over a preset replaces the one that was in that slot. To keep a sound without losing any, use the NEW slot. If a preset is important, back it up with the editor first.</div>
+</section>
+<section class="wp"><h2 id="arp">16 · Arpeggiator</h2>
+<div class="shot"><figure><img alt="ARPEGGIATOR window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/arp.webp?v=8" width="480"/><figcaption>The arpeggiator window.</figcaption></figure>
+<div><ul><li><b>One tap</b> on <span class="kbd">ARP</span> turns the arpeggiator on or off and opens the window. The button stays lit while it is on. If it is already on and the window is closed, the tap only opens the window.</li><li><b>Holding</b> <span class="kbd">ARP</span> turns <b>HOLD</b> on or off: the notes keep arpeggiating after you let go of the keys.</li><li>In the window, <span class="kbd">K2</span> to <span class="kbd">K5</span> change MODE, RATE, OCTAVES and GATE. <span class="kbd">K6</span> chooses the line and <span class="kbd">K7</span> changes it.</li><li>To <b>leave the window without turning</b> the arpeggiator off, press <span class="kbd">PATCH</span> (or any other page button). The arpeggio keeps playing and your settings stay. Pressing <span class="kbd">ARP</span> inside the window <b>turns the arpeggiator off</b>.</li></ul></div></div>
+<div class="tblw"><table><tr><th>Line</th><th>What it does</th></tr>
+<tr><td>MODE</td><td>OFF or one of 14 modes: UP, DN, UPDN, DNUP, RND (random), ORD (played order), REPEAT, UP+8, CONV, DIVG, PINKY, THUMB, WALK and CHORD.</td></tr>
+<tr><td>RATE</td><td>The note value of each step: 1/4, 1/8, 1/16, 1/32, triplets and others.</td></tr>
+<tr><td>OCTAVES</td><td>How many octaves the arpeggio covers: 1 to 4.</td></tr>
+<tr><td>GATE</td><td>The length of each note inside the step: short (staccato) or long (legato).</td></tr>
+<tr><td>HOLD</td><td>ON: the arpeggio keeps going without holding the keys.</td></tr>
+<tr><td>TEMPO</td><td>The tempo in BPM. On this line it opens tap tempo (chapter 18).</td></tr></table></div>
+<div class="tip">Some presets come with the arpeggiator on and their own tempo. When you change preset, the arpeggiator follows the new preset.</div>
+</section>
+<section class="wp"><h2 id="seq">17 · Sequencer</h2>
+<div class="cols2"><figure><img alt="Sequencer grid" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/seq.webp?v=8" width="480"/><figcaption>The 64-step grid (SEQ button).</figcaption></figure><figure><img alt="Sequencer settings" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/seq-ajustes.webp?v=8" width="480"/><figcaption>The settings (hold SEQ inside the grid).</figcaption></figure></div>
+<p>A sequence of up to <b>64 notes</b>, recorded on the keyboard itself and played in a loop at the tempo.</p>
+<ol class="steps"><li>Press <span class="kbd">SEQ</span>: it opens the 8 × 8 grid. Red squares have a note, amber is the step playing, dark ones are empty.</li>
+<li>Press <span class="kbd">SEQ REC</span> (it lights up) and play the notes, one per step. The first note erases the old sequence.</li>
+<li>While recording, turn <span class="kbd">K6</span> right to leave a <b>rest</b>, or left to <b>go back one step</b> and erase it.</li>
+<li>Press <span class="kbd">SEQ REC</span> again to finish. At 64 notes, recording ends by itself.</li>
+<li><span class="kbd">SEQ PLAY</span> plays and stops. <span class="kbd">K7</span> changes the tempo.</li></ol>
+<p>To clear everything, hold <span class="kbd">SEQ REC</span> (HOLD REC TO CLEAR). The 16 pads show 16 of the 64 steps in the grid's colors.</p>
+<div class="tblw"><table><tr><th>Setting</th><th>What it does</th></tr>
+<tr><td>MODE</td><td>FWD (forward), BWD (backward) or PING (back and forth).</td></tr>
+<tr><td>RATE</td><td>The note value of each step.</td></tr>
+<tr><td>GATE</td><td>The length of each note.</td></tr>
+<tr><td>TEMPO</td><td>The tempo. On this line it opens tap tempo.</td></tr></table></div>
+</section>
+<section class="wp"><h2 id="tempo">18 · Tempo and tap tempo</h2>
+<div class="shot"><figure><img alt="TAP TEMPO window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/tap-tempo.webp?v=8" width="480"/><figcaption>The tap tempo window.</figcaption></figure>
+<div><p>The tempo (40 to 240 BPM) applies to the arpeggiator, the sequencer, the synced LFO and the A-SYNC delay.</p>
+<ul><li>On the <b>TEMPO</b> line of the arpeggiator or the sequencer, it opens the <b>tap tempo</b> window. Tap the <span class="kbd">PARA</span> button in time: the tempo is the average of the last taps. <span class="kbd">K7</span> adjusts by 1 BPM (turning faster, it moves more). The TEMPO line knob is coarser: jump close and fine-tune with K7. Any other button closes.</li>
+<li>In the <b>DELAY</b> window, <span class="kbd">SCALE</span> taps the tempo.</li>
+<li>With MIDI CLOCK set to USB (GLOBAL), the tempo follows the computer.</li></ul></div></div>
+</section>
+<section class="wp"><h2 id="global">19 · GLOBAL: general settings</h2>
+<p>Press <span class="kbd">GLOBE</span>. <span class="kbd">K6</span> chooses the line, <span class="kbd">K7</span> changes it or enters, <span class="kbd">GLOBE</span> goes back. These settings apply to all presets and are stored in the keyboard.</p>
+<div class="tblw"><table><tr><th>Line</th><th>What it does</th></tr>
+<tr><td>MIDI SETTINGS</td><td>The MIDI settings (chapter 20) and MIDI ONLY (chapter 21).</td></tr>
+<tr><td>TUNING</td><td>The reference tuning for A: from 410 to 470 Hz (440 by default).</td></tr>
+<tr><td>TRANSPOSE</td><td>Transposes the keyboard from −12 to +12 semitones. Good for playing in a hard key with the fingering of an easy one.</td></tr>
+<tr><td>NOTE PRIORITY</td><td>In MONO mode, which note counts when you hold more than one: LAST (the last, default), LOW (the lowest) or HIGH (the highest).</td></tr>
+<tr><td>PEDAL POLARITY</td><td>NORMAL or REVERSE. If the sustain pedal works backwards (holds on release), switch it.</td></tr>
+<tr><td>FACTORY RESET</td><td>Goes back to the 28 factory presets (erases the ones you created) and the GLOBAL settings to the originals. It asks first: K7 on YES and BT confirms.</td></tr>
+<tr><td>CREDITS</td><td>The AURA Keys credits, the license, the version and a QR code that opens the Ledix Plugins website on your phone.</td></tr>
+<tr><td>ABOUT</td><td>The start-up screen with the installed version.</td></tr></table></div>
+<div class="cols2"><figure><img alt="FACTORY RESET question" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/factory-reset.webp?v=8" width="480"/><figcaption>The FACTORY RESET question. NO is pre-selected.</figcaption></figure><figure><img alt="CREDITS screen" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/credits.webp?v=8" width="480"/><figcaption>CREDITS.</figcaption></figure></div>
+<div class="tip warn">FACTORY RESET erases every preset you saved. Back up with the editor first.</div>
+</section>
+<section class="wp"><h2 id="midi">20 · MIDI</h2>
+<p>The SMK-37 Pro has MIDI over <b>USB</b> (in and out) and a <b>MIDI output on the TRS connector</b>. There is no MIDI input on the TRS.</p>
+<h3>GLOBAL › MIDI SETTINGS</h3>
+<div class="tblw"><table><tr><th>Line</th><th>Options</th></tr>
+<tr><td>MIDI OUT</td><td>Where the MIDI goes: ALL (USB and TRS, default), USB or TRS.</td></tr>
+<tr><td>MIDI OUT CH</td><td>The output channel of keys, wheels, arpeggio and sequence: 1 to 16 (1 by default).</td></tr>
+<tr><td>MIDI IN CH</td><td>The channel AURA Keys listens on: ANY (all, default) or 1 to 16.</td></tr>
+<tr><td>MIDI IN CC</td><td>The list of controls and the CC each one receives. In the list, send a CC from your controller to learn it (MIDI LEARN) or choose the number with K7.</td></tr>
+<tr><td>MIDI CLOCK</td><td>OFF (internal tempo) or USB (follows the computer's clock).</td></tr>
+<tr><td>MIDI IN MONITOR</td><td>The latest messages that arrived, to check the connection.</td></tr>
+<tr><td>MIDI ONLY</td><td>OFF or ON (chapter 21).</td></tr></table></div>
+<h3>What the keyboard sends</h3>
+<div class="tblw"><table><tr><th>Control</th><th>Message</th></tr>
+<tr><td>37 keys</td><td>Notes with velocity, on MIDI OUT CH, already with the octave.</td></tr>
+<tr><td>16 pads</td><td>Notes 36 to 43 (bottom row) and 44 to 51 (top row), on channel 10. They still choose presets.</td></tr>
+<tr><td>K1 to K8</td><td>CC 102 to 109 on MIDI OUT CH, whatever the function in AURA Keys.</td></tr>
+<tr><td>Faders 1 to 4</td><td>CC 110 to 113 on MIDI OUT CH.</td></tr>
+<tr><td>Wheels</td><td>Pitch bend and CC 1 (modulation).</td></tr></table></div>
+<h3>What the keyboard receives</h3>
+<p>Notes, pitch bend, the modulation wheel, sustain pedal, Program Change with Bank Select (chapter 14), clock and the CCs of the MIDI IN CC list.</p>
+<div class="tip">The TRS output follows the type A standard. If a synth does not respond over TRS, try a type B adapter.</div>
+</section>
+<section class="wp"><h2 id="midi-only">21 · MIDI ONLY: controller only</h2>
+<p>With <b>MIDI ONLY</b> on, the internal AURA Keys sound is muted and the SMK-37 becomes just a <b>USB MIDI controller</b>, to play sounds from your computer, tablet or an app.</p>
+<ol class="steps"><li>Connect the SMK-37 to the computer or tablet with the USB cable.</li>
+<li>Press <span class="kbd">GLOBE</span>, choose <b>MIDI SETTINGS</b> with <span class="kbd">K6</span> and enter with <span class="kbd">K7</span>.</li>
+<li>Go to <b>MIDI ONLY</b> and turn <span class="kbd">K7</span> right: <b>ON</b>.</li>
+<li>At the top of the screen <b>MIDI ONLY</b> appears in amber, next to the page number, on every page.</li></ol>
+<p>Keys, pads, knobs, faders and wheels keep sending MIDI, as in chapter 20. To bring the internal sound back, turn <span class="kbd">K7</span> left: <b>OFF</b>.</p>
+<div class="tip">MIDI ONLY <b>always goes back to OFF when the keyboard powers on</b>. That way you never arrive on stage with the internal sound switched off by mistake.</div>
+</section>
+<section class="wp"><h2 id="editor">22 · The editor on your computer</h2>
+<p>The <a href="/firmware/aura-keys/editor/">AURA Keys editor</a> opens in Chrome or Edge, with the keyboard connected by USB cable. Tap <b>Connect</b> and choose the SMK-37 Pro.</p>
+<div class="tblw"><table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>On-screen panel</td><td>All the sound pages with on-screen knobs. Tweak while you play the keyboard.</td></tr>
+<tr><td>Save sound / Open sound</td><td>Saves the current sound to a file and opens it back, to swap sounds with other people.</td></tr>
+<tr><td>A / B</td><td>Compares two settings and copies one to the other.</td></tr>
+<tr><td>Randomize</td><td>Creates variations of the current sound, with the amount of variation you choose.</td></tr>
+<tr><td>Make a backup (.bkp)</td><td>Reads all the presets on the keyboard, yours too, and saves them to a file.</td></tr>
+<tr><td>Restore a backup (.bkp)</td><td>Writes the presets from a backup. The keyboard asks first: turn <span class="kbd">K7</span> to YES and press <span class="kbd">BT</span>. You can also restore presets one by one.</td></tr>
+<tr><td>Change order</td><td>Drag presets to the new position. To move several, click the first and Shift+click the last. Saving to the device writes them all and checks one by one.</td></tr>
+<tr><td>Rename</td><td>Inside Change order, double-click a preset and type the new name. Only the name changes: the sound, settings and category stay the same.</td></tr>
+<tr><td>Factory presets</td><td>Restores a preset, or all 28, to the factory original. Restoring all erases the presets you created.</td></tr></table></div>
+<div class="tip">The editor changes the sound that is playing. To store it on the keyboard, use the keyboard's own <span class="kbd">BT</span> (chapter 15), or write through Change order / Restore.</div>
+</section>
+<section class="wp"><h2 id="palco">23 · On stage</h2>
+<ul><li><b>Make a backup</b> with the editor whenever you get the presets the way you want. Take the file with you.</li>
+<li><b>Test before the show</b>, at home, the presets you will use. Do not install new firmware at the venue.</li>
+<li>Use the <b>USB cable</b> to power the keyboard during the show and check the battery in the screen footer.</li>
+<li>Keep the night's presets <b>in sequence</b> with the editor's Change order: at the show, just press <span class="kbd">&gt;</span>.</li>
+<li>Use the PRESET SETTINGS <b>VOLUME</b> to even out the volume between the night's presets.</li>
+<li><span class="kbd">K8</span> (CUTOFF) and the faders (A.ENV) are the most useful controls to tweak live.</li>
+<li>Going to play sounds from the computer? Turn on <b>MIDI ONLY</b>. When you switch the keyboard off and on, the internal sound comes back by itself.</li></ul>
+</section>
+<section class="wp"><h2 id="receitas">24 · Sound recipes</h2>
+<div class="cols2"><div><h3>Clean sub-bass</h3><ul><li>OSC: oscillator 1 at 32' with SIN or TRI; 2 and 3 off in MIX.</li><li>FILT: low CUTOFF, EMPHASIS 0.</li><li>A.ENV: ATTACK 0, high SUSTAIN, short RELEASE.</li><li>CTRL: MONO, low GLIDE.</li></ul>
+<h3>Bass with a “thump”</h3><ul><li>Two SAW oscillators, one with DET 2 slightly detuned.</li><li>FILT: low CUTOFF, medium EMPHASIS, high CONTOUR.</li><li>F.ENV: ATTACK 0, short DECAY, low SUSTAIN.</li></ul></div>
+<div><h3>Soft pad</h3><ul><li>CTRL: POLY.</li><li>Three slightly detuned SAWs.</li><li>A.ENV: long ATTACK and RELEASE.</li><li>FX: high CHORUS and REVERB (HALL or CLOUD).</li></ul>
+<h3>A singing lead</h3><ul><li>CTRL: MONO, GLIDE on, a little MOD OSC with the LFO.</li><li>FILT: high EMPHASIS, high KBD CTRL.</li><li>FX: DELAY A-SYNC at 1/8 with a little FEEDBK.</li></ul></div></div>
+<div class="tip">Found a sound you like? Save it to a free slot with <span class="kbd">BT</span> before you keep tweaking.</div>
+</section>
+<section class="wp"><h2 id="problemas">25 · Troubleshooting</h2>
+<div class="tblw"><table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>No sound</td><td>Turn <span class="kbd">K1</span> (master volume). Check whether the top of the screen shows <b>MIDI ONLY</b> in amber: if so, MIDI ONLY is on (GLOBAL › MIDI SETTINGS). Check the PRESET SETTINGS VOLUME and whether MIX has any oscillator on.</td></tr>
+<tr><td>Sound too dark or muffled</td><td>Turn <span class="kbd">K8</span> (CUTOFF) to the right.</td></tr>
+<tr><td>Notes will not stop</td><td>Check whether the arpeggiator has HOLD on (hold ARP) or the sequencer is playing (SEQ PLAY).</td></tr>
+<tr><td>Only one note sounds in a chord</td><td>The preset is in MONO. Switch to POLY on the CTRL page.</td></tr>
+<tr><td>Everything sounds at the same volume</td><td>The preset's VELOCITY SENS. is OFF (PRESET SETTINGS).</td></tr>
+<tr><td>Tuning differs from the band</td><td>Check TUNING and TRANSPOSE in GLOBAL and TUNE on the CTRL page.</td></tr>
+<tr><td>Pedal works backwards</td><td>GLOBAL › PEDAL POLARITY.</td></tr>
+<tr><td>Knob or button in the wrong place</td><td>Hold OCTAVE − and OCTAVE + at power-on and redo the calibration (chapter 2).</td></tr>
+<tr><td>Installer or editor cannot find the keyboard</td><td>Use Chrome or Edge on a computer and a USB data cable. Close DAWs, the M-Vave updater and other editor tabs. Allow MIDI when the browser asks.</td></tr>
+<tr><td>The keyboard will not turn on after an interrupted installation</td><td>Hold OCTAVE − at power-on (rescue mode) and use Finish interrupted installation in the installer.</td></tr>
+<tr><td>The computer does not receive MIDI</td><td>Check MIDI OUT (ALL or USB) and MIDI OUT CH in GLOBAL and the channel in the computer program.</td></tr></table></div>
+</section>
+<section class="wp"><h2 id="glossario">26 · Glossary</h2>
+<div class="tblw"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Arpeggiator</td><td>Plays the held notes one at a time, at the tempo.</td></tr>
+<tr><td>BPM</td><td>Beats per minute: the tempo.</td></tr>
+<tr><td>CC</td><td>MIDI control message (knob, fader, pedal).</td></tr>
+<tr><td>Envelope</td><td>How the sound changes from the touch to the end of the note.</td></tr>
+<tr><td>Cutoff</td><td>The filter's cutoff frequency.</td></tr>
+<tr><td>Emphasis</td><td>Resonance: a boost at the filter's cutoff point.</td></tr>
+<tr><td>Firmware</td><td>The program that runs inside the keyboard.</td></tr>
+<tr><td>Glide</td><td>A slide from one note to the next.</td></tr>
+<tr><td>LFO</td><td>Low-frequency oscillator: sways another parameter.</td></tr>
+<tr><td>Mono / Poly</td><td>One note at a time / several notes at once.</td></tr>
+<tr><td>Preset</td><td>A saved sound with all its settings.</td></tr>
+<tr><td>Program Change</td><td>A MIDI message that changes the preset.</td></tr>
+<tr><td>Velocity</td><td>How hard the key is struck.</td></tr></table></div>
+<p class="cap">AURA Keys 2.6.8 firmware for the M-Vave SMK-37 Pro. Free software under the GPL-3.0 license. M-Vave and SMK-37 are trademarks of their owners; there is no affiliation. The screens in this manual are from the firmware and may vary between versions.</p>
+</section>
+</main></div>
+<script>var L=[].slice.call(document.querySelectorAll('.side a')),H=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+addEventListener('scroll',function(){var y=scrollY+120,c=0;H.forEach(function(h,i){if(h&&h.offsetTop<=y)c=i});L.forEach(function(a,i){a.className=i===c?'on':''})},{passive:true});</script>
+<footer class="footer">
+<div class="wrap footer-inner caption-4 muted">
+<a href="/">All plugins</a>
+<a href="/firmware/aura-keys/en/">AURA Keys (firmware)</a>
+<a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
+<a href="https://www.instagram.com/ledixplugins/" rel="noopener" target="_blank">@ledixplugins</a>
+<p class="footer-legal">© 2026 Ledix Plugins, by Thiago R. Galvão. Free firmware under the GPL-3.0 license.<br/>Other manufacturers' names mentioned belong to their owners; there is no affiliation.</p>
+</div>
+</footer><script>(function(){var t=document.getElementById("toc"),m=window.matchMedia("(min-width: 901px)");function f(){t.open=m.matches}f();if(m.addEventListener)m.addEventListener("change",f);[].forEach.call(t.querySelectorAll("a"),function(a){a.addEventListener("click",function(){if(!m.matches)t.open=false})})})();</script>
+</body></html>

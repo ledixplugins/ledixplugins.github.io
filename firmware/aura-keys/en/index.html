@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script>document.documentElement.className = "js";</script>
+<title>AURA Keys · firmware for the M-Vave SMK-37 Pro</title>
+<meta content="Free firmware that turns the M-Vave SMK-37 Pro into a three-oscillator synthesizer with a ladder filter, 28 factory presets, an arpeggiator and a sequencer. Installs from your browser." name="description"/>
+<link href="https://ledixplugins.com.br/firmware/aura-keys/en/" rel="canonical"/><link href="https://ledixplugins.com.br/firmware/aura-keys/" hreflang="x-default" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/en/" hreflang="en" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/" hreflang="pt-BR" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="AURA Keys · the SMK-37 Pro becomes a synthesizer" property="og:title"/>
+<meta content="Three oscillators, a ladder filter, 28 factory presets, an arpeggiator and a sequencer inside the keyboard. Free firmware, installed from your browser." property="og:description"/>
+<meta content="https://ledixplugins.com.br/firmware/aura-keys/en/" property="og:url"/>
+<meta content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=1" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#0E0D0C" name="theme-color"/>
+<link href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" rel="icon" type="image/svg+xml"/><link href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="/assets/fonts/Archivo-var-latin.woff" rel="preload" type="font/woff"/>
+<link as="image" href="/firmware/aura-keys/img/smk37-pro.webp" rel="preload"/>
+<link href="/firmware/aura-keys/styles.css?v=7" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Keys (firmware for the SMK-37 Pro)","applicationCategory":"MultimediaApplication","operatingSystem":"M-Vave SMK-37 Pro firmware","softwareVersion":"2.6.8","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"description":"Firmware that turns the M-Vave SMK-37 Pro into a three-oscillator synthesizer with a ladder filter, 28 factory presets, an arpeggiator and a sequencer.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"en"}</script>
+<script defer="" src="/assets/stats.js?v=2"></script>
+<style id="langsw-css">.langsw{display:flex;gap:8px;align-items:center;margin:0 4px 0 auto;flex:none}.langsw a{display:block;line-height:0;border-radius:5px;opacity:.5;outline-offset:3px;transition:opacity .2s}.langsw a:hover,.langsw a:focus-visible{opacity:1}.langsw a[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px #F5A524}.langsw svg{display:block;width:26px;height:auto}@media(max-width:639px){.langsw{gap:6px}.langsw svg{width:22px}}.nav .langsw+.btn{margin-left:0}</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main" class="nav">
+<a aria-label="Ledix Plugins, see all plugins" class="nav-home" href="/"><img alt="" height="28" src="/assets/ledix-logo.png?v=3" width="54"/><b>LEDIX</b></a>
+<a aria-label="AURA Keys firmware, back to top" class="nav-brand" href="#topo"><b>AURA Keys</b></a>
+<ul class="nav-links title-4">
+<li><a href="#recursos">Features</a></li>
+<li><a href="#instalar">Install</a></li>
+<li><a href="#editor">Editor</a></li>
+<li><a href="#duvidas">FAQ</a></li>
+<li><a href="/firmware/aura-keys/en/teste/">Virtual keyboard</a></li>
+<li><a href="/firmware/aura-keys/en/timbres/">Sounds</a></li>
+<li><a href="/firmware/aura-keys/en/manual/">Manual</a></li>
+<li class="nav-out"><a href="/#plugins">Plugins</a></li>
+<li class="nav-out"><a href="/apoiar/">Support</a></li>
+</ul>
+<div aria-label="Idioma / Language" class="langsw" role="group"><a aria-label="Português (Brasil)" href="/firmware/aura-keys/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('aura-lang','pt')}catch(e){}" title="Português (Brasil)"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 28 20" width="28"><rect fill="#1b9a46" height="20" rx="3" width="28"></rect><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#f7d417"></path><circle cx="14" cy="10" fill="#27418f" r="4.1"></circle><path d="M10.2 9.2c2.7-.6 5.6-.1 7.7 1.3" fill="none" stroke="#fff" stroke-width=".9"></path></svg></a><a aria-current="true" aria-label="English" href="/firmware/aura-keys/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('aura-lang','en')}catch(e){}" title="English"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 28 20" width="28"><rect fill="#1d2f6f" height="20" rx="3" width="28"></rect><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4"></path><path d="M0 0 28 20M28 0 0 20" stroke="#c8102e" stroke-width="1.6"></path><path d="M14 0v20M0 10h28" stroke="#fff" stroke-width="6.5"></path><path d="M14 0v20M0 10h28" stroke="#c8102e" stroke-width="3.6"></path></svg></a></div><a class="btn btn-primary button-sm" href="#instalar">Install for free</a>
+</nav>
+<main id="main">
+<section aria-labelledby="intro-title" class="intro" id="topo">
+<div class="intro-sticky">
+<div class="intro-copy" id="intro-copy">
+<p class="lcd caption-4 kicker">Firmware · M-Vave SMK-37 Pro</p>
+<h1 class="intro-title" id="intro-title">Your keyboard becomes<br/>a synthesizer</h1>
+<p class="intro-sub">AURA Keys replaces the SMK-37 Pro firmware: three oscillators, a ladder filter, 28 factory presets, an arpeggiator and a sequencer inside the keyboard, no computer on stage. Free, installed from your browser.</p>
+<div class="actions">
+<a class="btn btn-primary button-md" href="/firmware/aura-keys/instalador/">Open the installer</a>
+<a class="btn btn-secondary button-md" href="/firmware/aura-keys/editor/">Open the editor</a>
+<a class="btn btn-secondary button-md" href="/firmware/aura-keys/en/teste/">Virtual keyboard: try it in your browser</a>
+</div>
+</div>
+<div class="intro-device" id="intro-device">
+<div aria-hidden="true" class="glow"></div>
+<svg aria-labelledby="kbd-t" class="kbd" role="img" viewbox="0 0 952 568">
+<title id="kbd-t">Photo of the M-Vave SMK-37 Pro keyboard running AURA Keys: the screen, enlarged beside it, shows the synthesizer pages while the knobs, pads and keys light up</title>
+<defs><clippath id="kb-scr"><rect height="64" rx="3" width="64" x="143" y="207"></rect></clippath><clippath id="kb-zoom"><rect height="160" rx="8" width="160" x="24" y="8"></rect></clippath><lineargradient id="kb-gw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".18"></stop><stop offset=".75" stop-color="#f5a524" stop-opacity=".5"></stop><stop offset="1" stop-color="#b86f0c" stop-opacity=".75"></stop></lineargradient><lineargradient id="kb-gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".35"></stop><stop offset="1" stop-color="#f5a524" stop-opacity=".8"></stop></lineargradient></defs>
+<image height="388" href="/firmware/aura-keys/img/smk37-pro.webp" width="952" x="0" y="172"/>
+<g clip-path="url(#kb-scr)"><rect fill="#141517" height="64" width="64" x="143" y="207"></rect>
+<image class="kb-s0" height="64" href="/firmware/aura-keys/img/tela-abertura.webp?v=2" width="64" x="143" y="207"/>
+<image class="kb-s1" height="64" href="/firmware/aura-keys/img/tela-abertura.webp?v=2" opacity="0" width="64" x="143" y="207"/></g>
+<path d="M24 168 L143 207 M184 168 L207 207" fill="none" stroke="rgba(245,165,36,.55)" stroke-width="1.2"></path>
+<rect fill="#0a0a0b" height="172" rx="12" stroke="rgba(245,165,36,.6)" stroke-width="1.5" width="172" x="18" y="2"></rect>
+<g clip-path="url(#kb-zoom)"><rect fill="#141517" height="160" width="160" x="24" y="8"></rect>
+<image class="kb-z0" height="160" href="/firmware/aura-keys/img/tela-abertura.webp?v=2" width="160" x="24" y="8"/>
+<image class="kb-z1" height="160" href="/firmware/aura-keys/img/tela-abertura.webp?v=2" opacity="0" width="160" x="24" y="8"/></g>
+<rect fill="none" height="64" rx="3" stroke="rgba(245,165,36,.7)" stroke-width="1" width="64" x="143" y="207"></rect>
+<circle class="kb-kr" cx="271" cy="220" id="kb-k1" r="17"></circle>
+<circle class="kb-kr" cx="328" cy="220" id="kb-k2" r="17"></circle>
+<circle class="kb-kr" cx="385" cy="220" id="kb-k3" r="17"></circle>
+<circle class="kb-kr" cx="440" cy="220" id="kb-k4" r="17"></circle>
+<circle class="kb-kr" cx="497" cy="220" id="kb-k5" r="17"></circle>
+<circle class="kb-kr" cx="551" cy="220" id="kb-k6" r="17"></circle>
+<circle class="kb-kr" cx="608" cy="220" id="kb-k7" r="17"></circle>
+<circle class="kb-kr" cx="666" cy="220" id="kb-k8" r="17"></circle>
+<rect class="kb-bt" height="15" id="kb-bl" rx="4" width="28" x="146" y="304"></rect>
+<rect class="kb-bt" height="15" id="kb-br" rx="4" width="28" x="179" y="304"></rect>
+<rect class="kb-pad" height="36" id="kb-p0" rx="4" width="44" x="249" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p1" rx="4" width="44" x="305" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p2" rx="4" width="45" x="361" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p3" rx="4" width="45" x="417" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p4" rx="4" width="45" x="474" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p5" rx="4" width="45" x="530" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p6" rx="4" width="45" x="586" y="295"></rect>
+<rect class="kb-pad" height="36" id="kb-p7" rx="4" width="44" x="642" y="295"></rect>
+<rect class="kb-pad" height="37" id="kb-p8" rx="4" width="44" x="249" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p9" rx="4" width="44" x="305" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p10" rx="4" width="45" x="361" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p11" rx="4" width="45" x="417" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p12" rx="4" width="45" x="474" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p13" rx="4" width="45" x="530" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p14" rx="4" width="45" x="586" y="252"></rect>
+<rect class="kb-pad" height="37" id="kb-p15" rx="4" width="44" x="642" y="252"></rect>
+<path class="kb-w" d="M42 383 L65 383 L65 486 L80 486 L80 548 L42 548 Z" id="kb-n0"></path>
+<path class="kb-w" d="M82 486 L91 486 L91 383 L112 383 L112 486 L120 486 L120 548 L82 548 Z" id="kb-n2"></path>
+<path class="kb-w" d="M122 486 L137 486 L137 383 L160 383 L160 548 L122 548 Z" id="kb-n4"></path>
+<path class="kb-w" d="M162 383 L184 383 L184 486 L200 486 L200 548 L162 548 Z" id="kb-n5"></path>
+<path class="kb-w" d="M202 486 L209 486 L209 383 L229 383 L229 486 L240 486 L240 548 L202 548 Z" id="kb-n7"></path>
+<path class="kb-w" d="M242 486 L254 486 L254 383 L274 383 L274 486 L280 486 L280 548 L242 548 Z" id="kb-n9"></path>
+<path class="kb-w" d="M282 486 L299 486 L299 383 L319 383 L319 548 L282 548 Z" id="kb-n11"></path>
+<path class="kb-w" d="M321 383 L345 383 L345 486 L359 486 L359 548 L321 548 Z" id="kb-n12"></path>
+<path class="kb-w" d="M361 486 L370 486 L370 383 L392 383 L392 486 L399 486 L399 548 L361 548 Z" id="kb-n14"></path>
+<path class="kb-w" d="M401 486 L417 486 L417 383 L438 383 L438 548 L401 548 Z" id="kb-n16"></path>
+<path class="kb-w" d="M440 383 L463 383 L463 486 L478 486 L478 548 L440 548 Z" id="kb-n17"></path>
+<path class="kb-w" d="M480 486 L488 486 L488 383 L508 383 L508 486 L517 486 L517 548 L480 548 Z" id="kb-n19"></path>
+<path class="kb-w" d="M519 486 L532 486 L532 383 L552 383 L552 486 L557 486 L557 548 L519 548 Z" id="kb-n21"></path>
+<path class="kb-w" d="M559 486 L576 486 L576 383 L596 383 L596 548 L559 548 Z" id="kb-n23"></path>
+<path class="kb-w" d="M598 383 L623 383 L623 486 L636 486 L636 548 L598 548 Z" id="kb-n24"></path>
+<path class="kb-w" d="M638 486 L647 486 L647 383 L669 383 L669 486 L675 486 L675 548 L638 548 Z" id="kb-n26"></path>
+<path class="kb-w" d="M677 486 L693 486 L693 383 L714 383 L714 548 L677 548 Z" id="kb-n28"></path>
+<path class="kb-w" d="M716 383 L739 383 L739 486 L753 486 L753 548 L716 548 Z" id="kb-n29"></path>
+<path class="kb-w" d="M755 486 L763 486 L763 383 L783 383 L783 486 L792 486 L792 548 L755 548 Z" id="kb-n31"></path>
+<path class="kb-w" d="M794 486 L807 486 L807 383 L827 383 L827 486 L831 486 L831 548 L794 548 Z" id="kb-n33"></path>
+<path class="kb-w" d="M833 486 L851 486 L851 383 L870 383 L870 548 L833 548 Z" id="kb-n35"></path>
+<path class="kb-w" d="M872 383 L909 383 L909 548 L872 548 Z" id="kb-n36"></path>
+<rect class="kb-b" height="102" id="kb-n1" rx="2" width="25" x="66" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n3" rx="2" width="24" x="113" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n6" rx="2" width="24" x="185" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n8" rx="2" width="24" x="230" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n10" rx="2" width="24" x="275" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n13" rx="2" width="24" x="346" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n15" rx="2" width="24" x="393" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n18" rx="2" width="24" x="464" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n20" rx="2" width="23" x="509" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n22" rx="2" width="23" x="553" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n25" rx="2" width="23" x="624" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n27" rx="2" width="23" x="670" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n30" rx="2" width="23" x="740" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n32" rx="2" width="23" x="784" y="383"></rect>
+<rect class="kb-b" height="102" id="kb-n34" rx="2" width="23" x="828" y="383"></rect>
+</svg>
+<p aria-live="off" class="kbd-cap lcd caption-4" id="kbd-cap">AURA Keys on the SMK-37 Pro</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="instalar-title" class="download" id="instalar">
+<div class="wrap download-inner">
+<h2 class="heading-1 rv" id="instalar-title">Install from your browser</h2>
+<p class="body-3 muted rv">Free. Version 2.6.8 for the M-Vave SMK-37 Pro. For the SMK-37 Elite, the MKE-P37 and the FM-1, see Other models just below.</p>
+<ol class="steps rv">
+<li><span class="lcd caption-4">1</span><h3 class="title-2">Connect</h3><p class="body-6 muted">Open this page in Google Chrome or Edge on a computer. Plug the SMK-37 Pro in with a USB data cable (Bluetooth cannot install) and close any DAWs and the M-Vave updater.</p></li>
+<li><span class="lcd caption-4">2</span><h3 class="title-2">Install</h3><p class="body-6 muted">Open the installer, connect to the keyboard and press Install. It takes about 2 minutes: do not unplug the cable or close the page until it says Done.</p></li>
+<li><span class="lcd caption-4">3</span><h3 class="title-2">Play</h3><p class="body-6 muted">The keyboard restarts with the AURA Keys intro and plays the first preset right away.</p></li>
+</ol>
+<div class="os rv">
+<a class="os-card" href="/firmware/aura-keys/instalador/">
+<span class="lcd caption-4 os-rec">In the browser</span>
+<span class="title-1">Installer</span>
+<span class="caption-4 muted">Chrome or Edge on a computer · USB cable</span>
+<span class="btn btn-primary button-sm">Open the installer</span>
+</a>
+<a class="os-card" download="" href="/firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc">
+<span class="lcd caption-4 os-rec">File</span>
+<span class="title-1">Firmware 2.6.8</span>
+<span class="caption-4 muted">aura-keys-2.6.8-smk37.fwsc · 636 KB</span>
+<span class="btn btn-secondary button-sm">Download the file</span>
+</a>
+</div>
+<h3 class="title-1 rv" id="outros-modelos">Other models</h3>
+<p class="body-6 muted rv">The same sound on the SMK-37 Elite, the MKE-P37 and the M-Vave FM-1. These versions are still being tested on friends' keyboards: back up your presets and use only the installer for your model (it checks the device before writing).</p>
+<div class="os rv">
+<a class="os-card" href="/firmware/aura-keys/instalador/elite/">
+<span class="lcd caption-4 os-rec">Testing</span>
+<span class="title-1">SMK-37 Elite</span>
+<span class="caption-4 muted">aura-keys-2.6.8-elite.fwsc</span>
+<span class="btn btn-secondary button-sm">Open the installer</span>
+</a>
+<a class="os-card" href="/firmware/aura-keys/instalador/mke/">
+<span class="lcd caption-4 os-rec">Testing</span>
+<span class="title-1">MKE-P37</span>
+<span class="caption-4 muted">aura-keys-2.6.8-mke.fwsc</span>
+<span class="btn btn-secondary button-sm">Open the installer</span>
+</a>
+<a class="os-card" href="/firmware/aura-keys/instalador/fm1/">
+<span class="lcd caption-4 os-rec">Testing</span>
+<span class="title-1">M-Vave FM-1</span>
+<span class="caption-4 muted">aura-keys-2.6.8-fm1.fwsc</span>
+<span class="btn btn-secondary button-sm">Open the installer</span>
+</a>
+</div>
+<div class="install-note rv">
+<h3 class="title-2"><span class="ln">Before you install</span></h3>
+<p class="body-6 muted">AURA Keys replaces the keyboard's factory firmware. The first start-up erases the original firmware's settings. Installing alternative firmware is at your own risk.</p>
+<dl class="install-steps body-6">
+<div><dt class="lcd caption-4">Back up</dt><dd>Coming from another firmware, the presets saved on the keyboard and the knob settings go back to the AURA Keys defaults: save your presets in the current firmware's editor first. Updating from one AURA Keys version to another keeps your presets.</dd></div>
+<div><dt class="lcd caption-4">Go back to the original</dt><dd>Use the official M-Vave updater with the SMK-37 Pro file from the M-Vave website.</dd></div>
+<div><dt class="lcd caption-4">If it gets stuck</dt><dd>Holding OCTAVE − at power-on opens the USB rescue mode. The installer has a Finish interrupted installation button.</dd></div>
+</dl>
+</div>
+<p class="caption-4 muted mobile-note rv" hidden="" id="mobile-note">The installer and the editor use the browser's MIDI on a computer. Open this page on a computer, with Chrome or Edge.</p>
+</div>
+</section>
+<section aria-labelledby="editor-title" class="shot-sec" id="editor">
+<div class="wrap">
+<p class="lcd caption-4 kicker rv">Editor</p>
+<h2 class="heading-2 rv" id="editor-title">Edit the sounds from your computer</h2>
+<p class="body-3 muted rv">With AURA Keys installed, the editor shows each panel page with on-screen knobs and changes the sound while you play. Save and open sounds as files, back up and restore all presets, and change their order and names.</p>
+<div class="actions rv">
+<a class="btn btn-primary button-md" href="/firmware/aura-keys/editor/">Open the editor</a>
+<a class="btn btn-secondary button-md" href="/firmware/aura-keys/en/manual/">Read the manual</a>
+</div>
+<p class="caption-4 muted rv">Chrome or Edge on a computer, with the keyboard connected by USB cable.</p>
+</div>
+</section>
+<section aria-label="Manifesto" class="statement">
+<p class="statement-text" id="statement">Three oscillators, a filter that sings and your hands on the knobs. The <em>sound</em> is born in the keyboard itself.</p>
+</section>
+<section aria-labelledby="recursos-title" class="features" id="recursos">
+<div class="wrap">
+<h2 class="heading-2 rv" id="recursos-title">A classic synthesizer<br/>inside the SMK-37 Pro</h2>
+<div class="bento-bass">
+<article class="tile tile-presets rv">
+<p class="tile-num">28</p>
+<h3 class="title-1">factory presets</h3>
+<p class="body-6 muted">The sounds that really get used live: basses and sub-basses, a sub pad and a lead. Every sound you create goes at the end of the list. Choose with the &lt; &gt; buttons or the 16 pads.</p>
+<p class="lcd caption-4 tile-lcd">Worship Sub · Sub Bass · Sub Sine · Fuzz Bass · Tube Bass · Reese · Wobble · Round 808 · Step Bass · Mini Lead…</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Three oscillators</h3>
+<p class="body-6 muted">Ranges from LO to 2', its own waveform on each one and independent fine tuning on oscillators 2 and 3. White or pink noise in the mixer.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Ladder filter</h3>
+<p class="body-6 muted">24 dB per octave low-pass, with emphasis, contour and keyboard tracking. Also available as a high-pass.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Two envelopes</h3>
+<p class="body-6 muted">One for the filter and one for volume, with attack, decay, sustain and release. Glide, LFO and modulation complete the panel.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Mono or poly</h3>
+<p class="body-6 muted">Mono for basses and solos, with glide. Poly with up to 12 voices for chords and pads.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Effects</h3>
+<p class="body-6 muted">Reverb, tempo-synced delay, chorus and drive, each with its own amount. They are saved with every preset.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Arpeggiator and sequencer</h3>
+<p class="body-6 muted">Arpeggio with modes, octaves, gate and swing. A sequencer of up to 64 steps, recorded and played on the keyboard itself.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">MIDI</h3>
+<p class="body-6 muted">Plays and is played over MIDI through USB, with clock. Keys, pads, knobs, faders and wheels also go out as MIDI to control other instruments.</p>
+</article>
+<article class="tile rv">
+<h3 class="title-1">Save your own</h3>
+<p class="body-6 muted">Shape a sound and save it as a new preset at the end of the list, or over an existing one, with any name you like. The preset order is yours too.</p>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="telas-title" class="shot-sec" id="telas">
+<div class="wrap">
+<p class="lcd caption-4 kicker rv">On the keyboard screen</p>
+<h2 class="heading-2 rv" id="telas-title">Each block of the panel<br/>has its own page</h2>
+<p class="body-3 muted rv">Controllers, oscillators, mixer, filter, the two envelopes and the effects, each on a page of the SMK-37 Pro's 240 × 240 screen, with the physical knobs to tweak while you play.</p>
+<div class="screens rv">
+<figure><img alt="CTRL page: tuning, glide, modulation mix and LFO speed" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-ctrl-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">CTRL</figcaption></figure>
+<figure><img alt="OSC page: range and waveform of the three oscillators and the fine tuning of oscillators 2 and 3" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-osc-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">OSC</figcaption></figure>
+<figure><img alt="MIX page: volume of the three oscillators and the noise" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-mix-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">MIX</figcaption></figure>
+<figure><img alt="FILT page: cutoff, emphasis, contour and keyboard tracking, with the filter curve" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-filt-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">FILT</figcaption></figure>
+<figure><img alt="F.ENV page: filter envelope, with the envelope drawing" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-fenv-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">F.ENV</figcaption></figure>
+<figure><img alt="A.ENV page: volume envelope, with the envelope drawing" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-aenv-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">A.ENV</figcaption></figure>
+<figure><img alt="FX page: reverb, delay, chorus and drive" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-fx-sb.webp?v=9" width="480"/><figcaption class="lcd caption-4">FX</figcaption></figure>
+</div>
+</div>
+</section>
+<section aria-labelledby="knobs-title" class="specs-sec" id="knobs">
+<div class="wrap specs-inner">
+<div class="specs-col">
+<p class="lcd caption-4 kicker rv">The controls</p>
+<h2 class="heading-3 rv" id="knobs-title">The AURA Keys knobs</h2>
+<dl class="spec-table rv">
+<div><dt class="lcd caption-4">K1</dt><dd class="body-6">Master volume</dd></div>
+<div><dt class="lcd caption-4">K2 to K5</dt><dd class="body-6">The four knobs of the page on screen. The KNOB BANK button switches to the filter, LFO or effects knobs</dd></div>
+<div><dt class="lcd caption-4">K6</dt><dd class="body-6">SELECT: picks the control on screen</dd></div>
+<div><dt class="lcd caption-4">K7</dt><dd class="body-6">ALGORITHM: changes the value of the chosen control</dd></div>
+<div><dt class="lcd caption-4">K8</dt><dd class="body-6">Filter cutoff, direct (the screen shows the filter for 1 s). When saving, it picks the preset slot</dd></div>
+<div><dt class="lcd caption-4">Faders 1 to 4</dt><dd class="body-6">The four controls of the bank chosen with FADER BANK (by default, the volume envelope)</dd></div>
+<div><dt class="lcd caption-4">&lt; and &gt;</dt><dd class="body-6">Previous and next preset. Held down, it runs faster and faster, one preset at a time: 10 per second and, after 2 s, 20 per second</dd></div>
+<div><dt class="lcd caption-4">16 pads</dt><dd class="body-6">The 16 presets of the current preset page, one on each pad</dd></div>
+<div><dt class="lcd caption-4">Wheels</dt><dd class="body-6">Pitch bend and modulation</dd></div>
+</dl>
+</div>
+<aside aria-labelledby="botoes-title" class="manual-card rv">
+<p class="lcd caption-4 kicker">The buttons</p>
+<h2 class="heading-5" id="botoes-title">Every page one touch away</h2>
+<p class="body-6 muted">SCALE opens the oscillators and the mixer, CHORD the envelopes, NOTE REPEAT the controllers, EFX the effects and PATCH goes back to the filter. ARP and SEQ open the arpeggiator and the sequencer, GLOBE the global settings and BT saves the preset.</p>
+</aside>
+</div>
+</section>
+<section aria-labelledby="faq-title" class="faq" id="duvidas">
+<div class="wrap faq-inner">
+<h2 class="heading-3 rv" id="faq-title">Frequently asked questions</h2>
+<dl class="faq-list">
+<div class="rv"><dt class="title-2">Does it work on the SMK-37 Elite, the MKE-P37 or the FM-1?</dt><dd class="body-6 muted">Yes, with the installer for your model (under Other models, in the install section). They are still being tested on friends' keyboards. Each installer checks the connected model before writing and will not write to the wrong one.</dd></div>
+<div class="rv"><dt class="title-2">Do I need a computer to play?</dt><dd class="body-6 muted">No. The computer is only used to install and, if you like, to edit sounds. After that, the sound comes from the keyboard itself.</dd></div>
+<div class="rv"><dt class="title-2">Can I install from a phone or over Bluetooth?</dt><dd class="body-6 muted">No. Installing needs a computer with Chrome or Edge and a USB data cable.</dd></div>
+<div class="rv"><dt class="title-2">Do I lose my presets when updating?</dt><dd class="body-6 muted">Before installing a new version, back up your presets with the editor. Afterwards, restore them with the same editor.</dd></div>
+<div class="rv"><dt class="title-2">How do I go back to the factory firmware?</dt><dd class="body-6 muted">With the official M-Vave updater and the SMK-37 Pro file, both available on the M-Vave website.</dd></div>
+<div class="rv"><dt class="title-2">Where do I learn everything?</dt><dd class="body-6 muted">In the <a href="/firmware/aura-keys/en/manual/">AURA Keys manual</a>: installation, the keyboard controls, every sound page, presets, arpeggiator, sequencer, MIDI and the editor.</dd></div>
+<div class="rv"><dt class="title-2">Does it cost anything?</dt><dd class="body-6 muted">No. AURA Keys is free software under the GPL-3.0 license, and the source code is open.</dd></div>
+</dl>
+</div>
+</section>
+<section aria-labelledby="licenca-title" class="specs-sec" id="licenca">
+<div class="wrap specs-inner">
+<div class="specs-col">
+<h2 class="heading-3 rv" id="licenca-title">License</h2>
+<p class="body-6 muted rv">AURA Keys is free software under the <a class="inline-link" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener" target="_blank">GPL-3.0 license</a>. Source code: <a class="inline-link" href="https://github.com/ledixplugins/Synth/tree/comercial" rel="noopener" target="_blank">github.com/ledixplugins/Synth</a>. M-Vave and SMK-37 are trademarks of their owners; there is no affiliation.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner caption-4 muted">
+<a href="/">All plugins</a>
+<a href="/aurasynth/">AURA Synth</a>
+<a href="/aurapad/">AURA Pad</a>
+<a href="/auratone/">AURA Tone</a>
+<a href="/firmware/aura-keys/en/">AURA Keys</a>
+<a href="/apoiar/">Support</a>
+<a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
+<a href="https://www.instagram.com/ledixplugins/" rel="noopener" target="_blank">@ledixplugins</a>
+<p class="footer-legal">© 2026 Ledix Plugins, by Thiago R. Galvão. Free firmware under the GPL-3.0 license.<br/>Other manufacturers' names mentioned belong to their owners; there is no affiliation.</p>
+</div>
+</footer>
+<div aria-hidden="true" class="dock" id="dock">
+<span class="dock-price"><span class="lcd caption-4 muted">AURA Keys · SMK-37 Pro</span><b>Free firmware</b></span>
+<a class="btn btn-primary button-sm" href="#instalar" tabindex="-1">Install</a>
+</div>
+<script defer="" src="/firmware/aura-keys/app.js?v=3"></script>
+<script defer="" src="/firmware/aura-keys/kbd.js?v=10"></script>
+</body>
+</html>

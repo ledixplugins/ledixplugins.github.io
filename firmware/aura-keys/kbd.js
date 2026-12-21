@@ -30,6 +30,7 @@
     setTimeout(function () { k.classList.remove("on"); }, 1600);
   }
   function press(id) { var b = $(id); if (!b) return; b.classList.add("on"); setTimeout(function () { b.classList.remove("on"); }, 260); }
+  var EN = document.documentElement.lang === "en";
   function say(t) { cap.style.opacity = "0"; setTimeout(function () { cap.textContent = t; cap.style.opacity = "1"; }, 250); }
 
   /* a frase nas teclas: índices das 37 teclas (0 = o Dó mais grave) */
@@ -42,13 +43,13 @@
   }
 
   var steps = [
-    function () { show("img/tela-abertura.webp?v=2"); say("Liga o teclado: AURA Keys"); },
-    function () { show("img/tela-osc-sb.webp?v=2"); press("kb-bl"); say("SCALE · os três osciladores"); knob(2); },
-    function () { show("img/tela-filt-sb.webp?v=2"); say("K8 · cutoff do filtro, direto"); knob(8); },
-    function () { show("img/tela-fenv-sb.webp?v=2"); say("CHORD · os contornos"); knob(3); },
-    function () { show("img/tela-fx-sb.webp?v=2"); say("FX · reverb, delay, chorus e drive"); knob(4); },
-    function () { press("kb-p0"); show("img/tela-ctrl-sb.webp?v=2"); say("< e > ou os 16 pads escolhem o preset"); },
-    function () { show("img/tela-mix-sb.webp?v=2"); say("K2 a K5 · os knobs da página na tela"); knob(5); }
+    function () { show("/firmware/aura-keys/img/tela-abertura.webp?v=2"); say(EN?"Power on the keyboard: AURA Keys":"Liga o teclado: AURA Keys"); },
+    function () { show("/firmware/aura-keys/img/tela-osc-sb.webp?v=2"); press("kb-bl"); say(EN?"SCALE · the three oscillators":"SCALE · os três osciladores"); knob(2); },
+    function () { show("/firmware/aura-keys/img/tela-filt-sb.webp?v=2"); say(EN?"K8 · filter cutoff, direct":"K8 · cutoff do filtro, direto"); knob(8); },
+    function () { show("/firmware/aura-keys/img/tela-fenv-sb.webp?v=2"); say(EN?"CHORD · the envelopes":"CHORD · os contornos"); knob(3); },
+    function () { show("/firmware/aura-keys/img/tela-fx-sb.webp?v=2"); say(EN?"FX · reverb, delay, chorus and drive":"FX · reverb, delay, chorus e drive"); knob(4); },
+    function () { press("kb-p0"); show("/firmware/aura-keys/img/tela-ctrl-sb.webp?v=2"); say(EN?"< and > or the 16 pads choose the preset":"< e > ou os 16 pads escolhem o preset"); },
+    function () { show("/firmware/aura-keys/img/tela-mix-sb.webp?v=2"); say(EN?"K2 to K5 · the knobs of the page on screen":"K2 a K5 · os knobs da página na tela"); knob(5); }
   ];
   var si = 0, timer = 0, notes = 0;
   function step() { steps[si % steps.length](); si++; }

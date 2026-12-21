@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>AURA Keys · Virtual keyboard (try it in your browser)</title>
+<meta content="Virtual keyboard: play AURA Keys in your browser, on a virtual SMK-37 Pro, before installing it on your keyboard." name="description"/>
+<link href="https://ledixplugins.com.br/firmware/aura-keys/en/teste/" rel="canonical"/><link href="https://ledixplugins.com.br/firmware/aura-keys/teste/" hreflang="x-default" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/en/teste/" hreflang="en" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/teste/" hreflang="pt-BR" rel="alternate"/>
+<meta content="#0E0D0C" name="theme-color"/>
+<link href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" rel="icon" type="image/svg+xml"/><link href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="/assets/fonts/Archivo-var-latin.woff" rel="preload" type="font/woff"/>
+<link href="/firmware/aura-keys/styles.css?v=7" rel="stylesheet"/>
+<script defer="" src="/assets/stats.js?v=2"></script>
+<style>
+:root{--bg:#0E0D0C;--amber:#F5A524;--text:#F2EDE6;--muted:#9a948b;--line:rgba(242,237,230,.1)}
+.page{display:flex;flex-direction:column;align-items:center;padding:92px 12px 40px;user-select:none;-webkit-user-select:none}
+.vhead{width:100%;max-width:1200px;text-align:center;margin:34px 0 6px}.vhead h1{font-size:40px;line-height:44px;font-weight:700;font-variation-settings:"wdth" 70;letter-spacing:-.02em;margin:6px 0 10px}.vhead p{color:var(--muted);max-width:640px;margin:0 auto}
+@media(max-width:620px){.nav .btn{display:none}.nav-home b{display:none}.nav{padding-right:var(--s-300)}}
+.tag{color:var(--amber);font-family:var(--font-lcd);text-transform:uppercase;letter-spacing:.08em;font-size:11px;border:1px solid rgba(245,165,36,.4);border-radius:6px;padding:2px 7px;margin-left:10px;white-space:nowrap}
+.btn.sec{background:#2b2926;color:var(--text)}
+#start{position:fixed;inset:76px 0 0 0;background:rgba(14,13,12,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:60;text-align:center;padding:24px}
+#start h1{margin:0;font-size:34px}#start p{max-width:460px;color:var(--muted);margin:0;line-height:1.5}
+.stage{position:relative;width:100%;max-width:1200px;aspect-ratio:952/388;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);touch-action:none}
+.stage{background:transparent}
+#scr{position:absolute;left:15.02%;top:9.02%;width:6.72%;height:16.49%;image-rendering:pixelated;background:#000;border-radius:2px;z-index:2;pointer-events:none}
+svg.ov{position:absolute;inset:0;width:100%;height:100%}
+.hit,.pad,.fd,.wh{fill:transparent;cursor:pointer}.key{cursor:pointer}.key.w{fill:url(#gk);stroke:#9d998f;stroke-width:.8}.key.b{fill:url(#gb);stroke:#000;stroke-width:.8}
+.key.dn.w{fill:#f5b944}.key.dn.b{fill:#b87410}
+.hit.dn{fill:rgba(245,165,36,.45)}
+.led{fill:#3a2a08;stroke:none}.led.on{fill:var(--amber);filter:drop-shadow(0 0 3px var(--amber))}
+.padv{pointer-events:none}.knobline{stroke:#fff;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+.cap{fill:#d6d4cf!important;stroke-width:1!important}.cap.el{fill:#f26a21!important}.handle{fill:#2b2b2d;stroke:#000;stroke-width:.8;pointer-events:none}
+.wl{stroke:#fff;stroke-width:1.2;opacity:.8;pointer-events:none}
+.themes{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.themes button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}.themes button[aria-pressed=true]{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,165,36,.35)}
+.midi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted);max-width:1200px;width:100%}.mon{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--lcd,#7FD4C1)}.mir{display:flex;gap:6px;align-items:center;cursor:pointer}.midi select{background:#2b2926;color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 10px;font:inherit}.midi .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-size:13px}
+.hint{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.55;max-width:1200px;width:100%}
+.hint kbd{background:#2b2926;border-radius:4px;padding:1px 6px}
+.note{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;max-width:760px;line-height:1.5}
+</style>
+<style id="langsw-css">.langsw{display:flex;gap:8px;align-items:center;margin:0 4px 0 auto;flex:none}.langsw a{display:block;line-height:0;border-radius:5px;opacity:.5;outline-offset:3px;transition:opacity .2s}.langsw a:hover,.langsw a:focus-visible{opacity:1}.langsw a[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px #F5A524}.langsw svg{display:block;width:26px;height:auto}@media(max-width:639px){.langsw{gap:6px}.langsw svg{width:22px}}.nav .langsw+.btn{margin-left:0}</style></head>
+<body>
+<div id="start">
+<h1>AURA Keys in the browser</h1>
+<p>Virtual keyboard: an SMK-37 Pro running the real AURA Keys firmware. Play the keys, turn the knobs and pick presets before installing on your own keyboard.</p>
+<button class="btn btn-primary button-md" id="go">Turn the keyboard on</button>
+<p id="msg" style="font-size:13px"></p>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main" class="nav">
+<a aria-label="Ledix Plugins, see all plugins" class="nav-home" href="/"><img alt="" height="28" src="/assets/ledix-logo.png?v=3" width="54"/><b>LEDIX</b></a>
+<a aria-label="AURA Keys firmware" class="nav-brand" href="/firmware/aura-keys/en/"><b>AURA Keys</b><span class="tag">Virtual keyboard</span></a>
+<ul class="nav-links title-4">
+<li><a href="/firmware/aura-keys/en/">Firmware page</a></li>
+<li><a aria-current="true" href="/firmware/aura-keys/en/teste/">Virtual keyboard</a></li>
+<li><a href="/firmware/aura-keys/instalador/">Install</a></li>
+<li><a href="/firmware/aura-keys/editor/">Editor</a></li>
+<li><a href="/firmware/aura-keys/en/manual/">Manual</a></li>
+<li class="nav-out"><a href="/#plugins">Plugins</a></li>
+</ul>
+<div aria-label="Idioma / Language" class="langsw" role="group"><a aria-label="Português (Brasil)" href="/firmware/aura-keys/teste/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('aura-lang','pt')}catch(e){}" title="Português (Brasil)"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 28 20" width="28"><rect fill="#1b9a46" height="20" rx="3" width="28"></rect><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#f7d417"></path><circle cx="14" cy="10" fill="#27418f" r="4.1"></circle><path d="M10.2 9.2c2.7-.6 5.6-.1 7.7 1.3" fill="none" stroke="#fff" stroke-width=".9"></path></svg></a><a aria-current="true" aria-label="English" href="/firmware/aura-keys/en/teste/" hreflang="en" lang="en" onclick="try{localStorage.setItem('aura-lang','en')}catch(e){}" title="English"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 28 20" width="28"><rect fill="#1d2f6f" height="20" rx="3" width="28"></rect><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4"></path><path d="M0 0 28 20M28 0 0 20" stroke="#c8102e" stroke-width="1.6"></path><path d="M14 0v20M0 10h28" stroke="#fff" stroke-width="6.5"></path><path d="M14 0v20M0 10h28" stroke="#c8102e" stroke-width="3.6"></path></svg></a></div><a class="btn btn-primary button-sm" href="/firmware/aura-keys/instalador/">Install for free</a>
+</nav>
+<main class="page" id="main">
+<div class="stage" id="stage">
+<canvas height="240" id="scr" width="240"></canvas>
+<svg aria-label="SMK-37 Pro" class="ov" id="ov" preserveaspectratio="none" role="img" viewbox="0 0 952 388">
+<defs><lineargradient id="gk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fdfcf9"></stop><stop offset="1" stop-color="#dcd8d0"></stop></lineargradient><lineargradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a3a3c"></stop><stop offset="1" stop-color="#0b0b0c"></stop></lineargradient><radialgradient cx=".35" cy=".3" id="gn" r=".8"><stop offset="0" stop-color="#6d6d72"></stop><stop offset=".6" stop-color="#232326"></stop><stop offset="1" stop-color="#0c0c0d"></stop></radialgradient><lineargradient id="gw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c0c0d"></stop><stop offset=".5" stop-color="#3a3a3d"></stop><stop offset="1" stop-color="#0c0c0d"></stop></lineargradient></defs>
+<g id="body"></g>
+<g id="padv"></g>
+<g id="keys"><path class="key w" d="M42 211 L65 211 L65 314 L80 314 L80 376 L42 376 Z" data-k="0"></path>
+<path class="key w" d="M82 314 L91 314 L91 211 L112 211 L112 314 L120 314 L120 376 L82 376 Z" data-k="2"></path>
+<path class="key w" d="M122 314 L137 314 L137 211 L160 211 L160 376 L122 376 Z" data-k="4"></path>
+<path class="key w" d="M162 211 L184 211 L184 314 L200 314 L200 376 L162 376 Z" data-k="5"></path>
+<path class="key w" d="M202 314 L209 314 L209 211 L229 211 L229 314 L240 314 L240 376 L202 376 Z" data-k="7"></path>
+<path class="key w" d="M242 314 L254 314 L254 211 L274 211 L274 314 L280 314 L280 376 L242 376 Z" data-k="9"></path>
+<path class="key w" d="M282 314 L299 314 L299 211 L319 211 L319 376 L282 376 Z" data-k="11"></path>
+<path class="key w" d="M321 211 L345 211 L345 314 L359 314 L359 376 L321 376 Z" data-k="12"></path>
+<path class="key w" d="M361 314 L370 314 L370 211 L392 211 L392 314 L399 314 L399 376 L361 376 Z" data-k="14"></path>
+<path class="key w" d="M401 314 L417 314 L417 211 L438 211 L438 376 L401 376 Z" data-k="16"></path>
+<path class="key w" d="M440 211 L463 211 L463 314 L478 314 L478 376 L440 376 Z" data-k="17"></path>
+<path class="key w" d="M480 314 L488 314 L488 211 L508 211 L508 314 L517 314 L517 376 L480 376 Z" data-k="19"></path>
+<path class="key w" d="M519 314 L532 314 L532 211 L552 211 L552 314 L557 314 L557 376 L519 376 Z" data-k="21"></path>
+<path class="key w" d="M559 314 L576 314 L576 211 L596 211 L596 376 L559 376 Z" data-k="23"></path>
+<path class="key w" d="M598 211 L623 211 L623 314 L636 314 L636 376 L598 376 Z" data-k="24"></path>
+<path class="key w" d="M638 314 L647 314 L647 211 L669 211 L669 314 L675 314 L675 376 L638 376 Z" data-k="26"></path>
+<path class="key w" d="M677 314 L693 314 L693 211 L714 211 L714 376 L677 376 Z" data-k="28"></path>
+<path class="key w" d="M716 211 L739 211 L739 314 L753 314 L753 376 L716 376 Z" data-k="29"></path>
+<path class="key w" d="M755 314 L763 314 L763 211 L783 211 L783 314 L792 314 L792 376 L755 376 Z" data-k="31"></path>
+<path class="key w" d="M794 314 L807 314 L807 211 L827 211 L827 314 L831 314 L831 376 L794 376 Z" data-k="33"></path>
+<path class="key w" d="M833 314 L851 314 L851 211 L870 211 L870 376 L833 376 Z" data-k="35"></path>
+<path class="key w" d="M872 211 L909 211 L909 376 L872 376 Z" data-k="36"></path>
+<rect class="key b" data-k="1" height="102" rx="2" width="25" x="66" y="211"></rect>
+<rect class="key b" data-k="3" height="102" rx="2" width="24" x="113" y="211"></rect>
+<rect class="key b" data-k="6" height="102" rx="2" width="24" x="185" y="211"></rect>
+<rect class="key b" data-k="8" height="102" rx="2" width="24" x="230" y="211"></rect>
+<rect class="key b" data-k="10" height="102" rx="2" width="24" x="275" y="211"></rect>
+<rect class="key b" data-k="13" height="102" rx="2" width="24" x="346" y="211"></rect>
+<rect class="key b" data-k="15" height="102" rx="2" width="24" x="393" y="211"></rect>
+<rect class="key b" data-k="18" height="102" rx="2" width="24" x="464" y="211"></rect>
+<rect class="key b" data-k="20" height="102" rx="2" width="23" x="509" y="211"></rect>
+<rect class="key b" data-k="22" height="102" rx="2" width="23" x="553" y="211"></rect>
+<rect class="key b" data-k="25" height="102" rx="2" width="23" x="624" y="211"></rect>
+<rect class="key b" data-k="27" height="102" rx="2" width="23" x="670" y="211"></rect>
+<rect class="key b" data-k="30" height="102" rx="2" width="23" x="740" y="211"></rect>
+<rect class="key b" data-k="32" height="102" rx="2" width="23" x="784" y="211"></rect>
+<rect class="key b" data-k="34" height="102" rx="2" width="23" x="828" y="211"></rect></g>
+<g id="ui"></g>
+</svg>
+</div>
+<div aria-label="Keyboard color" class="themes" id="themes" role="group"><span>Keyboard color</span></div>
+<div class="midi" id="midiBox"><button class="btn sec" id="midiBtn" type="button">Connect my MIDI controller</button><select aria-label="MIDI input" hidden="" id="midiSel"></select><label class="mir"><input id="midiMir" type="checkbox"/> Mirror knobs, faders, wheels and pads (SMK-37)</label><span class="mon" id="midiMon"></span><span id="midiMsg" role="status"></span></div>
+<p class="hint">Knobs K1 to K8: drag up or down, or use the mouse wheel. Keys: click, or play on your computer keyboard (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). The <kbd>&lt;</kbd> <kbd>&gt;</kbd> buttons change preset; the 16 pads pick the preset on the page.</p>
+<p class="note">This is a simulation of the firmware running in your browser, without the real keyboard. The sound and the response of the controls may differ a little from the device.</p>
+</main>
+<footer class="footer">
+<div class="wrap footer-inner caption-4 muted">
+<a href="/">All plugins</a>
+<a href="/aurasynth/">AURA Synth</a>
+<a href="/aurapad/">AURA Pad</a>
+<a href="/auratone/">AURA Tone</a>
+<a href="/firmware/aura-keys/en/">AURA Keys</a>
+<a href="/apoiar/">Support</a>
+<a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
+<a href="https://www.instagram.com/ledixplugins/" rel="noopener" target="_blank">@ledixplugins</a>
+<p class="footer-legal">© 2026 Ledix Plugins, by Thiago R. Galvão. Free firmware under the GPL-3.0 license.<br/>Other manufacturers' names mentioned belong to their owners; there is no affiliation.</p>
+</div>
+</footer>
+<script type="module">
+const EN=document.documentElement.lang==="en";
+const NS="http://www.w3.org/2000/svg",$=s=>document.querySelector(s),ui=$("#ov #ui"),padv=$("#padv");
+const el=(t,a,p=ui)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let node=null,ctx=null;const send=m=>node&&node.port.postMessage(m);
+const pt=(e)=>{const s=$("#ov").getBoundingClientRect();return{x:(e.clientX-s.left)/s.width*952,y:(e.clientY-s.top)/s.height*388}};
+/* knobs K1..K8 */
+const KX=[271,328,385,440,497,551,608,666],KY=48,ang=KX.map((_,i)=>i===0?60:0),lines=[],KS=[],FS=[],WS=[],PSET=[];
+KX.forEach((x,i)=>{
+ const l=el("line",{class:"knobline",x1:x,y1:KY-4,x2:x,y2:KY-14});lines[i]=l;
+ const draw=()=>l.setAttribute("transform",`rotate(${ang[i]} ${x} ${KY})`);draw();
+ const h=el("circle",{class:"hit",cx:x,cy:KY,r:19});h.style.cursor="ns-resize";
+ const step=n=>{ang[i]=Math.max(-135,Math.min(135,ang[i]+n*9));draw();send({type:"enc",e:i,n})};
+ KS[i]=step;let y0=null;h.addEventListener("pointerdown",e=>{y0=e.clientY;h.setPointerCapture(e.pointerId)});
+ h.addEventListener("pointermove",e=>{if(y0===null)return;const dy=y0-e.clientY;if(Math.abs(dy)>=6){step(dy>0?1:-1);y0=e.clientY}});
+ h.addEventListener("pointerup",()=>y0=null);h.addEventListener("wheel",e=>{e.preventDefault();step(e.deltaY<0?1:-1)},{passive:false});
+});
+/* buttons: index -> [x,y,w,h]; LED dots */
+const B=[];const set=(i,x,y,w,h)=>B[i]=[x,y,w,h];
+set(0,146,117,28,13);set(1,179,117,28,13);set(2,146,132,28,15);set(3,179,132,28,15);set(4,146,151,28,14);set(5,179,151,28,14);
+for(let c=0;c<6;c++){set(6+c,716+c*32,135,30,15);set(12+c,716+c*32,153,30,16)}
+const leds=[];
+B.forEach((r,i)=>{const [x,y,w,h]=r;
+ leds[i]=el("circle",{class:"led",cx:x+w/2,cy:y-3,r:1.8});
+ const e=el("rect",{class:"hit",x,y,width:w,height:h,rx:3});let held=0;
+ const dn=ev=>{ev.preventDefault();e.classList.add("dn");e.setPointerCapture(ev.pointerId);send({type:"buttons",mask:(window.__m|=1<<i)>>>0})};
+ const up=()=>{if(e.classList.contains("dn")){e.classList.remove("dn");send({type:"buttons",mask:(window.__m&=~(1<<i))>>>0})}};
+ e.addEventListener("pointerdown",dn);e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up);
+});window.__m=0;
+/* pads (hardware order): top row 0..7, bottom row 8..15 */
+const PX=[249,305,361,417,474,530,586,642],PW=[44,44,45,45,45,45,45,44];
+const pv=[];
+for(let r=0;r<2;r++)for(let c=0;c<8;c++){const p=r===0?c:8+c,y=r===0?80:123,h=r===0?37:36;
+ pv[p]=el("rect",{class:"padv",x:PX[c],y,width:PW[c],height:h,rx:4,fill:"#3b3f48"},padv);
+ const e=el("rect",{class:"pad",x:PX[c],y,width:PW[c],height:h,rx:4});
+ e.addEventListener("pointerdown",ev=>{ev.preventDefault();pv[p].setAttribute("stroke","#fff");e.setPointerCapture(ev.pointerId);send({type:"pad",p,vel:100})});
+ PSET[p]=(v)=>{if(v){pv[p].setAttribute("stroke","#F5A524");pv[p].setAttribute("stroke-width","3");send({type:"pad",p,vel:v})}else{pv[p].removeAttribute("stroke");pv[p].removeAttribute("stroke-width");send({type:"pad",p,vel:0})}};
+ const up=()=>{if(pv[p].getAttribute("stroke")){pv[p].removeAttribute("stroke");send({type:"pad",p,vel:0})}};e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up);}
+/* faders 1..4: x centers, track y 50..132 */
+const FX=[727,786,845,899],FT=46,FB=116,fh=[];
+FX.forEach((x,i)=>{el("rect",{x:x-2,y:FT-4,width:4,height:FB-FT+8,rx:2,fill:"rgba(0,0,0,.45)"});
+ const hd=el("rect",{x:x-11,y:FB-7,width:22,height:14,rx:2,class:"handle cap"});fh[i]=hd;
+ const t=el("rect",{class:"fd",x:x-16,y:FT-8,width:32,height:FB-FT+16});
+ const move=e=>{const y=Math.max(FT,Math.min(FB,pt(e).y)),v=Math.round((FB-y)/(FB-FT)*127);hd.setAttribute("y",y-7);send({type:"fader",i,v})};
+ FS[i]=v=>{hd.setAttribute("y",FB-v/127*(FB-FT)-7);send({type:"fader",i,v})};
+ let on=false;t.addEventListener("pointerdown",e=>{on=true;t.setPointerCapture(e.pointerId);move(e)});t.addEventListener("pointermove",e=>on&&move(e));t.addEventListener("pointerup",()=>on=false);});
+/* wheels: pitch x38..75, mod x83..118, y55..140 (spring on pitch) */
+[["pitch",56,0,535,true],["mod",100,1,615,false]].forEach(([n,x,i,rest,spring])=>{
+ const y0=60,y1=138,mid=(y0+y1)/2;const ln=el("rect",{class:"handle",x:x-16,y:spring?mid-2:y1-4,width:32,height:4,rx:1,opacity:.9});
+ const t=el("rect",{class:"wh",x:x-19,y:y0-6,width:38,height:y1-y0+12});
+ const move=e=>{const y=Math.max(y0,Math.min(y1,pt(e).y)),raw=Math.round((y1-y)/(y1-y0)*1023);ln.setAttribute("y",y-2);send({type:"wheel",i,raw})};
+ WS[i]=raw=>{ln.setAttribute("y",y1-raw/1023*(y1-y0)-2);send({type:"wheel",i,raw})};
+ let on=false;t.addEventListener("pointerdown",e=>{on=true;t.setPointerCapture(e.pointerId);move(e)});t.addEventListener("pointermove",e=>on&&move(e));
+ t.addEventListener("pointerup",()=>{on=false;if(spring){ln.setAttribute("y",mid-2);send({type:"wheel",i,raw:rest})}});});
+/* keys */
+const keyEl={};document.querySelectorAll("#keys .key").forEach(k=>{const n=+k.dataset.k;keyEl[n]=k;
+ const vel=e=>{const b=k.getBoundingClientRect();return Math.max(35,Math.min(127,Math.round(40+87*((e.clientY-b.top)/b.height))))};
+ k.addEventListener("pointerdown",e=>{e.preventDefault();k.classList.add("dn");k.setPointerCapture(e.pointerId);send({type:"key",k:n,vel:vel(e)})});
+ const up=()=>{if(k.classList.contains("dn")){k.classList.remove("dn");send({type:"key",k:n,vel:0})}};k.addEventListener("pointerup",up);k.addEventListener("pointercancel",up)});
+const KM={a:12,w:13,s:14,e:15,d:16,f:17,t:18,g:19,y:20,h:21,u:22,j:23,k:24,o:25,l:26,p:27,";":28,"'":29,z:0,x:2,c:4,v:5,b:7,n:9,m:11};
+addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.add("dn");send({type:"key",k,vel:96})});
+addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.remove("dn");send({type:"key",k,vel:0})});
+
+/* visual do SMK-37 Pro desenhado em SVG; a cor troca o chassi */
+const THEMES=[[EN?"White":"Branco","#e9e7e2","#1d1d1f"],[EN?"Red":"Vermelho","#a91f29","#f6e9e6"],[EN?"Black":"Preto","#1e1e20","#e9e7e2"],[EN?"Pink":"Rosa","#f0b3c2","#2a1a1e"],[EN?"Elite gray":"Cinza Elite","#6e7176","#f1ece4",1]];
+var PADOFF="#3b3f48";const body=$("#body");
+const bel=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!==undefined)e.textContent=tx;body.appendChild(e);return e};
+function drawBody(ti){const [,c,ink,el]=THEMES[ti];body.textContent="";PADOFF=el?"#f3e9d6":"#3b3f48";fh.forEach(h=>h.classList.toggle("el",!!el));
+ const sg=(id,a)=>{const st=document.querySelectorAll("#"+id+" stop");a.forEach((v,i)=>st[i].setAttribute("stop-color",v))};
+ sg("gb",el?["#ff7a30","#d9500f"]:["#3a3a3c","#0b0b0c"]);sg("gn",el?["#ffb184","#f26a21","#b8440c"]:["#6d6d72","#232326","#0c0c0d"]);sg("gw",el?["#c4470d","#ff7a30","#c4470d"]:["#0c0c0d","#3a3a3d","#0c0c0d"]);
+ bel("rect",{x:3,y:3,width:946,height:382,rx:16,fill:c,stroke:"rgba(0,0,0,.45)","stroke-width":1.5});
+ bel("rect",{x:3,y:3,width:946,height:60,rx:16,fill:"rgba(255,255,255,.06)"});
+ const tx=(x,y,t,sz=7,w=600,an="middle",o=.85)=>bel("text",{x,y,"text-anchor":an,"font-size":sz,"font-weight":w,fill:ink,opacity:o,"font-family":"system-ui,sans-serif","letter-spacing":".04em"},t);
+ /* faixa do teclado */
+ bel("rect",{x:24,y:197,width:904,height:186,rx:6,fill:"#0c0c0d"});
+ /* rodas */
+ [["PITCH",56],["MOD",100]].forEach(([n,x])=>{tx(x,31,n,8,700);bel("rect",{x:x-19,y:40,width:38,height:112,rx:10,fill:"#0a0a0b"});bel("rect",{x:x-15,y:46,width:30,height:100,rx:8,fill:"url(#gw)"});for(let y=58;y<140;y+=7)bel("line",{x1:x-14,x2:x+14,y1:y,y2:y,stroke:"rgba(255,255,255,.07)"})});
+ bel("text",{x:38,y:180,"font-size":22,"font-weight":800,fill:ink,"font-family":"system-ui,sans-serif","letter-spacing":".02em"},"SMK 37");
+ /* tela */
+ bel("rect",{x:136,y:27,width:80,height:78,rx:7,fill:"#050506",stroke:"rgba(0,0,0,.6)"});
+ /* banco de pads */
+ bel("rect",{x:141,y:111,width:70,height:58,rx:6,fill:"#17171a"});
+ /* knobs */
+ KX.forEach((x,i)=>{tx(x,20,"K"+(i+1),7);bel("circle",{cx:x,cy:KY,r:21,fill:"rgba(0,0,0,.22)"});bel("circle",{cx:x,cy:KY,r:18,fill:"url(#gn)",stroke:"#000"});bel("circle",{cx:x,cy:KY,r:12,fill:"none",stroke:"rgba(255,255,255,.08)"})});
+ /* pads: moldura */
+ bel("rect",{x:243,y:74,width:450,height:92,rx:8,fill:"rgba(0,0,0,.18)"});
+ /* transporte impresso */
+ ["▶","⏸","●","«","»","◁","▷"].forEach((g,i)=>tx(PX[i]+22,181,g,9,700,"middle",.7));tx(PX[7]+22,181,"UNDO",6.5);
+ /* botoes da direita */
+ bel("rect",{x:711,y:128,width:205,height:46,rx:6,fill:"#17171a"});
+ /* faders */
+ FX.forEach((x,i)=>{tx(x,24,"FADER"+(i+1),6.5);bel("rect",{x:x-3,y:FT-6,width:6,height:FB-FT+12,rx:3,fill:"#0a0a0b"});for(let y=FT;y<=FB;y+=13)bel("line",{x1:x-9,x2:x-5,y1:y,y2:y,stroke:ink,opacity:.4})});
+ /* rotulos dos botoes do painel esquerdo e direito */
+ BTN_L.forEach((l,i)=>{const r=B[i];bel("rect",{x:r[0],y:r[1],width:r[2],height:r[3],rx:3,fill:el?"#f26a21":"#2b2b2f",stroke:el?"#a53a08":"#000"});bel("text",{x:r[0]+r[2]/2,y:r[1]+r[3]/2+2.4,"text-anchor":"middle","font-size":l.length>7?4.3:l.length>5?4.9:5.6,"font-weight":700,fill:el?"#fff4ea":"#e8e8ea","font-family":"system-ui,sans-serif"},l)});
+ /* legendas das teclas (faixa impressa) */
+ tx(476,193,"PRE 1…PRE 8",6,500,"middle",.45);
+}
+const BTN_L=["KNOB BANK","FADER BANK","<",">","OCTAVE −","OCTAVE +","ARP","NOTE REPEAT","SCALE","CHORD","GLOBE","BT","PATCH","PARA","EFX","SEQ","SEQ PLAY","SEQ REC"];
+const padFill=e=>{const c=e.dataset.c;if(!c)return e.setAttribute("fill",PADOFF);const [r,g,b]=c.split(",").map(Number);e.setAttribute("fill",PADOFF!=="#3b3f48"&&r+g+b<90?PADOFF:`rgb(${r},${g},${b})`)};
+const paint=t=>{drawBody(t);pv.forEach(e=>e&&padFill(e));try{localStorage.setItem("aurakeys-tema",t)}catch(e){}document.querySelectorAll("#themes button").forEach((b,j)=>b.setAttribute("aria-pressed",j===t))};
+THEMES.forEach((t,i)=>{const b=document.createElement("button");b.style.background=t[1];b.title=t[0];b.setAttribute("aria-label",t[0]);b.setAttribute("aria-pressed",i===0);b.addEventListener("click",()=>paint(i));$("#themes").appendChild(b)});
+let t0=0;try{t0=+localStorage.getItem("aurakeys-tema")||0}catch(e){}paint(t0);
+/* screen and LEDs */
+const cv=$("#scr"),cx=cv.getContext("2d"),img=cx.createImageData(240,240);
+function showFrame(fb){const d=img.data;for(let i=0;i<57600;i++){const x=fb[i],v=((x&255)<<8)|(x>>8);d[i*4]=((v>>11)&31)*255/31;d[i*4+1]=((v>>5)&63)*255/63;d[i*4+2]=(v&31)*255/31;d[i*4+3]=255}cx.putImageData(img,0,0)}
+function showLeds(m,pads){leds.forEach((l,i)=>l.classList.toggle("on",!!(m>>i&1)));
+ if(pads)pads.forEach((c,i)=>{const e=pv[i];if(!e)return;const rgb=c&0xffffff;if(rgb){const r=rgb>>16,g=rgb>>8&255,b=rgb&255;e.dataset.c=r+","+g+","+b;padFill(e)}else{e.dataset.c="";padFill(e)}})}
+$("#go").addEventListener("click",async()=>{
+ $("#msg").textContent="Carregando…";
+ try{
+  ctx=new AudioContext({latencyHint:"interactive"});
+  await ctx.audioWorklet.addModule("/firmware/aura-keys/teste/worklet.js");
+  const wasm=await (await fetch("/firmware/aura-keys/teste/felucca.wasm")).arrayBuffer();
+  node=new AudioWorkletNode(ctx,"fmini-smk",{outputChannelCount:[2]});node.connect(ctx.destination);
+  let saved={};try{saved=JSON.parse(localStorage.getItem("aurakeys-emu")||"{}")}catch(e){}
+  node.port.onmessage=e=>{const m=e.data;
+   if(m.type==="ready"){$("#start").remove()}
+   else if(m.type==="error"){$("#msg").textContent="Erro: "+m.message}
+   else if(m.type==="frame"){if(m.fb)showFrame(m.fb);if(m.leds!==undefined)showLeds(m.leds,m.pads);
+    if(m.sectors){try{const o={};for(const k in m.sectors)o[k]=Array.from(m.sectors[k]);localStorage.setItem("aurakeys-emu",JSON.stringify({sectors:o}))}catch(e){}}}};
+  node.port.postMessage({type:"load",wasm,sectors:saved.sectors,faders:[0,0,0,0]});
+  document.addEventListener("visibilitychange",()=>send({type:"visible",on:!document.hidden}));
+ }catch(err){$("#msg").textContent=(EN?"Could not start: ":"Não deu para iniciar: ")+err.message}
+});
+
+/* controlador MIDI do usuário (Web MIDI): as mensagens vão direto ao firmware, como se viessem do USB */
+(function(){
+ const btn=$("#midiBtn"),sel=$("#midiSel"),msg=$("#midiMsg");let acc=null,cur=null;
+ if(!navigator.requestMIDIAccess){btn.disabled=true;msg.textContent=(EN?"This browser has no Web MIDI. Use Chrome or Edge on a computer.":"Este navegador não tem Web MIDI. Use o Chrome ou o Edge no computador.");return}
+ const mir=$("#midiMir"),last={};let lastK=[64,64,64,64,64,64,64,64];
+ const mon=$("#midiMon");const onmsg=e=>{const d=e.data;if(!d||d.length<2)return;const st=d[0];if(st>=0xF0)return;
+  const t=st&0xF0,ch=st&15,a=d[1],b=d.length>2?d[2]:0;
+  mon.textContent=EN?"Last message: "+({0x80:"note off",0x90:"note on",0xB0:"CC",0xE0:"pitch bend",0xA0:"aftertouch",0xC0:"program",0xD0:"pressure"}[t]||"other")+", channel "+(ch+1)+", "+a+(d.length>2?", value "+b:""):"Última mensagem: "+({0x80:"nota off",0x90:"nota on",0xB0:"CC",0xE0:"pitch bend",0xA0:"aftertouch",0xC0:"programa",0xD0:"pressão"}[t]||"outra")+", canal "+(ch+1)+", "+a+(d.length>2?", valor "+b:"");
+  if(mir.checked){
+   if(t===0xB0&&a>=102&&a<=109){const i=a-102,n=b-lastK[i];lastK[i]=b;if(n&&KS[i]){ang[i]=Math.max(-135,Math.min(135,ang[i]+n*9));lines[i].setAttribute("transform",`rotate(${ang[i]} ${KX[i]} ${KY})`);send({type:"enc",e:i,n})}return}
+   if(t===0xB0&&a>=110&&a<=113){FS[a-110](b);return}
+   if(t===0xB0&&a===1){WS[1](Math.round(b/127*1023));return}
+   if(t===0xE0){const v=(b<<7)|a;WS[0](Math.round(v>=8192?535+(v-8192)/8191*488:v/8192*535));return}
+   if((t===0x90||t===0x80)&&a>=36&&a<=51){PSET[a<44?8+a-36:a-44](t===0x90&&b>0?b:0);return}
+   if((t===0x90||t===0x80)&&keyEl[a-53]){const k=a-53,on=t===0x90&&b>0;keyEl[k].classList.toggle("dn",on);send({type:"key",k,vel:on?b:0});return}}
+  send({type:"midi",data:[st,a,b]});
+  const k=a-53;if((t===0x90||t===0x80)&&keyEl[k]){keyEl[k].classList.toggle("dn",t===0x90&&b>0)}};
+ function pick(){if(cur)cur.onmidimessage=null;cur=null;const id=sel.value;if(!id)return;cur=acc.inputs.get(id);if(cur){cur.onmidimessage=onmsg;mir.checked=/smk.?37/i.test(cur.name||"");lastK=[64,64,64,64,64,64,64,64];msg.textContent=(EN?"Connected: ":"Conectado: ")+cur.name+(mir.checked?(EN?". The on-screen controls follow your keyboard.":". Os controles do desenho acompanham o seu teclado."):(EN?". Play your keyboard.":". Toque no seu teclado."))}}
+ function list(){const ins=[...acc.inputs.values()];sel.innerHTML="";
+  if(!ins.length){sel.hidden=true;msg.textContent=(EN?"No controller found. Plug in the USB cable and click again.":"Nenhum controlador encontrado. Ligue o cabo USB e clique de novo.");if(cur){cur.onmidimessage=null;cur=null}return}
+  ins.forEach(i=>{const o=document.createElement("option");o.value=i.id;o.textContent=i.name||(EN?"MIDI input":"Entrada MIDI");sel.appendChild(o)});
+  sel.hidden=ins.length<2;pick()}
+ btn.addEventListener("click",async()=>{
+  if(!node){msg.textContent=(EN?"Turn the keyboard on first (the start button).":"Ligue o teclado primeiro (botão do início).");return}
+  try{acc=await navigator.requestMIDIAccess({sysex:false});acc.onstatechange=list;list();btn.textContent="Procurar de novo"}
+  catch(err){msg.textContent=(EN?"The browser did not allow MIDI access. Allow it and try again.":"O navegador não deixou acessar o MIDI. Permita o acesso e tente de novo.")}});
+ sel.addEventListener("change",pick);
+})();
+</script>
+</body>
+</html>
