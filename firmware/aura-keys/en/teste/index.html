@@ -253,7 +253,7 @@ $("#go").addEventListener("click",async()=>{
 (function(){
  const btn=$("#midiBtn"),sel=$("#midiSel"),msg=$("#midiMsg");let acc=null,cur=null;
  if(!navigator.requestMIDIAccess){btn.disabled=true;msg.textContent=(EN?"This browser has no Web MIDI. Use Chrome or Edge on a computer.":"Este navegador não tem Web MIDI. Use o Chrome ou o Edge no computador.");return}
- const mir=$("#midiMir"),last={};let lastK=[64,64,64,64,64,64,64,64];
+ const mir=$("#midiMir"),last={},HL={};let lastK=[64,64,64,64,64,64,64,64];
  const mon=$("#midiMon");const onmsg=e=>{const d=e.data;if(!d||d.length<2)return;const st=d[0];if(st>=0xF0)return;
   const t=st&0xF0,ch=st&15,a=d[1],b=d.length>2?d[2]:0;
   mon.textContent=EN?"Last message: "+({0x80:"note off",0x90:"note on",0xB0:"CC",0xE0:"pitch bend",0xA0:"aftertouch",0xC0:"program",0xD0:"pressure"}[t]||"other")+", channel "+(ch+1)+", "+a+(d.length>2?", value "+b:""):"Última mensagem: "+({0x80:"nota off",0x90:"nota on",0xB0:"CC",0xE0:"pitch bend",0xA0:"aftertouch",0xC0:"programa",0xD0:"pressão"}[t]||"outra")+", canal "+(ch+1)+", "+a+(d.length>2?", valor "+b:"");
@@ -265,8 +265,10 @@ $("#go").addEventListener("click",async()=>{
    if((t===0x90||t===0x80)&&a>=36&&a<=51){PSET[a<44?8+a-36:a-44](t===0x90&&b>0?b:0);return}
    if((t===0x90||t===0x80)&&keyEl[a-53]){const k=a-53,on=t===0x90&&b>0;keyEl[k].classList.toggle("dn",on);send({type:"key",k,vel:on?b:0});return}}
   send({type:"midi",data:[st,a,b]});
-  const k=a-53;if((t===0x90||t===0x80)&&keyEl[k]){keyEl[k].classList.toggle("dn",t===0x90&&b>0)}};
- function pick(){if(cur)cur.onmidimessage=null;cur=null;const id=sel.value;if(!id)return;cur=acc.inputs.get(id);if(cur){cur.onmidimessage=onmsg;mir.checked=/smk.?37/i.test(cur.name||"");lastK=[64,64,64,64,64,64,64,64];msg.textContent=(EN?"Connected: ":"Conectado: ")+cur.name+(mir.checked?(EN?". The on-screen controls follow your keyboard.":". Os controles do desenho acompanham o seu teclado."):(EN?". Play your keyboard.":". Toque no seu teclado."))}}
+  /* other controllers: the sound is the real note; the drawing shows the same note name, folded into the 37 keys of the picture */
+  if(t===0x90||t===0x80){const on=t===0x90&&b>0,r=a-53,m=((r%12)+12)%12,key=r>=0&&r<=36?r:r<0?m:24+m;
+   if(keyEl[key]){HL[key]=Math.max(0,(HL[key]||0)+(on?1:-1));keyEl[key].classList.toggle("dn",HL[key]>0)}}};
+ function pick(){if(cur)cur.onmidimessage=null;cur=null;const id=sel.value;if(!id)return;cur=acc.inputs.get(id);if(cur){cur.onmidimessage=onmsg;mir.checked=/smk.?37/i.test(cur.name||"");lastK=[64,64,64,64,64,64,64,64];for(const q in HL){HL[q]=0;keyEl[q]&&keyEl[q].classList.remove("dn")}msg.textContent=(EN?"Connected: ":"Conectado: ")+cur.name+(mir.checked?(EN?". The on-screen controls follow your keyboard.":". Os controles do desenho acompanham o seu teclado."):(EN?". Play your keyboard.":". Toque no seu teclado."))}}
  function list(){const ins=[...acc.inputs.values()];sel.innerHTML="";
   if(!ins.length){sel.hidden=true;msg.textContent=(EN?"No controller found. Plug in the USB cable and click again.":"Nenhum controlador encontrado. Ligue o cabo USB e clique de novo.");if(cur){cur.onmidimessage=null;cur=null}return}
   ins.forEach(i=>{const o=document.createElement("option");o.value=i.id;o.textContent=i.name||(EN?"MIDI input":"Entrada MIDI");sel.appendChild(o)});
