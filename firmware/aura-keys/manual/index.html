@@ -124,7 +124,7 @@
 <tr><td>Teclas</td><td>As 37 teclas tocam com intensidade do toque (velocity). Se o VELOCITY SENS. do preset estiver em OFF, todas as notas soam no mesmo volume.</td></tr></table></div>
 <h3>Botões</h3>
 <div class="tblw"><table><tr><th>Botão</th><th>No AURA Keys</th></tr>
-<tr><td>PATCH</td><td>Volta à página <b>FILT</b> e fecha as janelas abertas.</td></tr>
+<tr><td>PATCH</td><td>Volta à página <b>FILT</b> e fecha as janelas abertas. Segurado: liga e desliga os bancos de presets.</td></tr>
 <tr><td>PARA</td><td>Abre a página FILT. Apertado de novo na FILT, abre o <b>PRESET SETTINGS</b>. Na janela de tap tempo, é o botão de bater o tempo.</td></tr>
 <tr><td>SCALE</td><td>Abre a página <b>OSC</b>. De novo, a página <b>MIX</b>. Na janela do delay, bate o tempo.</td></tr>
 <tr><td>CHORD</td><td>Abre a página <b>F.ENV</b>. De novo, a <b>A.ENV</b>.</td></tr>
@@ -244,6 +244,14 @@
 <li><b>16 pads</b>: os 16 presets da página atual. Para ir a outra página de 16, use as setas até ela.</li>
 <li><b>Program Change</b> por MIDI: o número do programa escolhe o preset. Com Bank Select (CC 0) em 1, soma 100: banco 1, programa 5 = preset 105. Um número sem preset é ignorado.</li></ul>
 <p>Ao trocar de preset, a página aberta na tela continua a mesma, para você seguir mexendo no mesmo bloco.</p>
+<h3>Bancos</h3>
+<p>Um banco é uma lista curta dos presets que você mais usa, para trocar entre eles sem passar pelos 28. São <b>5 bancos (A a E)</b>, com até <b>8 presets</b> cada, e você pode dar um nome de até 8 letras a cada um.</p>
+<ul><li><b>Ligar e desligar:</b> segure <span class="kbd">PATCH</span> por meio segundo. A tela mostra BANKS ON ou BANKS OFF, e o LED do PATCH pisca enquanto os bancos estão ligados.</li>
+<li><b>Trocar de banco:</b> com os bancos ligados, toque em <span class="kbd">PATCH</span>. A tela mostra o banco (por exemplo A 2/4: banco A, segundo preset de quatro). Bancos vazios são pulados.</li>
+<li><b>Andar pelo banco:</b> <span class="kbd">&lt;</span> e <span class="kbd">&gt;</span> passam só pelos presets do banco. Trocar de banco não muda o som que está tocando: o preset novo carrega quando você usa <span class="kbd">&lt;</span> ou <span class="kbd">&gt;</span>.</li>
+<li><b>Colocar um preset no banco:</b> escolha o preset, segure <span class="kbd">PATCH</span> e toque em <span class="kbd">&gt;</span>. A tela diz ADDED. Se o banco já tem 8, diz BANK FULL; se o preset já está nele, ALREADY IN.</li>
+<li><b>Tirar do banco:</b> segure <span class="kbd">PATCH</span> e toque em <span class="kbd">&lt;</span> (REMOVED).</li></ul>
+<p>Ao desligar os bancos, <span class="kbd">&lt;</span> e <span class="kbd">&gt;</span> voltam a passar por todos os presets. Os bancos e o estado (ligado ou não, e o banco em uso) ficam gravados: o teclado volta como você deixou. Os pads e os sons não mudam. Também dá para montar os bancos, renomear e mudar a ordem pelo editor, na aba <b>BANCOS</b>.</p>
 <h3>Categorias</h3>
 <p>Cada preset tem uma categoria (BASS, LEAD, PAD, PLUCK, KEYS ou FX), usada pelo filtro de categorias do teclado. A categoria fica com a posição do preset.</p>
 </section>
@@ -351,8 +359,9 @@
 <tr><td>Salvar som / Abrir som</td><td>Guarda o som atual num arquivo e abre de volta, para trocar sons com outras pessoas.</td></tr>
 <tr><td>A / B</td><td>Compara dois ajustes e copia um para o outro.</td></tr>
 <tr><td>Aleatorizar</td><td>Cria variações do som atual, com a quantidade de variação que você escolher.</td></tr>
-<tr><td>Fazer backup (.bkp)</td><td>Lê todos os presets do teclado, os seus também, e salva num arquivo.</td></tr>
-<tr><td>Restaurar backup (.bkp)</td><td>Grava os presets de um backup. O teclado pergunta antes: gire o <span class="kbd">K7</span> até YES e aperte <span class="kbd">BT</span>. Também dá para restaurar presets um a um.</td></tr>
+<tr><td>Bancos</td><td>A aba <b>BANCOS</b> mostra os 5 bancos: dê um nome de até 8 letras, coloque presets, mude a ordem e tire. Cada mudança é gravada no teclado na hora.</td></tr>
+<tr><td>Fazer backup (.bkp)</td><td>Lê todos os presets do teclado, os seus também, e os bancos, e salva num arquivo.</td></tr>
+<tr><td>Restaurar backup (.bkp)</td><td>Grava os presets e os bancos de um backup (um backup antigo, sem bancos, deixa os bancos do teclado como estão). O teclado pergunta antes: gire o <span class="kbd">K7</span> até YES e aperte <span class="kbd">BT</span>. Também dá para restaurar presets um a um.</td></tr>
 <tr><td>Alterar ordem</td><td>Arraste os presets para a nova posição. Para mover vários, clique no primeiro e Shift+clique no último. Salvar no dispositivo grava todos e confere um por um.</td></tr>
 <tr><td>Renomear</td><td>Dentro de Alterar ordem, dê dois cliques num preset e digite o nome novo. Só o nome muda: o som, os ajustes e a categoria ficam iguais.</td></tr>
 <tr><td>Presets de fábrica</td><td>Restaura um preset, ou os 28, ao original de fábrica. Restaurar todos apaga os presets que você criou.</td></tr></table></div>

@@ -118,7 +118,7 @@
 <tr><td>Keys</td><td>The 37 keys play with touch intensity (velocity). If the preset's VELOCITY SENS. is OFF, all notes sound at the same volume.</td></tr></table></div>
 <h3>Buttons</h3>
 <div class="tblw"><table><tr><th>Button</th><th>In AURA Keys</th></tr>
-<tr><td>PATCH</td><td>Goes back to the <b>FILT</b> page and closes any open windows.</td></tr>
+<tr><td>PATCH</td><td>Goes back to the <b>FILT</b> page and closes any open windows. Held: turns the preset banks on and off.</td></tr>
 <tr><td>PARA</td><td>Opens the FILT page. Pressed again on FILT, it opens <b>PRESET SETTINGS</b>. In the tap tempo window, it is the button you tap the tempo on.</td></tr>
 <tr><td>SCALE</td><td>Opens the <b>OSC</b> page. Again, the <b>MIX</b> page. In the delay window, it taps the tempo.</td></tr>
 <tr><td>CHORD</td><td>Opens the <b>F.ENV</b> page. Again, <b>A.ENV</b>.</td></tr>
@@ -228,6 +228,14 @@
 <li><b>16 pads</b>: the 16 presets of the current page. To go to another page of 16, use the arrows until you get there.</li>
 <li><b>Program Change</b> over MIDI: the program number chooses the preset. With Bank Select (CC 0) at 1, it adds 100: bank 1, program 5 = preset 105. A number with no preset is ignored.</li></ul>
 <p>When you change preset, the page open on screen stays the same, so you can keep working on the same block.</p>
+<h3>Banks</h3>
+<p>A bank is a short list of the presets you use most, so you can move between them without going through all 28. There are <b>5 banks (A to E)</b>, each with up to <b>8 presets</b>, and each can have a name of up to 8 letters.</p>
+<ul><li><b>Turn on and off:</b> hold <span class="kbd">PATCH</span> for half a second. The screen shows BANKS ON or BANKS OFF, and the PATCH LED blinks while banks are on.</li>
+<li><b>Change bank:</b> with banks on, tap <span class="kbd">PATCH</span>. The screen shows the bank (for example A 2/4: bank A, second of four presets). Empty banks are skipped.</li>
+<li><b>Walk through the bank:</b> <span class="kbd">&lt;</span> and <span class="kbd">&gt;</span> go through the bank's presets only. Changing bank does not change the sound that is playing: the new preset loads when you use <span class="kbd">&lt;</span> or <span class="kbd">&gt;</span>.</li>
+<li><b>Put a preset in the bank:</b> choose the preset, hold <span class="kbd">PATCH</span> and tap <span class="kbd">&gt;</span>. The screen says ADDED. If the bank already has 8, it says BANK FULL; if the preset is already in it, ALREADY IN.</li>
+<li><b>Take it out:</b> hold <span class="kbd">PATCH</span> and tap <span class="kbd">&lt;</span> (REMOVED).</li></ul>
+<p>With banks off, <span class="kbd">&lt;</span> and <span class="kbd">&gt;</span> go through all the presets again. The banks and their state (on or off, and the bank in use) are kept: the keyboard comes back as you left it. The pads and the sounds do not change. You can also build the banks, rename them and change their order in the editor, on the <b>BANKS</b> tab.</p>
 <h3>Categories</h3>
 <p>Each preset has a category (BASS, LEAD, PAD, PLUCK, KEYS or FX), used by the keyboard's category filter. The category stays with the preset's position.</p>
 </section>
@@ -327,8 +335,9 @@
 <tr><td>Save sound / Open sound</td><td>Saves the current sound to a file and opens it back, to swap sounds with other people.</td></tr>
 <tr><td>A / B</td><td>Compares two settings and copies one to the other.</td></tr>
 <tr><td>Randomize</td><td>Creates variations of the current sound, with the amount of variation you choose.</td></tr>
-<tr><td>Make a backup (.bkp)</td><td>Reads all the presets on the keyboard, yours too, and saves them to a file.</td></tr>
-<tr><td>Restore a backup (.bkp)</td><td>Writes the presets from a backup. The keyboard asks first: turn <span class="kbd">K7</span> to YES and press <span class="kbd">BT</span>. You can also restore presets one by one.</td></tr>
+<tr><td>Banks</td><td>The <b>BANKS</b> tab shows the 5 banks: give each a name of up to 8 letters, add presets, change their order and take them out. Each change is written to the keyboard at once.</td></tr>
+<tr><td>Make a backup (.bkp)</td><td>Reads all the presets on the keyboard, yours too, and the banks, and saves them to a file.</td></tr>
+<tr><td>Restore a backup (.bkp)</td><td>Writes the presets and the banks from a backup (an older backup, without banks, leaves the keyboard's banks as they are). The keyboard asks first: turn <span class="kbd">K7</span> to YES and press <span class="kbd">BT</span>. You can also restore presets one by one.</td></tr>
 <tr><td>Change order</td><td>Drag presets to the new position. To move several, click the first and Shift+click the last. Saving to the device writes them all and checks one by one.</td></tr>
 <tr><td>Rename</td><td>Inside Change order, double-click a preset and type the new name. Only the name changes: the sound, settings and category stay the same.</td></tr>
 <tr><td>Factory presets</td><td>Restores a preset, or all 28, to the factory original. Restoring all erases the presets you created.</td></tr></table></div>
