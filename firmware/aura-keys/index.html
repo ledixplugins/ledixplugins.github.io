@@ -19,7 +19,7 @@
 <link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
 <link rel="preload" as="image" href="img/smk37-pro.webp">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Keys (firmware para o SMK-37 Pro)","applicationCategory":"MultimediaApplication","operatingSystem":"Firmware do M-Vave SMK-37 Pro","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"description":"Firmware que transforma o M-Vave SMK-37 Pro num sintetizador de três osciladores com filtro ladder, 28 presets de fábrica, arpejador e sequenciador.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"pt-BR"}</script>
 <script defer src="/assets/stats.js?v=2"></script>
 <style id="langsw-css">.langsw{display:flex;gap:8px;align-items:center;margin:0 4px 0 auto;flex:none}.langsw a{display:block;line-height:0;border-radius:5px;opacity:.5;outline-offset:3px;transition:opacity .2s}.langsw a:hover,.langsw a:focus-visible{opacity:1}.langsw a[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px #F5A524}.langsw svg{display:block;width:26px;height:auto}@media(max-width:639px){.langsw{gap:6px}.langsw svg{width:22px}}.nav .langsw+.btn{margin-left:0}</style></head>
@@ -139,6 +139,20 @@
         </svg>
         <p class="kbd-cap lcd caption-4" id="kbd-cap" aria-live="off">AURA Keys no SMK-37 Pro</p>
       </div>
+    </div>
+  </section>
+
+  <section class="hear-sec" id="ouvir" aria-labelledby="ouvir-title">
+    <div class="wrap">
+      <p class="lcd caption-4 kicker rv">Ouça agora</p>
+      <h2 class="heading-2 rv" id="ouvir-title">Quatro sons<br>direto do AURA Keys</h2>
+      <div class="hear-grid rv">
+        <button type="button" class="hear" data-hear="000" aria-pressed="false" aria-label="Tocar WORSHIP SUB"><span class="hear-i" aria-hidden="true"></span><span class="hear-t"><span class="lcd caption-4 muted">000 · Sub</span><b class="title-1">WORSHIP SUB</b></span><span class="hear-p" aria-hidden="true"></span></button>
+        <button type="button" class="hear" data-hear="007" aria-pressed="false" aria-label="Tocar WARM LEAD"><span class="hear-i" aria-hidden="true"></span><span class="hear-t"><span class="lcd caption-4 muted">007 · Lead</span><b class="title-1">WARM LEAD</b></span><span class="hear-p" aria-hidden="true"></span></button>
+        <button type="button" class="hear" data-hear="022" aria-pressed="false" aria-label="Tocar SUB PAD"><span class="hear-i" aria-hidden="true"></span><span class="hear-t"><span class="lcd caption-4 muted">022 · Pad</span><b class="title-1">SUB PAD</b></span><span class="hear-p" aria-hidden="true"></span></button>
+        <button type="button" class="hear" data-hear="026" aria-pressed="false" aria-label="Tocar DISCO ARP"><span class="hear-i" aria-hidden="true"></span><span class="hear-t"><span class="lcd caption-4 muted">026 · Arpejo</span><b class="title-1">DISCO ARP</b></span><span class="hear-p" aria-hidden="true"></span></button>
+      </div>
+      <p class="body-6 muted rv">Gerados pelo próprio motor do firmware, sem nada por cima. <a href="timbres/">Ouvir os 28 timbres</a></p>
     </div>
   </section>
 
@@ -305,6 +319,19 @@
     </div>
   </section>
 
+  <section class="hear-sec" id="conte" aria-labelledby="conte-title">
+    <div class="wrap">
+      <p class="lcd caption-4 kicker rv">Já usa o AURA Keys?</p>
+      <h2 class="heading-2 rv" id="conte-title">Conte como ele soa<br>na sua mão</h2>
+      <p class="body-3 muted rv hear-lead">Grave um vídeo curto tocando e marque @ledixplugins. Se preferir, conte por e-mail o que gostou e o que falta. É isso que guia as próximas melhorias.</p>
+      <div class="actions rv">
+        <a class="btn btn-primary button-md" href="https://www.instagram.com/ledixplugins/" target="_blank" rel="noopener">Marcar no Instagram</a>
+        <a class="btn btn-secondary button-md" href="mailto:contato@ledixplugins.com.br?subject=AURA%20Keys">Escrever</a>
+        <a class="btn btn-secondary button-md" href="https://github.com/ledixplugins/aura-smk37" target="_blank" rel="noopener">Dar uma estrela no GitHub</a>
+      </div>
+    </div>
+  </section>
+
   <section class="faq" id="duvidas" aria-labelledby="faq-title">
     <div class="wrap faq-inner">
       <h2 class="heading-3 rv" id="faq-title">Dúvidas frequentes</h2>
@@ -352,5 +379,6 @@
 
 <script src="app.js?v=3" defer></script>
 <script src="kbd.js?v=10" defer></script>
+<script defer src="/firmware/aura-keys/ouvir.js?v=1"></script>
 </body>
 </html>
