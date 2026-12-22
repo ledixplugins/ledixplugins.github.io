@@ -16,3 +16,8 @@
 .chips i{font-style:normal;font-family:var(--font-lcd);font-size:10px;letter-spacing:.06em;color:var(--text-muted);border:1px solid rgba(242,237,230,.14);border-radius:999px;padding:3px 8px}
 .btn-secondary{background:transparent;color:var(--text-primary);border:1px solid rgba(242,237,230,.25)}.btn-secondary:hover{border-color:var(--amber-500)}
 @media(max-width:620px){.nav .btn{display:none}.tm{padding-top:96px}}
+.play{--p:0;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(245,165,36,.5);background:var(--bg-base);color:var(--text-primary);font:600 14px/1 Archivo,sans-serif;cursor:pointer;text-align:left}
+.play[hidden]{display:none}.play::after{content:"";position:absolute;inset:0;background:rgba(245,165,36,.22);transform:scaleX(var(--p));transform-origin:left;pointer-events:none}
+.play:hover{border-color:var(--amber-500)}.play:focus-visible{outline:2px solid var(--amber-500);outline-offset:3px}
+.play svg{width:14px;height:14px;fill:var(--amber-500);flex:none}.play .ps,.play[aria-pressed=true] .pg{display:none}.play[aria-pressed=true] .ps{display:block}
+.tnote{color:var(--text-muted);max-width:60ch;font-size:15px;line-height:1.5;margin:20px 0 0}
