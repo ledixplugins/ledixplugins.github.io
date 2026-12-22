@@ -65,7 +65,6 @@
         <p class="pix-key" id="pix-key">apoie@ledixplugins.com.br</p>
         <div class="actions">
           <button type="button" class="btn btn-primary button-md" data-copy="key">Copiar chave</button>
-          <button type="button" class="btn btn-ghost button-md" data-copy="code">Copiar Pix copia e cola</button>
         </div>
         <p class="caption-4 muted" id="pix-msg" role="status" aria-live="polite">Beneficiário: Ledix Plugins. O valor é livre, você escolhe no app do banco.</p>
       </div>
@@ -97,7 +96,7 @@
 
 <script>
 (function () {
-  var KEY = "apoie@ledixplugins.com.br", CODE = "00020101021126470014br.gov.bcb.pix0125apoie@ledixplugins.com.br5204000053039865802BR5913Ledix Plugins6012Sao Bernardo62070503***63044012";
+  var KEY = "apoie@ledixplugins.com.br";
   var msg = document.getElementById("pix-msg");
   function copy(t, ok) {
     function done() { msg.textContent = ok; }
@@ -106,8 +105,7 @@
   }
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (b.getAttribute("data-copy") === "key") copy(KEY, "Chave copiada. Cole no app do seu banco.");
-      else copy(CODE, "Pix copia e cola copiado. Use a opção Pix copia e cola no app.");
+      copy(KEY, "Chave copiada. Cole no app do seu banco.");
     });
   });
 })();
