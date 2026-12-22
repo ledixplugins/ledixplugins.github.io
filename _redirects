@@ -17,3 +17,5 @@
 /aurasynthbass /aurasynth/ 301
 /aurasynthbass/ /aurasynth/ 301
 /aurasynthbass/* /aurasynth/:splat 301
+/firmware/aura-keys/instalador/elite/* /firmware/aura-keys/#instalar 302
+/firmware/aura-keys/instalador/mke/* /firmware/aura-keys/#instalar 302

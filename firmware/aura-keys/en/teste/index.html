@@ -188,7 +188,7 @@ addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=
 addEventListener("keyup",e=>{const k=KM[e.key.toLowerCase()];if(k===undefined)return;keyEl[k].classList.remove("dn");send({type:"key",k,vel:0})});
 
 /* visual do SMK-37 Pro desenhado em SVG; a cor troca o chassi */
-const THEMES=[[EN?"White":"Branco","#e9e7e2","#1d1d1f"],[EN?"Red":"Vermelho","#a91f29","#f6e9e6"],[EN?"Black":"Preto","#1e1e20","#e9e7e2"],[EN?"Pink":"Rosa","#f0b3c2","#2a1a1e"],[EN?"Elite gray":"Cinza Elite","#6e7176","#f1ece4",1]];
+const THEMES=[[EN?"White":"Branco","#e9e7e2","#1d1d1f"],[EN?"Red":"Vermelho","#a91f29","#f6e9e6"],[EN?"Black":"Preto","#1e1e20","#e9e7e2"],[EN?"Pink":"Rosa","#f0b3c2","#2a1a1e"],[EN?"Gray":"Cinza","#6e7176","#f1ece4",1]];
 var PADOFF="#3b3f48";const body=$("#body");
 const bel=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!==undefined)e.textContent=tx;body.appendChild(e);return e};
 function drawBody(ti){const [,c,ink,el]=THEMES[ti];body.textContent="";PADOFF=el?"#f3e9d6":"#3b3f48";fh.forEach(h=>h.classList.toggle("el",!!el));
