@@ -21,13 +21,13 @@
   var intro = document.getElementById("topo");
   var introCopy = document.getElementById("intro-copy");
   var introDevice = document.getElementById("intro-device");
-  var introImg = introDevice.querySelector("img");
+  var introImg = introDevice.querySelector(".kbd3d");
 
   function drawIntro(r, vh) {
     var p = ease(progress(r, vh));
     introCopy.style.opacity = String(1 - clamp(p * 1.6, 0, 1));
     introCopy.style.transform = "translateY(" + (-p * 80).toFixed(1) + "px) scale(" + (1 - p * 0.06).toFixed(3) + ")";
-    introImg.style.transform = "rotateX(" + (28 * (1 - p)).toFixed(2) + "deg) scale(" + (0.9 + p * 0.1).toFixed(3) + ")";
+    introImg.style.transform = "scale(" + (0.94 + p * 0.06).toFixed(3) + ")";
     /* sobe o painel até ele caber inteiro na tela, também em janelas baixas */
     var top0 = introDevice.offsetTop, h0 = introDevice.offsetHeight;
     var need = top0 + h0 - (vh - 24);

@@ -18,6 +18,8 @@
   Cache-Control: public, max-age=604800
 /*/manual/img/*
   Cache-Control: public, max-age=604800
+/aurapad/video/*
+  Cache-Control: public, max-age=604800
 /aurasynth/video/*
   Cache-Control: public, max-age=604800
 /firmware/aura-keys/video/*

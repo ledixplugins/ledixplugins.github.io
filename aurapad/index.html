@@ -18,7 +18,8 @@
 <meta name="theme-color" content="#0E0D0C">
 <link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="preload" as="image" href="img/palco-1452.webp?v=2" imagesrcset="img/palco-800.webp?v=2 800w, img/palco-1452.webp?v=2 1452w" imagesizes="(min-width: 1200px) 1100px, 92vw">
+<link rel="preload" as="image" href="video/pad-3d.webp?v=1">
+<link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
 <link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Pad","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS","description":"Pads infinitos nos 12 tons, drum pads, bateria em loop, teclado de palco, metrônomo e setlist para louvor ao vivo.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"pt-BR"}</script>
 <script defer src="/assets/stats.js?v=2"></script>
@@ -49,9 +50,7 @@
       </div>
       <div class="intro-device" id="intro-device">
         <div class="glow" aria-hidden="true"></div>
-        <img src="img/palco-1452.webp?v=2" srcset="img/palco-800.webp?v=2 800w, img/palco-1452.webp?v=2 1452w" sizes="(min-width: 1200px) 1100px, 92vw"
-             width="1452" height="886" fetchpriority="high"
-             alt="Tela Palco do AURA Pad: os 12 tons do pad à esquerda, oito drum pads à direita e o visor com o tom em uso">
+        <video class="kbd3d" id="kbd3d" data-video="/aurapad/video/pad-3d" width="1440" height="880" poster="video/pad-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="AURA Pad em 3D: a tela Palco como uma controladora de madeira que gira devagar, com o tom trocando e os drum pads acendendo"></video>
       </div>
     </div>
   </section>
@@ -250,6 +249,7 @@
   <a class="btn btn-primary button-sm" href="#baixar" tabindex="-1">Baixar grátis</a>
 </div>
 
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
+<script src="/assets/teclado-3d.js?v=1" defer></script>
 </body>
 </html>

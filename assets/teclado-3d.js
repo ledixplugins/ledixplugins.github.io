@@ -1,4 +1,4 @@
-/* Os produtos em 3D (AURA Keys e AURA Synth): vídeo de 12 s em ciclo e sem som. data-video diz o arquivo, sem o tamanho.
+/* Os produtos em 3D (AURA Keys, AURA Synth e AURA Pad): vídeo em ciclo e sem som. data-video diz o arquivo, sem o tamanho.
    Na página do AURA Keys a legenda acompanha as telas. Tocar no vídeo pausa ou continua (na página inicial ele é um link).
    Sem JavaScript, ou com movimento reduzido, fica a imagem parada. © 2026 Ledix Plugins. */
 (function () {
