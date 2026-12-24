@@ -25,7 +25,9 @@
 /firmware/aura-keys/instalador/fm1 /firmware/aura-keys/ 302
 /firmware/aura-keys/instalador/fm1/* /firmware/aura-keys/ 302
 /firmware/aura-keys/aura-keys-2.6.8-fm1.fwsc /firmware/aura-keys/ 302
-# A demonstração antiga (/demo/) abre o AURA Synth. O /demo/sw.js fica: limpa o cache de quem usou o endereço antigo.
-/demo /synth/ 301
-/demo/ /synth/ 301
-/demo/index.html /synth/ 301
+# A demonstração antiga (/demo/) e o endereço antigo do GitHub (/Synth/) abrem o AURA Synth online. A pasta /synth/ é tratada no worker.js. O /demo/sw.js fica: limpa o cache de quem usou o endereço antigo.
+/demo https://synth.ledixplugins.com.br/ 301
+/demo/ https://synth.ledixplugins.com.br/ 301
+/demo/index.html https://synth.ledixplugins.com.br/ 301
+/Synth https://synth.ledixplugins.com.br/ 301
+/Synth/ https://synth.ledixplugins.com.br/ 301

@@ -10,7 +10,7 @@
     "binding": "ASSETS",
     // O script roda só nestes caminhos (raiz do Tone, a pasta dele e os arquivos do AURA Synth online em synth.ledixplugins.com.br);
     // todo o resto é servido direto como arquivo estático. No site principal estes caminhos saem iguais (o script repassa).
-    "run_worker_first": ["/auratone", "/auratone/*", "/", "/index.html", "/sw.js", "/manifest.json", "/icon.svg", "/icon-180.png", "/icon-192.png", "/icon-512.png", "/robots.txt"],
+    "run_worker_first": ["/auratone", "/auratone/*", "/synth", "/synth/*", "/", "/index.html", "/sw.js", "/manifest.json", "/icon.svg", "/icon-180.png", "/icon-192.png", "/icon-512.png", "/robots.txt"],
     "directory": "./",
     // Página que não existe → mostra o 404.html com status 404.
     "not_found_handling": "404-page",

@@ -336,7 +336,6 @@ em { font-style: normal; color: var(--amber-500); }
 .os-rec { color: var(--amber-500); visibility: hidden; }
 .os-card.rec { border-color: rgba(208, 160, 14,.5); }
 .os-card.rec .os-rec { visibility: visible; }
-.inline-link { background: none; border: 0; padding: 0; color: var(--amber-500); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Rodapé ---------- */
 .footer { padding: var(--s-600) 0 120px; border-top: 1px solid rgba(242,237,230,.06); }
@@ -360,56 +359,6 @@ em { font-style: normal; color: var(--amber-500); }
 .dock-price b { font-size: 18px; line-height: 28px; font-weight: 600; }
 @media (min-width: 900px) { .dock { display: none; } }
 
-/* ---------- Demonstração em tela cheia ---------- */
-.sheet {
-  position: fixed; inset: 0; z-index: 150; display: flex; flex-direction: column;
-  background: rgba(14, 13, 12, 0.96);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease);
-}
-.sheet.on { opacity: 1; pointer-events: auto; }
-.sheet header {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s-200);
-  padding: var(--s-75) var(--s-200); color: var(--text-muted);
-}
-.sheet header .btn { min-height: 40px; padding: var(--s-75) var(--s-200); background: var(--bg-raised); color: var(--text-primary); }
-.sheet-body {
-  position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 var(--s-200) var(--s-200);
-  transform: scale(0.97); transition: transform 300ms var(--ease);
-}
-.sheet.on .sheet-body { transform: none; }
-.sheet-body iframe {
-  width: 100%; height: 100%; border: 0; background: var(--bg-panel); border-radius: 12px;
-  opacity: 0; transition: opacity 500ms var(--ease);
-}
-@media (min-width: 900px) { .sheet-body iframe { width: auto; height: auto; aspect-ratio: 16 / 10; width: min(100%, (100svh - 120px) * 1.6); } }
-.sheet-body iframe.ready { opacity: 1; }
-.sheet-loading { position: absolute; color: var(--lcd); }
-.cursor { display: inline-block; width: 0.6em; height: 1em; background: var(--lcd); vertical-align: -2px; animation: blink 900ms steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.sheet-tip { padding: var(--s-75) var(--s-200) var(--s-200); color: var(--lcd); text-align: center; }
-@media (orientation: landscape), (min-width: 900px) { .sheet-tip { display: none; } }
-
-/* Botão "Deitar": só no celular em pé */
-.sheet-actions { display: flex; gap: var(--s-75); }
-.sheet-rotate { display: none; }
-/* Em pé, o botão chama atenção em âmbar; deitado, vira um botão discreto para voltar */
-.sheet header .sheet-rotate { background: var(--amber-500); color: var(--bg-base); }
-.sheet header .sheet-rotate[aria-pressed="true"] { background: var(--bg-raised); color: var(--text-primary); }
-@media (max-width: 899px) and (orientation: portrait) {
-  .sheet-rotate { display: inline-flex; }
-  /* Deitado: a demonstração inteira gira 90° e ocupa a tela na horizontal.
-     --vw e --vh vêm do script, com o tamanho real da tela. */
-  .sheet.is-rotated {
-    inset: auto; top: 0; left: 0;
-    width: var(--vh, 100vh); height: var(--vw, 100vw);
-    transform: translateX(var(--vw, 100vw)) rotate(90deg);
-    transform-origin: 0 0;
-  }
-  .sheet.is-rotated .sheet-tip { display: none; }
-  .sheet.is-rotated .sheet-body { padding: 0 var(--s-100) var(--s-100); }
-}
-
 /* ---------- Revelação ao rolar ---------- */
 .rv { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
 .rv.on { opacity: 1; transform: none; }
@@ -427,10 +376,8 @@ em { font-style: normal; color: var(--amber-500); }
   .tour-cap { position: relative; opacity: 1; transform: none; left: auto; right: auto; bottom: auto; margin: var(--s-400) auto 0; padding: 0 var(--gutter); }
   .tour-progress { display: none; }
   .statement-text .w { color: var(--text-primary); transition: none; }
-  .cursor { animation: none; }
   .dock { transform: none; opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease); }
   .dock.on { opacity: 1; pointer-events: auto; }
-  .sheet-body { transform: none; }
   .tour-cap { filter: none; }
 }
 

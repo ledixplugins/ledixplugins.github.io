@@ -18,7 +18,7 @@
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
 <link rel="preload" as="image" href="video/synth-3d.webp?v=1">
 <link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 <script defer src="/assets/stats.js?v=2"></script>
 <link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
 </head>
@@ -43,7 +43,7 @@
         <p class="intro-sub">Um sintetizador para leads, arpejos, efeitos e baixos. No palco ou no estúdio, no Windows e no Mac, como programa ou plugin.</p>
         <div class="actions">
           <a class="btn btn-primary button-md" href="#baixar">Baixar grátis</a>
-          <button class="link button-md" type="button" data-demo>Testar agora<span aria-hidden="true">›</span></button>
+          <a class="link button-md" href="https://synth.ledixplugins.com.br/">Testar agora<span aria-hidden="true">›</span></a>
         </div>
       </div>
       <div class="intro-device" id="intro-device">
@@ -180,7 +180,7 @@
       <p class="lcd caption-4 kicker rv">Sem instalar</p>
       <h2 class="heading-1 rv" id="try-title">Toque antes de baixar</h2>
       <p class="body-3 muted rv">Abra o AURA Synth no navegador, sem instalar nada. Use fones e, se tiver, um teclado MIDI.</p>
-      <button class="btn btn-primary button-md rv" type="button" data-demo>Testar agora</button>
+      <a class="btn btn-primary button-md rv" href="https://synth.ledixplugins.com.br/">Testar agora</a>
     </div>
   </section>
 
@@ -229,7 +229,7 @@
           <div><dt class="lcd caption-4">Mac</dt><dd>Clique com o botão direito no instalador, escolha “Abrir” e confirme em “Abrir”.</dd></div>
         </dl>
       </div>
-      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador é para Windows e Mac. Neste aparelho, você pode <button class="inline-link" type="button" data-demo>tocar o AURA Synth no navegador</button>.</p>
+      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador é para Windows e Mac. Neste aparelho, você pode <a href="https://synth.ledixplugins.com.br/">tocar o AURA Synth no navegador</a>.</p>
     </div>
   </section>
 
@@ -312,7 +312,7 @@
 
 <footer class="footer">
   <div class="wrap footer-inner caption-4 muted">
-    <a href="/">Todos os produtos</a>
+    <a href="/#plugins">Todos os produtos</a>
     <a href="/firmware/aura-keys/">AURA Keys</a>
     <a href="/aurasynth/">AURA Synth</a>
     <a href="/aurapad/">AURA Pad</a>
@@ -330,25 +330,7 @@
   <a class="btn btn-primary button-sm" href="#baixar" tabindex="-1">Baixar grátis</a>
 </div>
 
-<!-- Demonstração em tela cheia -->
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Demonstração do AURA Synth">
-  <header>
-    <span class="lcd caption-4">AURA Synth · demonstração</span>
-    <div class="sheet-actions">
-      <button class="btn button-sm sheet-rotate" id="sheet-rotate" type="button" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232 128a104 104 0 0 1-178.6 72.4a8 8 0 1 1 11.3-11.3A88 88 0 1 0 50 72.6L40 82.7V56a8 8 0 0 0-16 0v48a8 8 0 0 0 8 8h48a8 8 0 0 0 0-16H51.3l10.6-10.7A104 104 0 0 1 232 128Z"/></svg>
-        <span id="sheet-rotate-label">Deitar</span>
-      </button>
-      <button class="btn button-sm" id="sheet-close" type="button">Fechar</button>
-    </div>
-  </header>
-  <div class="sheet-body" id="sheet-body">
-    <p class="sheet-loading lcd caption-4" id="sheet-loading">Ligando o AURA Synth <span class="cursor" aria-hidden="true"></span></p>
-  </div>
-  <p class="sheet-tip lcd caption-4">Toque em Deitar ou gire o celular para tocar com mais teclas</p>
-</div>
-
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 <script src="/assets/teclado-3d.js?v=1" defer></script>
 </body>
 </html>

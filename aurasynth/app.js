@@ -4,11 +4,6 @@
 (function () {
   "use strict";
 
-  var DEMO_URL = "/synth/?demo=1";
-  /* A demo vem do GitHub Pages. Enquanto o domínio próprio estiver ligado lá,
-     o github.io redireciona para ledixplugins.com.br; depois da migração para
-     o Cloudflare ela fica no github.io. Aceita as duas origens. */
-  var DEMO_ORIGINS = ["https://ledixplugins.github.io", "https://ledixplugins.com.br"];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
@@ -202,73 +197,6 @@
         img.classList.toggle("is-shown", img.getAttribute("data-finish") === v);
       });
     });
-  });
-
-  /* ---------- Demonstração em tela cheia ---------- */
-  var sheet = document.getElementById("sheet");
-  var sheetBody = document.getElementById("sheet-body");
-  var loading = document.getElementById("sheet-loading");
-  var sheetClose = document.getElementById("sheet-close");
-  var demo = null, lastFocus = null, failTimer = null;
-  /* Foco preso na demonstração: o resto da página fica inerte enquanto ela está aberta */
-  function setInert(on) {
-    Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el === sheet || el.tagName === "SCRIPT") return;
-      if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
-    });
-  }
-
-  function openDemo() {
-    lastFocus = document.activeElement;
-    loading.innerHTML = 'Ligando o AURA Synth <span class="cursor" aria-hidden="true"></span>';
-    loading.hidden = false;
-    demo = document.createElement("iframe");
-    demo.src = DEMO_URL;
-    demo.title = "AURA Synth, demonstração tocável";
-    demo.allow = "autoplay; midi; bluetooth; fullscreen";
-    demo.addEventListener("load", function () { clearTimeout(failTimer); loading.hidden = true; demo.classList.add("ready"); });
-    failTimer = setTimeout(function () {
-      loading.textContent = "Não foi possível abrir a demonstração. Verifique a conexão e tente de novo.";
-    }, 20000);
-    sheetBody.appendChild(demo);
-    sheet.classList.add("on");
-    setInert(true);
-    document.documentElement.style.overflow = "hidden";
-    sheetClose.focus();
-  }
-  /* Celular em pé: botão "Deitar" gira a demonstração 90° para o teclado ficar na horizontal */
-  var rotateBtn = document.getElementById("sheet-rotate");
-  var rotateLabel = document.getElementById("sheet-rotate-label");
-  function fitRotation() {
-    sheet.style.setProperty("--vw", window.innerWidth + "px");
-    sheet.style.setProperty("--vh", window.innerHeight + "px");
-  }
-  function setRotated(on) {
-    fitRotation();
-    sheet.classList.toggle("is-rotated", on);
-    rotateBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    rotateLabel.textContent = on ? "Em pé" : "Deitar";
-  }
-  rotateBtn.addEventListener("click", function () {
-    setRotated(!sheet.classList.contains("is-rotated"));
-  });
-  window.addEventListener("resize", function () { if (sheet.classList.contains("is-rotated")) fitRotation(); });
-
-  function closeDemo() {
-    if (!sheet.classList.contains("on")) return;
-    clearTimeout(failTimer);
-    setRotated(false);
-    sheet.classList.remove("on");
-    setInert(false);
-    if (demo) { demo.remove(); demo = null; }
-    document.documentElement.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-demo]"), function (b) { b.addEventListener("click", openDemo); });
-  sheetClose.addEventListener("click", closeDemo);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDemo(); });
-  window.addEventListener("message", function (e) {
-    if (DEMO_ORIGINS.indexOf(e.origin) !== -1 && e.data && e.data.aura === "close") closeDemo();
   });
 
   /* ---------- Sistema recomendado ---------- */
