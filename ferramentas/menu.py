@@ -2,6 +2,7 @@
 """O menu do site, igual em todas as páginas. Para mudar um item, mude aqui e rode:  python3 ferramentas/menu.py
 Confere sem gravar:  python3 ferramentas/menu.py --conferir
 Linha 1 (todas as páginas): os produtos e o apoio. Linha 2 (páginas de um produto): as páginas daquele produto.
+A home, as páginas principais dos três produtos e o Apoie (PT e EN) têm o próprio cabeçalho, escrito nelas (assets/site/).
 O visual fica em assets/menu.css. O editor, o instalador e os aplicativos têm barra própria."""
 import pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -13,8 +14,8 @@ PRODUTOS = {
     "pt": [("keys", "AURA Keys", K, "Firmware para o SMK-37 Pro"), ("synth", "AURA Synth", "/aurasynth/", "Sintetizador para Windows e Mac"),
            ("pad", "AURA Pad", "/aurapad/", "Pads e bateria para o louvor"),
            ("apoie", "Apoie", "/apoiar/", "Pix ou cartão, se quiser")],
-    "en": [("keys", "AURA Keys", K + "en/", "Firmware for the SMK-37 Pro"), ("synth", "AURA Synth", "/aurasynth/", "Synth for Windows and Mac"),
-           ("pad", "AURA Pad", "/aurapad/", "Pads and drums for worship"),
+    "en": [("keys", "AURA Keys", K + "en/", "Firmware for the SMK-37 Pro"), ("synth", "AURA Synth", "/aurasynth/en/", "Synth for Windows and Mac"),
+           ("pad", "AURA Pad", "/aurapad/en/", "Pads and drums for worship"),
            ("apoie", "Support", "/apoiar/en/", "Card or Pix, if you like")]}
 SUB = {
     ("keys", "pt"): [("inicio", "Visão geral", K), ("timbres", "Timbres", K + "timbres/"), ("teste", "Testar agora", K + "teste/"), ("editor", "Editor", K + "editor/"),
@@ -26,16 +27,9 @@ SUB = {
 INST = {"pt": ("Instalar grátis", K + "#instalar"), "en": ("Install for free", K + "en/#instalar")}
 # arquivo: (produto, página, idioma, botão, outro idioma)
 PAGINAS = {
-    "index.html": ("", "", "pt", ("Instalar AURA Keys", K + "#instalar"), None),
     "404.html": ("", "", "pt", None, None),
-    "apoiar/index.html": ("apoie", "", "pt", None, "/apoiar/en/"),
-    "apoiar/en/index.html": ("apoie", "", "en", None, "/apoiar/"),
-    "aurasynth/index.html": ("synth", "inicio", "pt", ("Baixar grátis", "/aurasynth/#baixar"), None),
     "aurasynth/manual/index.html": ("synth", "manual", "pt", ("Baixar grátis", "/aurasynth/#baixar"), None),
-    "aurapad/index.html": ("pad", "inicio", "pt", ("Baixar grátis", "/aurapad/#baixar"), None),
-    "aurapad/manual/index.html": ("pad", "manual", "pt", ("Baixar grátis", "/aurapad/#baixar"), None),
-    "firmware/aura-keys/index.html": ("keys", "inicio", "pt", INST["pt"], K + "en/"),
-    "firmware/aura-keys/en/index.html": ("keys", "inicio", "en", INST["en"], K)}
+    "aurapad/manual/index.html": ("pad", "manual", "pt", ("Baixar grátis", "/aurapad/#baixar"), None)}
 for p in ("timbres", "teste", "manual"):
     PAGINAS[f"firmware/aura-keys/{p}/index.html"] = ("keys", p, "pt", INST["pt"], f"{K}en/{p}/")
     PAGINAS[f"firmware/aura-keys/en/{p}/index.html"] = ("keys", p, "en", INST["en"], f"{K}{p}/")
@@ -58,9 +52,9 @@ def menu(arq):
         ln = '<ul class="lx-lang" aria-label="Idioma / Language">' + "".join(a(*x, False) for x in par) + "</ul>"
         pl = '<ul class="lx-plang" aria-label="Idioma / Language">' + "".join(a(*x, True) for x in par) + "</ul>"
     bt = f'<a class="btn btn-primary button-sm" href="{lim(cta[1])}">{cta[0]}</a>' if cta else ""
-    cls = "lx-bar lx-sem-cta-celular" if arq == "index.html" else "lx-bar"
+    cls = "lx-bar"
     t = (f'<nav class="lx" aria-label="{"Main" if en else "Principal"}"><div class="{cls}">'
-         f'<a class="lx-logo" href="/" aria-label="Ledix Plugins, {"home page" if en else "página inicial"}"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>\n'
+         f'<a class="lx-logo" href="{"/en/" if en else "/"}" aria-label="Ledix Plugins, {"home page" if en else "página inicial"}"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>\n'
          f'<ul class="lx-main">{itens}</ul>{ln}{bt}\n<details class="lx-more"><summary><i aria-hidden="true"></i>Menu</summary><div class="lx-panel"><ul>{painel}</ul>{pl}</div></details></div></nav>')
     s = SUB.get((prod, lg))
     if s:
