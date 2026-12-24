@@ -111,7 +111,7 @@
     if (!target) return;
     e.preventDefault();
     var vh = window.innerHeight;
-    var top = target.getBoundingClientRect().top + window.scrollY;
+    var top = target.getBoundingClientRect().top + window.scrollY - 32;   // 32: o titulo fica abaixo do menu fixo
     var dist = top - window.scrollY;
     if (!reduced && Math.abs(dist) > vh * 1.5) {
       window.scrollTo({ top: top - Math.sign(dist) * vh * 0.6, behavior: "instant" });
