@@ -1,6 +1,5 @@
-/* AURA Keys (firmware): o SMK-37 Pro em 3D toca sozinho, num vídeo de 12 s em ciclo e sem som. A tela ampliada atrás dele
-   mostra as páginas reais do firmware, e a legenda acompanha o que aparece. Tocar no teclado pausa ou continua
-   (na página inicial ele é um link).
+/* Os produtos em 3D (AURA Keys e AURA Synth): vídeo de 12 s em ciclo e sem som. data-video diz o arquivo, sem o tamanho.
+   Na página do AURA Keys a legenda acompanha as telas. Tocar no vídeo pausa ou continua (na página inicial ele é um link).
    Sem JavaScript, ou com movimento reduzido, fica a imagem parada. © 2026 Ledix Plugins. */
 (function () {
   "use strict";
@@ -9,7 +8,7 @@
   var EN = document.documentElement.lang === "en";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var px = v.clientWidth * (window.devicePixelRatio || 1);
-  var file = "/firmware/aura-keys/video/teclado-3d-" + (px > 860 && window.innerWidth >= 700 ? 1440 : 800) + ".mp4?v=1";
+  var file = v.getAttribute("data-video") + "-" + (px > 860 && window.innerWidth >= 700 ? 1440 : 800) + ".mp4?v=1";
 
   /* [segundo em que começa, legenda] */
   var steps = EN ? [[0, "SCALE · the three oscillators"], [2.2, "SCALE again · the mixer"], [4.2, "K8 · filter cutoff, direct"],
@@ -24,7 +23,7 @@
     said = s; cap.style.opacity = "0";
     setTimeout(function () { cap.textContent = said; cap.style.opacity = "1"; }, 200);
   }
-  v.addEventListener("timeupdate", say);
+  if (cap) v.addEventListener("timeupdate", say);
 
   var paused = reduced, visible = !document.hidden, onScreen = false;
   function sync() {

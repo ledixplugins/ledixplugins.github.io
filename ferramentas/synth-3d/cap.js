@@ -1,0 +1,12 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:1600,height:1200},deviceScaleFactor:2,locale:'pt-BR'});
+await p.addInitScript(()=>{navigator.requestMIDIAccess=async()=>({inputs:new Map([['1',{id:'1',name:'SMK-37 Pro',manufacturer:'M-VAVE',state:'connected',connection:'open',type:'input',onmidimessage:null,open:async()=>{},addEventListener(){}}]]),outputs:new Map(),addEventListener(){},onstatechange:null})});
+await p.goto('http://localhost:8783/');await p.waitForTimeout(2000);await p.mouse.click(1500,1100);await p.waitForTimeout(900);
+const name=()=>p.$eval('#oBig',e=>e.textContent);const all=[];
+const want=[/WORSHIP SUB/,/WARM LEAD/,/VALVE BASS/,/ATMO PAD/],pose=[['a'],['k'],['h'],['d','h']],J=[];
+for(let k=0;k<want.length;k++){for(let i=0;i<40;i++){const n=await name();all.push(n);if(want[k].test(n))break;await p.click('#pNext');await p.waitForTimeout(120)}
+ await p.evaluate(()=>document.activeElement&&document.activeElement.blur());await p.waitForTimeout(3500);await p.mouse.move(800,1195);
+ const info=await p.evaluate(()=>{const r=e=>{const q=e.getBoundingClientRect();return [q.x-34,q.y,q.width,q.height]};return{n:document.querySelector('#oBig').textContent,sub:document.querySelector('#oSub').textContent,d:[...document.querySelectorAll('.dial')].map(e=>({r:r(e),a:parseFloat((e.querySelector('.cap').style.transform.match(/-?[\d.]+/)||[0])[0]),dim:!!e.closest('.fxpanel'),red:/CUTOFF|VOLUME/i.test(e.ariaLabel||'')})),b:[...document.querySelectorAll('.panel .btn,.panel .rk,.panel .seg:not(.lever)')].map(r)}});J.push(info);
+ await p.addStyleTag({content:'.dial .cap{visibility:hidden!important}*{transition:none!important}'});
+ await p.screenshot({path:`p${k}.png`,clip:{x:34,y:0,width:1532,height:711}});
+ await p.evaluate(()=>document.activeElement&&document.activeElement.blur());await p.mouse.move([560,960,600,780][k],1120);await p.mouse.down();await p.waitForTimeout(500);for(let i=0;i<10;i++){await p.screenshot({path:`l${k}_${i}.png`,clip:{x:290,y:32,width:972,height:58}});await p.waitForTimeout(40)}await p.mouse.up();await p.waitForTimeout(300)}
+fs.writeFileSync('syn.json',JSON.stringify(J));console.log(J.map(j=>j.n+' | '+j.sub+' | '+j.d.length+' '+j.b.length).join('\n'));await b.close()})()

@@ -31,7 +31,7 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
 <link rel="stylesheet" href="assets/vitrine.css?v=11">
 <script defer src="/assets/stats.js?v=2"></script>
 <link rel="preload" as="image" href="/firmware/aura-keys/video/teclado-3d.webp?v=1">
-<link rel="stylesheet" href="/assets/teclado-3d.css?v=1">
+<link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
 <link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
 </head>
 <body>
@@ -55,7 +55,7 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
         <a class="link button-md" href="/firmware/aura-keys/">Conhecer o AURA Keys<span aria-hidden="true">›</span></a>
       </div>
       <a class="hero-device" href="/firmware/aura-keys/" tabindex="-1" aria-hidden="true">
-        <video class="kbd3d" id="kbd3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture></video>
+        <video class="kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture></video>
       </a>
       <p class="hero-more caption-4 muted">Também: <a href="/aurasynth/">AURA Synth</a> · <a href="/aurapad/">AURA Pad</a> · <a href="/auratone/">AURA Tone</a> · <a href="/apoiar/">Apoie</a></p>
     </div>
@@ -181,6 +181,6 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
 </footer>
 
 <script src="assets/vitrine.js?v=1" defer></script>
-<script src="/firmware/aura-keys/kbd.js?v=12" defer></script>
+<script src="/assets/teclado-3d.js?v=1" defer></script>
 </body>
 </html>
