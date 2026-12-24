@@ -1,5 +1,6 @@
 /* AURA Keys (firmware): o SMK-37 Pro em 3D toca sozinho, num vídeo de 12 s em ciclo e sem som. A tela ampliada atrás dele
-   mostra as páginas reais do firmware, e a legenda acompanha o que aparece. Tocar no teclado pausa ou continua.
+   mostra as páginas reais do firmware, e a legenda acompanha o que aparece. Tocar no teclado pausa ou continua
+   (na página inicial ele é um link).
    Sem JavaScript, ou com movimento reduzido, fica a imagem parada. © 2026 Ledix Plugins. */
 (function () {
   "use strict";
@@ -33,7 +34,7 @@
       var p = v.play(); if (p && p.catch) p.catch(function () {});   /* bloqueado pelo aparelho: fica a imagem */
     } else v.pause();
   }
-  v.addEventListener("click", function () { paused = !v.paused; sync(); });
+  if (!v.closest("a")) v.addEventListener("click", function () { paused = !v.paused; sync(); });
   document.addEventListener("visibilitychange", function () { visible = !document.hidden; sync(); });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(v);

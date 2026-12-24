@@ -516,11 +516,6 @@ p, dd, li { text-wrap: pretty; }
 .steps h3 { margin: 0 0 var(--s-75); }
 .steps p { margin: 0; }
 
-/* ---------- O SMK-37 Pro em 3D com o AURA Keys (kbd.js): vídeo em ciclo; as bordas somem no fundo da página ---------- */
-.intro-device .kbd { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 880; transform-origin: 50% 0; cursor: pointer;
-  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.25) 4%, #000 11%, #000 89%, rgba(0,0,0,.25) 96%, transparent), linear-gradient(transparent, rgba(0,0,0,.3) 5%, #000 13%, #000 84%, rgba(0,0,0,.25) 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.25) 4%, #000 11%, #000 89%, rgba(0,0,0,.25) 96%, transparent), linear-gradient(transparent, rgba(0,0,0,.3) 5%, #000 13%, #000 84%, rgba(0,0,0,.25) 94%, transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
 .kbd-cap { margin: var(--s-200) auto 0; min-height: 1.6em; text-align: center; color: var(--amber-300); letter-spacing: .14em; transition: opacity .3s; }
 
 /* Ouça agora: quatro demos na página principal */

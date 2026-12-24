@@ -23,13 +23,15 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
 <meta property="og:url" content="https://ledixplugins.com.br/">
 <meta property="og:title" content="Ledix Plugins · som feito para quem toca">
 <meta property="og:description" content="AURA Keys, o firmware grátis que transforma o SMK-37 Pro num sintetizador, mais AURA Synth e AURA Pad para Windows e Mac.">
-<meta property="og:image" content="https://ledixplugins.com.br/assets/ledix-card.jpg?v=14"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ledix Plugins: AURA Synth e AURA Pad">
+<meta property="og:image" content="https://ledixplugins.com.br/assets/ledix-card.jpg?v=15"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ledix Plugins: AURA Synth e AURA Pad">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0D0C">
 <link rel="icon" href="assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
 <link rel="stylesheet" href="assets/vitrine.css?v=11">
 <script defer src="/assets/stats.js?v=2"></script>
+<link rel="preload" as="image" href="/firmware/aura-keys/video/teclado-3d.webp?v=1">
+<link rel="stylesheet" href="/assets/teclado-3d.css?v=1">
 <link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
 </head>
 <body>
@@ -47,13 +49,13 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
     <div class="wrap">
       <p class="lcd caption-4 kicker">Destaque · AURA Keys · firmware grátis</p>
       <h1 class="hero-title" id="hero-title">Seu teclado vira<br>um sintetizador</h1>
-      <p class="hero-sub">O AURA Keys troca o firmware do M-Vave SMK-37 Pro: três osciladores, filtro ladder, 28 presets, arpejador e sequenciador dentro do teclado. Grátis, instalado pelo navegador.</p>
+      <p class="hero-sub">O AURA Keys troca o firmware do <span style="white-space:nowrap">M-Vave</span> SMK-37 Pro: três osciladores, filtro ladder, 28 presets, arpejador e sequenciador dentro do teclado. Grátis, instalado pelo navegador.</p>
       <div class="actions">
         <a class="btn btn-primary button-md" href="/firmware/aura-keys/#instalar">Instalar grátis</a>
         <a class="link button-md" href="/firmware/aura-keys/">Conhecer o AURA Keys<span aria-hidden="true">›</span></a>
       </div>
       <a class="hero-device" href="/firmware/aura-keys/" tabindex="-1" aria-hidden="true">
-        <img src="firmware/aura-keys/img/smk37-aura.webp" width="952" height="388" alt="">
+        <video class="kbd3d" id="kbd3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture></video>
       </a>
       <p class="hero-more caption-4 muted">Também: <a href="/aurasynth/">AURA Synth</a> · <a href="/aurapad/">AURA Pad</a> · <a href="/auratone/">AURA Tone</a> · <a href="/apoiar/">Apoie</a></p>
     </div>
@@ -179,5 +181,6 @@ if (location.hostname.indexOf("tone.") === 0 && location.pathname === "/") {
 </footer>
 
 <script src="assets/vitrine.js?v=1" defer></script>
+<script src="/firmware/aura-keys/kbd.js?v=12" defer></script>
 </body>
 </html>
