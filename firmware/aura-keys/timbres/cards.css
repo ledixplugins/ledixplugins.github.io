@@ -1,0 +1,23 @@
+/* Cards dos timbres do AURA Keys: usados na página Timbres e na página principal */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tc{background:var(--bg-panel);border:1px solid rgba(242,237,230,.08);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tc header{display:flex;justify-content:space-between;align-items:center}
+.tn{color:var(--amber-500);font-size:13px}.tcat{color:var(--text-muted);font-size:11px}
+.tc h3{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 70;font-weight:800;font-size:28px;margin:0;line-height:1}
+.osc{color:var(--lcd);font-size:11px;margin:0;line-height:1.5}
+.tc p{margin:0;color:var(--text-primary);line-height:1.5;font-size:15px}.tc p.osc{color:var(--lcd);font-size:11px;margin:0;line-height:1.5}
+.envrow{display:flex;align-items:center;gap:10px;color:var(--amber-500)}.env{width:120px;height:36px;background:var(--bg-base);border-radius:6px}.envl{font-size:10px;color:var(--text-muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips i{font-style:normal;font-family:var(--font-lcd);font-size:10px;letter-spacing:.06em;color:var(--text-muted);border:1px solid rgba(242,237,230,.14);border-radius:999px;padding:3px 8px}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 0;padding:6px 14px 6px 6px;border-radius:14px;border:1px solid rgba(245,165,36,.18);background:radial-gradient(120% 160% at 0 50%,rgba(245,165,36,.13),transparent 60%),var(--bg-base);transition:border-color .2s,box-shadow .2s}
+.player[hidden]{display:none}.player:hover{border-color:rgba(245,165,36,.45)}.player.on{border-color:var(--amber-500);box-shadow:0 0 24px -8px rgba(245,165,36,.55)}
+.play{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:92px;height:48px;padding:0;border:0;border-radius:10px;background:linear-gradient(180deg,#FFC04D,#F5A524 55%,#E08E12);color:#16110A;font:700 14px/1 Archivo,sans-serif;cursor:pointer}
+.play:hover{filter:brightness(1.08)}.play:active{transform:translateY(1px)}.play:focus-visible{outline:2px solid var(--amber-500);outline-offset:3px}
+.play svg{width:13px;height:13px;fill:currentColor;flex:none}.play .ps,.play[aria-pressed=true] .pg{display:none}.play[aria-pressed=true] .ps{display:block}
+.scr{position:relative;flex:0 0 calc(100% + 8px);height:104px;border-radius:10px;overflow:hidden;background:radial-gradient(90% 120% at 50% 50%,#10191B,#0A0C0C);box-shadow:inset 0 0 0 1px rgba(127,233,255,.1),inset 0 6px 18px rgba(0,0,0,.6)}
+.scope{display:block;width:100%;height:100%}.player.on .scr{box-shadow:inset 0 0 0 1px rgba(127,233,255,.35),inset 0 0 26px rgba(127,233,255,.08)}
+.wave{display:block;flex:1;min-width:0;width:0;height:52px;cursor:pointer}
+/* the card reads top to bottom (what the sound is), then the player, then the tags; level with its neighbours */
+.tc .player{margin:auto 0 0;position:relative}.tc p:not(.osc){margin-bottom:6px}.tc .chips{margin-top:0;padding-top:8px}
+/* two or three narrow columns: some tags take two lines, so all keep that room and the players stay level */
+@media(min-width:610px) and (max-width:739px),(min-width:900px) and (max-width:1119px){.tc .chips{min-height:78px;align-content:flex-start}}

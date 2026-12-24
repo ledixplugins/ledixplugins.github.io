@@ -1,18 +1,25 @@
-/* AURA Keys: four sound demos on the main page. One audio element; nothing loads before the first tap */
+/* Fileira dos timbres na página principal: setas e barra de posição. O som e as ondas são de timbres/demos.js */
 (function () {
-  var bs = document.querySelectorAll("[data-hear]"), a = null, cur = null;
-  function off() { if (cur) { cur.setAttribute("aria-pressed", "false"); cur.style.setProperty("--p", 0); } cur = null; }
-  bs.forEach(function (b) {
+  "use strict";
+  var row = document.getElementById("hear-row"), bar = document.querySelector(".hear-bar i"), go = document.querySelectorAll(".hear-go");
+  if (!row || !bar) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, raf = 0;
+  function show() {
+    raf = 0;
+    var max = row.scrollWidth - row.clientWidth, x = row.scrollLeft, w = row.clientWidth / row.scrollWidth;
+    bar.style.width = w * 100 + "%";
+    bar.style.left = (max > 0 ? x / max : 0) * (1 - w) * 100 + "%";
+    go[0].disabled = x < 4;
+    go[1].disabled = x > max - 4;
+  }
+  function ask() { if (!raf) raf = requestAnimationFrame(show); }
+  Array.prototype.forEach.call(go, function (b) {
     b.addEventListener("click", function () {
-      if (!a) {
-        a = new Audio();
-        a.addEventListener("timeupdate", function () { if (cur && a.duration) cur.style.setProperty("--p", a.currentTime / a.duration); });
-        a.addEventListener("ended", off);
-      }
-      if (cur === b) { a.pause(); off(); return; }
-      off(); cur = b; b.setAttribute("aria-pressed", "true");
-      a.src = "/firmware/aura-keys/timbres/audio/" + b.getAttribute("data-hear") + ".mp3?v=4";
-      var p = a.play(); if (p) p.catch(function () { if (cur === b && a.paused) off(); });
+      var c = row.querySelector(".tc"), step = c.offsetWidth + 16, n = Math.max(1, Math.floor((row.clientWidth + 16) / step));
+      row.scrollBy({ left: +b.getAttribute("data-go") * n * step, behavior: calm ? "auto" : "smooth" });
     });
   });
+  row.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  show();
 })();

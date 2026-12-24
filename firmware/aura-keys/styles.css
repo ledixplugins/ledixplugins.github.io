@@ -520,19 +520,19 @@ p, dd, li { text-wrap: pretty; }
 
 /* Ouça agora: quatro demos na página principal */
 .hear-sec{padding:96px 0;text-align:center}
-.hear-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 24px}
-.hear{--p:0;position:relative;display:flex;align-items:center;gap:16px;padding:22px 20px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:#1b1a18;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden}
-.hear:hover,.hear[aria-pressed=true]{border-color:#d9a514}
-.hear:focus-visible{outline:2px solid #ffc65c;outline-offset:3px}
-.hear-i{flex:0 0 46px;height:46px;border-radius:50%;background:#d9a514;display:grid;place-items:center}
-.hear-i::before{content:"";width:0;height:0;margin-left:4px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#14110a}
-.hear[aria-pressed=true] .hear-i::before{box-sizing:content-box;width:5px;height:16px;margin:0;border:solid #14110a;border-width:0 5px}
-.hear-t{display:grid;gap:4px;min-width:0}
-.hear-p{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#d9a514;transform:scaleX(var(--p));transform-origin:left}
 .hear-sec .hear-lead{max-width:640px;margin:18px auto 26px}
 .hear-sec .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-@media(max-width:900px){.hear-sec{padding:64px 0}.hear-grid{grid-template-columns:repeat(2,1fr)}}
-.hear-grid .hear{padding:16px;gap:14px}
-.hear-grid .title-1{font-size:18px;line-height:1.2}
-@media(max-width:520px){.hear-grid{gap:10px}.hear-grid .hear{padding:12px 10px;gap:10px;border-radius:14px}.hear-grid .hear-i{flex-basis:34px;height:34px}.hear-grid .hear-i::before{transform:scale(.8)}.hear-grid .title-1{font-size:15px}.hear-grid .caption-4{font-size:10px;letter-spacing:0}}
-
+@media(max-width:900px){.hear-sec{padding:64px 0}}
+/* os cards dos timbres (timbres/cards.css) numa fileira que corre para o lado */
+.tg.hear-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);margin:36px 0 0;padding:4px 0 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;text-align:left;border-radius:14px}
+.hear-row::-webkit-scrollbar{display:none}
+.hear-row:focus-visible{outline:2px solid #ffc65c;outline-offset:4px}
+.hear-row .tc{scroll-snap-align:start}
+.hear-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:20px 0 28px}
+.hear-go{width:48px;height:48px;border-radius:50%;border:1px solid rgba(242,237,230,.2);background:var(--bg-panel);color:var(--text-primary);font:400 26px/1 Archivo,sans-serif;padding:0 0 4px;cursor:pointer;transition:border-color .2s,opacity .2s}
+.hear-go:hover{border-color:var(--amber-500)}.hear-go:disabled{opacity:.35;cursor:default;border-color:rgba(242,237,230,.2)}
+.hear-go:focus-visible{outline:2px solid #ffc65c;outline-offset:3px}
+.hear-bar{position:relative;flex:0 1 220px;height:3px;border-radius:2px;background:rgba(242,237,230,.14)}
+.hear-bar i{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--amber-500)}
+@media(max-width:1000px){.tg.hear-row{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:640px){.tg.hear-row{grid-auto-columns:88%}}
