@@ -18,6 +18,8 @@
   Cache-Control: public, max-age=604800
 /*/manual/img/*
   Cache-Control: public, max-age=604800
+/firmware/aura-keys/video/*
+  Cache-Control: public, max-age=604800
 /*.pdf
   Cache-Control: public, max-age=604800
 
