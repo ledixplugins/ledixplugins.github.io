@@ -552,4 +552,3 @@ p, dd, li { text-wrap: pretty; }
 .hear-grid .title-1{font-size:18px;line-height:1.2}
 @media(max-width:520px){.hear-grid{gap:10px}.hear-grid .hear{padding:12px 10px;gap:10px;border-radius:14px}.hear-grid .hear-i{flex-basis:34px;height:34px}.hear-grid .hear-i::before{transform:scale(.8)}.hear-grid .title-1{font-size:15px}.hear-grid .caption-4{font-size:10px;letter-spacing:0}}
 
-.os.os-one{grid-template-columns:minmax(0,352px);justify-content:center}

@@ -21,3 +21,7 @@
 /firmware/aura-keys/instalador/mke/* /firmware/aura-keys/ 302
 /firmware/aura-keys/instalador/elite /firmware/aura-keys/ 302
 /firmware/aura-keys/instalador/mke /firmware/aura-keys/ 302
+# O AURA Keys é só para o SMK-37 Pro: os endereços do FM-1 levam à página.
+/firmware/aura-keys/instalador/fm1 /firmware/aura-keys/ 302
+/firmware/aura-keys/instalador/fm1/* /firmware/aura-keys/ 302
+/firmware/aura-keys/aura-keys-2.6.8-fm1.fwsc /firmware/aura-keys/ 302
