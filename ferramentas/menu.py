@@ -17,9 +17,9 @@ PRODUTOS = {
            ("pad", "AURA Pad", "/aurapad/", "Pads and drums for worship"),
            ("apoie", "Support", "/apoiar/en/", "Card or Pix, if you like")]}
 SUB = {
-    ("keys", "pt"): [("inicio", "Visão geral", K), ("timbres", "Timbres", K + "timbres/"), ("teste", "Testar online", K + "teste/"), ("editor", "Editor", K + "editor/"),
+    ("keys", "pt"): [("inicio", "Visão geral", K), ("timbres", "Timbres", K + "timbres/"), ("teste", "Testar agora", K + "teste/"), ("editor", "Editor", K + "editor/"),
                      ("manual", "Manual", K + "manual/"), ("duvidas", "Dúvidas", K + "#duvidas")],
-    ("keys", "en"): [("inicio", "Overview", K + "en/"), ("timbres", "Sounds", K + "en/timbres/"), ("teste", "Try online", K + "en/teste/"), ("editor", "Editor", K + "editor/"),
+    ("keys", "en"): [("inicio", "Overview", K + "en/"), ("timbres", "Sounds", K + "en/timbres/"), ("teste", "Try now", K + "en/teste/"), ("editor", "Editor", K + "editor/"),
                      ("manual", "Manual", K + "en/manual/"), ("duvidas", "FAQ", K + "en/#duvidas")],
     ("synth", "pt"): [("inicio", "Visão geral", "/aurasynth/"), ("recursos", "Recursos", "/aurasynth/#recursos"), ("manual", "Manual", "/aurasynth/manual/"), ("duvidas", "Dúvidas", "/aurasynth/#duvidas")],
     ("pad", "pt"): [("inicio", "Visão geral", "/aurapad/"), ("recursos", "Recursos", "/aurapad/#recursos"), ("manual", "Manual", "/aurapad/manual/"), ("duvidas", "Dúvidas", "/aurapad/#duvidas")]}
