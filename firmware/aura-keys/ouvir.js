@@ -11,7 +11,7 @@
       }
       if (cur === b) { a.pause(); off(); return; }
       off(); cur = b; b.setAttribute("aria-pressed", "true");
-      a.src = "/firmware/aura-keys/timbres/audio/" + b.getAttribute("data-hear") + ".mp3";
+      a.src = "/firmware/aura-keys/timbres/audio/" + b.getAttribute("data-hear") + ".mp3?v=4";
       var p = a.play(); if (p) p.catch(function () { if (cur === b && a.paused) off(); });
     });
   });
