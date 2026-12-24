@@ -157,20 +157,22 @@ em { font-style: normal; color: var(--amber-500); }
 }
 
 /* ---------- 2. Por dentro ---------- */
-.tour { position: relative; height: 600vh; }
+.tour { position: relative; height: 520vh; }
 .tour-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; --cap-h: 248px; }
 @media (min-width: 768px) { .tour-sticky { --cap-h: 216px; } }
 /* O palco do zoom fica acima da faixa da legenda, que é sempre legível */
-.tour-stage { position: absolute; left: 0; right: 0; top: 0; bottom: var(--cap-h); overflow: hidden; contain: strict; }
+/* começa abaixo do menu: nada do painel passa por trás dele */
+.tour-stage { position: absolute; left: 0; right: 0; top: 88px; bottom: var(--cap-h); overflow: hidden; contain: strict;
+  -webkit-mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 16px), transparent); }
 .tour-img {
   position: absolute; left: 0; top: 0; transform-origin: 0 0;
   border-radius: 12px; overflow: hidden;
   box-shadow: 0 40px 80px -20px rgba(8,6,4,.9);
 }
 .tour-base { width: 100%; height: 100%; }
-/* Quadros nítidos: entram por cima da base, no mesmo lugar, quando carregam */
-.tour-hd { position: absolute; max-width: none; opacity: 0; transition: opacity 500ms var(--ease); }
-.tour-hd.ready { opacity: 1; }
+/* O destaque: contorno âmbar na parte da vez; com .dim, o resto do painel escurece */
+.tour-spot { position: absolute; border-radius: 10px; opacity: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--amber-500), 0 0 24px 2px rgba(208,160,14,.45); }
+.tour-spot.dim { box-shadow: 0 0 0 1px rgba(208,160,14,.75), 0 0 0 3000px rgba(10,9,8,.6); }
 .tour-captions { list-style: none; margin: 0; padding: 0; }
 .tour-cap {
   position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100% - var(--cap-h) + var(--s-300));
@@ -426,6 +428,8 @@ em { font-style: normal; color: var(--amber-500); }
   .tour-img { position: relative; width: 100% !important; height: auto !important; left: auto !important; top: auto !important; aspect-ratio: 4 / 3; transform: none !important; }
   .tour-cap { position: relative; opacity: 1; transform: none; left: auto; right: auto; bottom: auto; margin: var(--s-400) auto 0; padding: 0 var(--gutter); }
   .tour-progress { display: none; }
+  .tour-spot { display: none; }
+  .tour-stage { contain: none; -webkit-mask-image: none; mask-image: none; }
   .statement-text .w { color: var(--text-primary); transition: none; }
   .cursor { animation: none; }
   .dock { transform: none; opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease); }

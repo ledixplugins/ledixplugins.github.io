@@ -40,84 +40,67 @@
     introDevice.style.transform = "translateY(" + (-p * dy).toFixed(1) + "px)";
   }
 
-  /* ---------- 2. Por dentro: regiões do painel (frações da imagem 1600x1000) ---------- */
+  /* ---------- 2. Por dentro: o painel fica no centro e só desce; a parte da vez acende e o resto escurece ---------- */
   var tour = document.getElementById("por-dentro");
   var stage = document.getElementById("tour-stage");
   var tourImg = document.getElementById("tour-img");
+  var spot = document.getElementById("tour-spot");
   var caps = Array.prototype.slice.call(document.querySelectorAll(".tour-cap"));
   var bar = document.getElementById("tour-bar");
-  // de cima para baixo no painel: a imagem só desce, como a rolagem (na mesma ordem das legendas)
-  // regiões em frações da imagem do painel (4:3), mesmas dos quadros nítidos
   var RATIO = 4 / 3;
+  // destaques em frações da imagem (4:3), de cima para baixo, na mesma ordem das legendas
   var REGIONS = [
-    { x: 0.00, y: 0.00, w: 1.00, h: 1.00 }, // painel inteiro
-    { x: 0.60, y: 0.005, w: 0.39, h: 0.08 }, // pânico, cadeado, tela cheia
-    { x: 0.03, y: 0.05, w: 0.78, h: 0.17 }, // osciladores
-    { x: 0.54, y: 0.20, w: 0.43, h: 0.15 }, // filtro
-    { x: 0.03, y: 0.345, w: 0.94, h: 0.125 }, // LFO e envelopes
-    { x: 0.00, y: 0.58, w: 1.00, h: 0.42 }  // pitch, mod e teclado
+    { x: 0.791, y: 0.024, w: 0.171, h: 0.052 }, // painel inteiro, com pânico, cadeado, ajustes e tela cheia marcados
+    { x: 0.040, y: 0.080, w: 0.785, h: 0.128 }, // osciladores
+    { x: 0.545, y: 0.216, w: 0.412, h: 0.126 }, // filtro
+    { x: 0.040, y: 0.348, w: 0.918, h: 0.100 }, // LFO e envelopes
+    { x: 0.022, y: 0.594, w: 0.956, h: 0.398 }  // pitch, mod e teclado
   ];
-
-  // carrega os quadros nítidos quando o trecho se aproxima da tela
-  var hd = Array.prototype.slice.call(document.querySelectorAll(".tour-hd"));
-  function loadHd() {
-    hd.forEach(function (img) {
-      img.addEventListener("load", function () { img.classList.add("ready"); }, { once: true });
-      img.src = img.getAttribute("data-src");
-    });
-  }
-  if ("IntersectionObserver" in window) {
-    var hdIo = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { loadHd(); hdIo.disconnect(); }
-    }, { rootMargin: "100% 0px" });
-    hdIo.observe(tour);
-  } else { loadHd(); }
-  var box = { W: 0, H: 0, bw: 0, bh: 0, left: 0, top: 0 };
+  var box = { H: 0, w0: 0, w1: 0 };
 
   function layoutTour() {
     var W = stage.clientWidth, H = stage.clientHeight;
-    var bw = Math.min(W - 40, (H - 112) * RATIO, 1100);
-    var bh = bw / RATIO;
-    box = { W: W, H: H, bw: bw, bh: bh, left: (W - bw) / 2, top: 88 + (H - 88 - bh) / 2 };
-    tourImg.style.width = bw + "px";
-    tourImg.style.height = bh + "px";
-    tourImg.style.left = box.left + "px";
-    tourImg.style.top = box.top + "px";
+    var w0 = Math.min(W - 40, (H - 32) * RATIO, 1100);                       // painel inteiro
+    var w1 = Math.min(W * 0.92, (H - 40) / 0.40 * RATIO, 1400);              // de perto: o teclado inteiro cabe na altura
+    box = { W: W, H: H, w0: w0, w1: Math.max(w0, w1) };
   }
 
-  function camera(i) {
-    var r = REGIONS[i];
-    var availH = box.H - 88 - 16;                        // 88: navegação no topo
-    var s = Math.min((box.W * 0.92) / (r.w * box.bw), (availH * 0.8) / (r.h * box.bh));
-    s = i === 0 ? Math.min(s, 1) : clamp(s, 1, 4);
-    var cx = (r.x + r.w / 2) * box.bw, cy = (r.y + r.h / 2) * box.bh;
-    var targetY = 88 + availH / 2;
-    return { s: s, tx: box.W / 2 - box.left - s * cx, ty: targetY - box.top - s * cy };
+  // topo do painel na tela para a parada i, com a largura w (o painel nunca sobra em cima nem embaixo)
+  function panelTop(i, w) {
+    var h = w / RATIO, r = REGIONS[i];
+    if (i === 0 || h <= box.H - 32) return (box.H - h) / 2;
+    return clamp(box.H / 2 - (r.y + r.h / 2) * h, box.H - 16 - h, 16);
   }
 
-  var activeCap = -1;
-  function drawTour(r, vh) {
-    var p = progress(r, vh);
-    var t = p * (REGIONS.length - 1);
-    var i = Math.min(Math.floor(t), REGIONS.length - 2);
+  var activeCap = -1, spotAt = -1;
+  function paintTour(t) {
+    var last = REGIONS.length - 1;
+    var i = Math.min(Math.floor(t), last - 1);
     var f = t - i;
-    // segura cada parada e move só no meio do trecho
-    f = smooth(clamp((f - 0.3) / 0.4, 0, 1));
-    var a = camera(i), b = camera(i + 1);
-    var s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * f);
-    var tx = a.tx + (b.tx - a.tx) * f, ty = a.ty + (b.ty - a.ty) * f;
-    // O zoom muda o tamanho real da camada (não um scale()), para o navegador
-    // redesenhar as imagens na resolução certa em vez de esticar uma cópia pequena.
-    tourImg.style.width = (box.bw * s).toFixed(1) + "px";
-    tourImg.style.height = (box.bh * s).toFixed(1) + "px";
-    tourImg.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px)";
-    bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
-    var c = Math.round(t);
-    if (c !== activeCap) {
-      caps.forEach(function (el, k) { el.classList.toggle("on", k === c); });
-      activeCap = c;
+    var wa = i === 0 ? box.w0 : box.w1, wb = box.w1;
+    var w = wa + (wb - wa) * f;
+    var y = panelTop(i, wa) + (panelTop(i + 1, wb) - panelTop(i, wa)) * f;
+    tourImg.style.width = w.toFixed(1) + "px";
+    tourImg.style.height = (w / RATIO).toFixed(1) + "px";
+    tourImg.style.transform = "translate3d(" + ((box.W - w) / 2).toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+    // o destaque apaga numa parte e acende na outra, sem atravessar o painel
+    var k = f < 0.5 ? i : i + 1;
+    if (k !== spotAt) {
+      var r = REGIONS[k];
+      spot.style.left = r.x * 100 + "%"; spot.style.top = r.y * 100 + "%";
+      spot.style.width = r.w * 100 + "%"; spot.style.height = r.h * 100 + "%";
+      spot.classList.toggle("dim", k > 0);
+      spotAt = k;
+    }
+    spot.style.opacity = clamp(Math.abs(1 - 2 * f) * 4, 0, 1).toFixed(3);
+    bar.style.transform = "scaleX(" + (t / last).toFixed(3) + ")";
+    if (k !== activeCap) {
+      caps.forEach(function (el, n) { el.classList.toggle("on", n === k); });
+      activeCap = k;
     }
   }
+  // a posição do painel sai direto da rolagem: avança e volta junto com ela, sem pausa e sem atraso
+  function drawTour(r, vh) { paintTour(progress(r, vh) * (REGIONS.length - 1)); }
 
   /* ---------- 3. Frase que acende palavra por palavra ---------- */
   var statement = document.getElementById("statement");

@@ -18,7 +18,7 @@
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
 <link rel="preload" as="image" href="video/synth-3d.webp?v=1">
 <link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 <script defer src="/assets/stats.js?v=2"></script>
 <link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
 </head>
@@ -57,42 +57,34 @@
   <section class="tour" id="por-dentro" aria-label="O AURA por dentro">
     <div class="tour-sticky">
       <div class="tour-stage" id="tour-stage">
-        <!-- Base do painel + quadros em alta resolução de cada parada, na mesma posição -->
-        <div class="tour-img" id="tour-img" role="img" aria-label="Painel do AURA Synth, com zoom em cada parte">
-          <img class="tour-base" src="img/tour-base-800.webp?v=3" srcset="img/tour-base-800.webp?v=3 800w, img/tour-base.webp?v=3 1600w" sizes="(min-width: 900px) 1100px, 100vw" width="1600" height="1200" alt="" decoding="async">
-          <img class="tour-hd" data-src="img/tour-osc.webp?v=3" style="left:2%;top:3.5%;width:80%;height:20%" alt="" decoding="async">
-          <img class="tour-hd" data-src="img/tour-filtro.webp?v=3" style="left:52%;top:19%;width:46%;height:17.5%" alt="" decoding="async">
-          <img class="tour-hd" data-src="img/tour-movimento.webp?v=3" style="left:2%;top:33.5%;width:96%;height:14.5%" alt="" decoding="async">
-          <img class="tour-hd" data-src="img/tour-palco.webp?v=3" style="left:58%;top:0;width:42%;height:9.5%" alt="" decoding="async">
+        <div class="tour-img" id="tour-img" role="img" aria-label="Painel do AURA Synth, com cada parte em destaque">
+          <img class="tour-base" src="img/tour-base-800.webp?v=4" srcset="img/tour-base-800.webp?v=4 800w, img/tour-base.webp?v=4 1600w, img/tour-base-2880.webp?v=4 2880w" sizes="(min-width: 900px) 1300px, 100vw" width="1600" height="1200" loading="lazy" alt="" decoding="async">
+          <span class="tour-spot" id="tour-spot"></span>
         </div>
       </div>
       <ol class="tour-captions" id="tour-captions">
         <li class="tour-cap" data-step="0">
           <p class="lcd caption-4 kicker">Por dentro</p>
           <h2 class="heading-3"><span class="ln">Tudo à vista.</span> <span class="ln">Nada escondido em menus</span></h2>
+          <p class="body-3">E, se algo der errado no show, o botão de pânico, o cadeado e a tela cheia estão sempre no alto.</p>
         </li>
         <li class="tour-cap" data-step="1">
-          <p class="lcd caption-4 kicker">01 · Palco</p>
-          <h2 class="heading-3">Deu ruim no show? Um toque resolve</h2>
-          <p class="body-3">Botão de pânico, cadeado de tela e tela cheia, sempre no alto do painel.</p>
-        </li>
-        <li class="tour-cap" data-step="2">
-          <p class="lcd caption-4 kicker">02 · Osciladores</p>
+          <p class="lcd caption-4 kicker">01 · Osciladores</p>
           <h2 class="heading-3"><span class="ln">Três osciladores.</span> <span class="ln">Do som fino ao encorpado</span></h2>
           <p class="body-3">Combine ondas, oitavas, detune, sub e ruído, cada um no seu knob.</p>
         </li>
-        <li class="tour-cap" data-step="3">
-          <p class="lcd caption-4 kicker">03 · Filtro 24 dB</p>
+        <li class="tour-cap" data-step="2">
+          <p class="lcd caption-4 kicker">02 · Filtro 24 dB</p>
           <h2 class="heading-3">Abra, feche e suje o som no ritmo da música</h2>
           <p class="body-3">Do brilho aberto ao som escuro, com cutoff, ressonância e drive em um filtro de 24 dB.</p>
         </li>
-        <li class="tour-cap" data-step="4">
-          <p class="lcd caption-4 kicker">04 · Movimento</p>
+        <li class="tour-cap" data-step="3">
+          <p class="lcd caption-4 kicker">03 · Movimento</p>
           <h2 class="heading-3">Ataque, corpo e respiração em cada nota</h2>
           <p class="body-3">LFO e envelopes de pitch, de filtro e de volume, do som curto ao que cresce devagar.</p>
         </li>
-        <li class="tour-cap" data-step="5">
-          <p class="lcd caption-4 kicker">05 · MIDI</p>
+        <li class="tour-cap" data-step="4">
+          <p class="lcd caption-4 kicker">04 · MIDI</p>
           <h2 class="heading-3">Ligue o seu controlador e toque</h2>
           <p class="body-3">USB ou Bluetooth. Qualquer botão em qualquer knob, em segundos.</p>
         </li>
@@ -336,7 +328,7 @@
   <p class="sheet-tip lcd caption-4">Toque em Deitar ou gire o celular para tocar com mais teclas</p>
 </div>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 <script src="/assets/teclado-3d.js?v=1" defer></script>
 </body>
 </html>
