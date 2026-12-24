@@ -1,336 +1,132 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="no-js">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className = "js";</script>
 <title>AURA Synth · sintetizador grátis para palco e estúdio</title>
 <meta name="description" content="Sintetizador para leads, arpejos, efeitos e baixos. Três osciladores, filtro de 24 dB, arpejador, nove efeitos e 28 timbres. Grátis, no Windows e no Mac, como programa ou plugin VST3 e AU.">
-<link rel="canonical" href="https://ledixplugins.com.br/aurasynth/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AURA Synth · molde o som do seu jeito">
 <meta property="og:description" content="Sintetizador para leads, arpejos, efeitos e baixos. Grátis, no Windows, no Mac e na sua DAW.">
-<meta property="og:image" content="https://ledixplugins.com.br/assets/aurasynth-card.jpg?v=8"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AURA Synth, sintetizador">
+<meta property="og:image" content="https://ledixplugins.com.br/assets/aurasynth-card.jpg?v=8">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AURA Synth, sintetizador">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0D0C">
-<link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
+<link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
+<meta property="og:url" content="https://ledixplugins.com.br/aurasynth/">
+<meta property="og:site_name" content="Ledix Plugins">
+<link rel="canonical" href="https://ledixplugins.com.br/aurasynth/"><link rel="alternate" hreflang="pt-BR" href="https://ledixplugins.com.br/aurasynth/"><link rel="alternate" hreflang="en" href="https://ledixplugins.com.br/aurasynth/en/"><link rel="alternate" hreflang="x-default" href="https://ledixplugins.com.br/aurasynth/">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="preload" as="image" href="video/synth-3d.webp?v=1">
-<link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="preload" as="image" type="image/webp" href="/assets/site/img/capa-synth.webp" fetchpriority="high">
+<link rel="prefetch" as="image" href="/assets/site/img/capa-home.webp"><link rel="prefetch" as="image" href="/assets/site/img/capa-keys.webp"><link rel="prefetch" as="image" href="/assets/site/img/capa-pad.webp">
+<link rel="stylesheet" href="/assets/site/site.css?v=2">
+<link rel="modulepreload" href="/assets/site/site.js?v=2"><link rel="modulepreload" href="/assets/site/lib/three.module.min.js">
+<script type="module" src="/assets/site/site.js?v=2"></script>
 <script defer src="/assets/stats.js?v=2"></script>
-<link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
 </head>
-<body class="lx-tem-sub">
-<a class="skip" href="#main">Pular para o conteúdo</a>
-
-<!-- menu: gerado por ferramentas/menu.py -->
-<nav class="lx" aria-label="Principal"><div class="lx-bar"><a class="lx-logo" href="/" aria-label="Ledix Plugins, página inicial"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>
-<ul class="lx-main"><li><a href="/firmware/aura-keys/">AURA Keys</a></li><li><a href="/aurasynth/" aria-current="page">AURA Synth</a></li><li><a href="/aurapad/">AURA Pad</a></li><li><a href="/apoiar/">Apoie</a></li></ul><a class="btn btn-primary button-sm" href="#baixar">Baixar grátis</a>
-<details class="lx-more"><summary><i aria-hidden="true"></i>Menu</summary><div class="lx-panel"><ul><li><a href="/firmware/aura-keys/">AURA Keys<small>Firmware para o SMK-37 Pro</small></a></li><li><a href="/aurasynth/" aria-current="page">AURA Synth<small>Sintetizador para Windows e Mac</small></a></li><li><a href="/aurapad/">AURA Pad<small>Pads e bateria para o louvor</small></a></li><li><a href="/apoiar/">Apoie<small>Pix ou cartão, se quiser</small></a></li></ul></div></details></div></nav>
-<nav class="lx-sub" aria-label="AURA Synth"><ul><li><a href="/aurasynth/" aria-current="page">Visão geral</a></li><li><a href="#recursos">Recursos</a></li><li><a href="/aurasynth/manual/">Manual</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></nav>
-<!-- /menu -->
-
-<main id="main">
-
-  <!-- 1. Abertura: o aparelho se ergue com a rolagem -->
-  <section class="intro" id="topo" aria-labelledby="intro-title">
-    <div class="intro-sticky">
-      <div class="intro-copy" id="intro-copy">
-        <p class="lcd caption-4 kicker">AURA Synth</p>
-        <h1 class="intro-title" id="intro-title">Molde o som<br>do seu jeito</h1>
-        <p class="intro-sub">Um sintetizador para leads, arpejos, efeitos e baixos. No palco ou no estúdio, no Windows e no Mac, como programa ou plugin.</p>
-        <div class="actions">
-          <a class="btn btn-primary button-md" href="#baixar">Baixar grátis</a>
-          <a class="link button-md" href="https://synth.ledixplugins.com.br/">Testar agora<span aria-hidden="true">›</span></a>
-        </div>
-      </div>
-      <div class="intro-device" id="intro-device">
-        <div class="glow" aria-hidden="true"></div>
-        <video class="kbd3d" id="kbd3d" data-video="/aurasynth/video/synth-3d" width="1440" height="880" poster="video/synth-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="AURA Synth em 3D, em grafite e madeira: ele gira devagar enquanto toca, e os knobs se movem a cada troca de timbre"></video>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Por dentro: zoom guiado pelo painel -->
-  <section class="tour" id="por-dentro" aria-label="O AURA Synth por dentro">
-    <div class="tour-sticky">
-      <div class="tour-stage" id="tour-stage">
-        <div class="tour-img" id="tour-img" role="img" aria-label="Painel do AURA Synth, com cada parte em destaque">
-          <img class="tour-base" src="img/tour-base-800.webp?v=4" srcset="img/tour-base-800.webp?v=4 800w, img/tour-base.webp?v=4 1600w, img/tour-base-2880.webp?v=4 2880w" sizes="(min-width: 900px) 1300px, 100vw" width="1600" height="1200" loading="lazy" alt="" decoding="async">
-          <span class="tour-spot" id="tour-spot"></span>
-        </div>
-      </div>
-      <ol class="tour-captions" id="tour-captions">
-        <li class="tour-cap" data-step="0">
-          <p class="lcd caption-4 kicker">Por dentro</p>
-          <h2 class="heading-3"><span class="ln">Tudo à vista.</span> <span class="ln">Nada escondido em menus</span></h2>
-          <p class="body-3">E, se algo der errado no show, o botão de pânico, o cadeado e a tela cheia estão sempre no alto.</p>
-        </li>
-        <li class="tour-cap" data-step="1">
-          <p class="lcd caption-4 kicker">01 · Osciladores</p>
-          <h2 class="heading-3"><span class="ln">Três osciladores.</span> <span class="ln">Do som fino ao encorpado</span></h2>
-          <p class="body-3">Combine ondas, oitavas, detune, sub e ruído, cada um no seu knob.</p>
-        </li>
-        <li class="tour-cap" data-step="2">
-          <p class="lcd caption-4 kicker">02 · Filtro 24 dB</p>
-          <h2 class="heading-3">Abra, feche e suje o som no ritmo da música</h2>
-          <p class="body-3">Do brilho aberto ao som escuro, com cutoff, ressonância e drive em um filtro de 24 dB.</p>
-        </li>
-        <li class="tour-cap" data-step="3">
-          <p class="lcd caption-4 kicker">03 · Movimento</p>
-          <h2 class="heading-3">Ataque, corpo e respiração em cada nota</h2>
-          <p class="body-3">LFO e envelopes de pitch, de filtro e de volume, do som curto ao que cresce devagar.</p>
-        </li>
-        <li class="tour-cap" data-step="4">
-          <p class="lcd caption-4 kicker">04 · MIDI</p>
-          <h2 class="heading-3">Ligue o seu controlador e toque</h2>
-          <p class="body-3">USB ou Bluetooth. Qualquer botão em qualquer knob, em segundos.</p>
-        </li>
-      </ol>
-      <div class="tour-progress" aria-hidden="true"><span id="tour-bar"></span></div>
-    </div>
-  </section>
-
-  <!-- 3. Frase grande que acende palavra por palavra -->
-  <section class="statement" aria-label="Manifesto">
-    <p class="statement-text" id="statement">Liga, escolhe o timbre e toca. Sem curva de aprendizado entre você e o <em>som</em>.</p>
-  </section>
-
-  <!-- 4. Dois acabamentos -->
-  <section class="finish" aria-labelledby="finish-title">
-    <div class="wrap">
-      <p class="lcd caption-4 kicker rv">Acabamento</p>
-      <h2 class="heading-2 rv" id="finish-title">Grafite para o palco.<br>Prateado para a luz forte</h2>
-      <div class="finish-view rv">
-        <img class="finish-img is-shown" data-finish="grafite" src="img/panel-800.webp?v=4" srcset="img/panel-800.webp?v=4 800w, img/panel-1600.webp?v=4 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="1200" loading="lazy" alt="AURA Synth no acabamento grafite">
-        <img class="finish-img" data-finish="prateado" src="img/claro-800.webp?v=4" srcset="img/claro-800.webp?v=4 800w, img/claro-1600.webp?v=4 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="1200" loading="lazy" alt="AURA Synth no acabamento prateado escovado">
-      </div>
-      <div class="finish-pick rv" role="radiogroup" aria-label="Escolher acabamento">
-        <button type="button" role="radio" aria-checked="true" data-pick="grafite"><span class="swatch swatch-grafite" aria-hidden="true"></span>Grafite</button>
-        <button type="button" role="radio" aria-checked="false" data-pick="prateado"><span class="swatch swatch-prateado" aria-hidden="true"></span>Prateado</button>
-      </div>
-      <p class="body-6 muted rv">Os dois têm exatamente as mesmas funções. Só a cor muda.</p>
-    </div>
-  </section>
-
-  <!-- 5. Recursos em blocos -->
-  <section class="features" id="recursos" aria-labelledby="recursos-title">
-    <div class="wrap">
-      <h2 class="heading-2 rv" id="recursos-title">Tudo o que um<br>sintetizador precisa</h2>
-      <div class="bento">
-        <article class="tile tile-presets rv">
-          <p class="tile-num">28</p>
-          <h3 class="title-1">timbres de fábrica,<br>e espaço para criar os seus</h3>
-          <p class="lcd caption-4 tile-lcd">Warm Lead · Disco Arp · Atmo Pad · 808 Boom · Sheep Sub · Talk Bass · Funk Bass · Valve Bass · Dizzy Bass · Hyper Bass · Pop Bass · Worship Sub</p>
-        </article>
-        <article class="tile tile-arp rv">
-          <div class="tile-text">
-            <h3 class="title-1">Arpejador</h3>
-            <p class="body-6 muted">Padrões, divisão, swing e trava, no andamento da música.</p>
-          </div>
-          <img src="img/s_arp.webp?v=3" width="720" height="1015" loading="lazy" alt="Tela do arpejador do AURA Synth com padrão, divisão, oitavas, swing e andamento">
-        </article>
-        <article class="tile tile-menu rv">
-          <div class="tile-text">
-            <h3 class="title-1">Presets e setlist</h3>
-            <p class="body-6 muted">Favoritos, busca, ordem do show e troca por Program Change. O arquivo de backup leva os seus sons para outro computador.</p>
-          </div>
-          <img src="img/m_topo.webp?v=3" width="720" height="1015" loading="lazy" alt="Menu Ajustes do AURA Synth com presets, setlist, efeitos e arpejador">
-        </article>
-        <article class="tile tile-fx rv">
-          <h3 class="title-1">Nove efeitos embutidos</h3>
-          <ul class="fx lcd caption-4">
-            <li>Distorção</li><li>Fuzz</li><li>Bitcrusher</li><li>Chorus</li><li>Flanger</li><li>Phaser</li><li>Ring</li><li>Delay</li><li>Reverb</li>
-          </ul>
-        </article>
-        <article class="tile tile-manual rv">
-          <h3 class="title-1">Manual em português</h3>
-          <p class="body-6 muted">Ilustrado, do zero ao palco, com receitas de som.</p>
-          <a class="link button-sm" href="https://ledixplugins.com.br/aurasynth/manual/">Ler o manual<span aria-hidden="true">›</span></a>
-        </article>
-        <article class="tile tile-formats rv">
-          <h3 class="title-1">Onde funciona</h3>
-          <dl class="specs lcd caption-4">
-            <div><dt>Formatos</dt><dd>App · VST3 · AU</dd></div>
-            <div><dt>Windows</dt><dd>10 ou 11 · 64 bits</dd></div>
-            <div><dt>macOS</dt><dd>11+ · Intel e Apple Silicon</dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="uses" aria-labelledby="uses-title">
-    <div class="wrap">
-      <p class="lcd caption-4 kicker rv">Do culto ao estúdio</p>
-      <h2 class="heading-2 rv" id="uses-title">Nasceu no louvor.<br>Serve a qualquer estilo</h2>
-      <div class="uses-grid">
-        <article class="use rv"><h3 class="title-1">No culto</h3><p class="body-6 muted">Leads para os momentos de destaque, arpejos e subs para encorpar o louvor. Com botão de pânico, cadeado de tela e Program Change para trocar de timbre por pedal.</p></article>
-        <article class="use rv"><h3 class="title-1">Na banda</h3><p class="body-6 muted">Solos com o Warm Lead, levadas com o Disco Arp e grooves com o Funk Bass, tocados pela sua controladora MIDI, por USB ou Bluetooth.</p></article>
-        <article class="use rv"><h3 class="title-1">No estúdio</h3><p class="body-6 muted">VST3 ou AU na sua DAW. Crie leads, efeitos e texturas do zero, ou parta de um timbre pronto, com arpejador e nove efeitos embutidos.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Tocar antes de baixar -->
-  <section class="try" aria-labelledby="try-title">
-    <div class="wrap try-inner">
-      <p class="lcd caption-4 kicker rv">Sem instalar</p>
-      <h2 class="heading-1 rv" id="try-title">Toque antes de baixar</h2>
-      <p class="body-3 muted rv">Abra o AURA Synth no navegador, sem instalar nada. Use fones e, se tiver, um teclado MIDI.</p>
-      <a class="btn btn-primary button-md rv" href="https://synth.ledixplugins.com.br/">Testar agora</a>
-    </div>
-  </section>
-
-  <!-- 8. Dúvidas -->
-  <section class="faq" id="duvidas" aria-labelledby="faq-title">
-    <div class="wrap faq-inner">
-      <h2 class="heading-3 rv" id="faq-title">Dúvidas frequentes</h2>
-      <dl class="faq-list">
-        <div class="rv"><dt class="title-2">O AURA Synth é só para igreja?</dt><dd class="body-6 muted">Não. Ele nasceu no louvor, mas serve a qualquer estilo: pop, rock, funk, eletrônica, trilha e o que mais você tocar, no palco ou no estúdio.</dd></div>
-        <div class="rv"><dt class="title-2">Qual é a diferença para o AURA Keys?</dt><dd class="body-6 muted">O <a href="/firmware/aura-keys/">AURA Keys</a> é um firmware: roda dentro do teclado M-Vave SMK-37 Pro, sem computador. O AURA Synth roda no Windows e no Mac, com qualquer controlador MIDI. Os dois trazem os mesmos 28 timbres, com som parecido, não idêntico, porque os motores são diferentes.</dd></div>
-        <div class="rv"><dt class="title-2">Ele serve só para tocar baixo?</dt><dd class="body-6 muted">Não. Boa parte dos timbres de fábrica é de baixos e subs, mas também há lead, arpejo, pad e 808. Com três osciladores, ruído, filtro, LFO e efeitos, você cria solos, efeitos e texturas do zero e salva como presets seus.</dd></div>
-        <div class="rv"><dt class="title-2">Dá para tocar acordes?</dt><dd class="body-6 muted">Não. O AURA Synth é monofônico: toca uma nota por vez, como os sintetizadores clássicos de solo e de baixo. O arpejador toca as notas do acorde em sequência. Para o fundo contínuo, conheça o <a href="/aurapad/">AURA Pad</a>.</dd></div>
-        <div class="rv"><dt class="title-2">Posso instalar em mais de um computador?</dt><dd class="body-6 muted">Pode, em quantos quiser. Não há chave de ativação nem limite de aparelhos.</dd></div>
-        <div class="rv"><dt class="title-2">É grátis mesmo? Tem prazo?</dt><dd class="body-6 muted">É grátis, sem teste, sem prazo e sem cadastro. Todos os recursos ficam liberados. Se o AURA Synth ajudar o seu som, você pode <a href="/apoiar/">apoiar com o valor que quiser</a>, ou nada.</dd></div>
-        <div class="rv"><dt class="title-2">Preciso de internet para usar?</dt><dd class="body-6 muted">Não. Todos os sons vão dentro do instalador e o AURA Synth funciona offline.</dd></div>
-        <div class="rv"><dt class="title-2">Funciona com o meu teclado MIDI?</dt><dd class="body-6 muted">Com qualquer controlador MIDI USB compatível com o seu sistema, e por Bluetooth MIDI nos computadores que oferecem esse recurso.</dd></div>
-        <div class="rv"><dt class="title-2">Funciona no Reaper e em outras DAWs?</dt><dd class="body-6 muted">Sim, como plugin VST3 no Windows e no Mac, ou Audio Unit no Mac.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- 9. Baixar -->
-  <section class="download" id="baixar" aria-labelledby="baixar-title">
-    <div class="wrap download-inner">
-      <h2 class="heading-1 rv" id="baixar-title">Baixe grátis</h2>
-      <p class="body-3 muted rv">Todos os recursos liberados, sem prazo e sem cadastro. Se o AURA Synth ajudar o seu som, <a href="/apoiar/">apoie com o valor que quiser</a>.</p>
-      <div class="os rv">
-        <a class="os-card" data-os="win" href="https://github.com/ledixplugins/Synth/releases/latest/download/AURA-Synth-Windows.exe">
-          <span class="lcd caption-4 os-rec">Recomendado para você</span>
-          <span class="title-1">Windows</span>
-          <span class="caption-4 muted">10 ou 11 · 64 bits</span>
-          <span class="btn btn-primary button-sm">Baixar para Windows</span>
-        </a>
-        <a class="os-card" data-os="mac" href="https://github.com/ledixplugins/Synth/releases/latest/download/AURA-Synth-macOS.pkg">
-          <span class="lcd caption-4 os-rec">Recomendado para você</span>
-          <span class="title-1">macOS</span>
-          <span class="caption-4 muted">11 ou superior · Intel e Apple Silicon</span>
-          <span class="btn btn-primary button-sm">Baixar para Mac</span>
-        </a>
-      </div>
-      <div class="install-note rv" id="install-note">
-        <h3 class="title-2"><span class="ln">Vai aparecer um aviso ao abrir?</span> <span class="ln">É normal</span></h3>
-        <p class="body-6 muted">O instalador do AURA Synth ainda não tem assinatura digital paga, então o Windows e o Mac mostram “desenvolvedor desconhecido”. Se você baixou desta página, pode continuar.</p>
-        <dl class="install-steps body-6">
-          <div><dt class="lcd caption-4">Windows</dt><dd>Toque em “Mais informações” e depois em “Executar assim mesmo”.</dd></div>
-          <div><dt class="lcd caption-4">Mac</dt><dd>Clique com o botão direito no instalador, escolha “Abrir” e confirme em “Abrir”.</dd></div>
-        </dl>
-      </div>
-      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador é para Windows e Mac. Neste aparelho, você pode <a href="https://synth.ledixplugins.com.br/">tocar o AURA Synth no navegador</a>.</p>
-    </div>
-  </section>
-
-  <!-- 10. Especificações e manual -->
-  <section class="specs-sec" id="especificacoes" aria-labelledby="specs-title">
-    <div class="wrap specs-inner">
-      <div class="specs-col">
-        <h2 class="heading-3 rv" id="specs-title">Especificações</h2>
-        <dl class="spec-table rv">
-          <div><dt class="lcd caption-4">Formatos</dt><dd class="body-6">Aplicativo, VST3 (Windows e Mac) e Audio Unit (Mac)</dd></div>
-          <div><dt class="lcd caption-4">Windows</dt><dd class="body-6">Windows 10 ou 11, 64 bits</dd></div>
-          <div><dt class="lcd caption-4">macOS</dt><dd class="body-6">macOS 11 ou superior, Intel e Apple Silicon</dd></div>
-          <div><dt class="lcd caption-4">Som</dt><dd class="body-6">Monofônico, com 3 osciladores, sub, ruído, filtro de 24 dB, envelopes e LFO</dd></div>
-          <div><dt class="lcd caption-4">Efeitos</dt><dd class="body-6">Distorção, fuzz, bitcrusher, chorus, flanger, phaser, ring, delay e reverb</dd></div>
-          <div><dt class="lcd caption-4">MIDI</dt><dd class="body-6">USB e Bluetooth, com mapeamento fácil</dd></div>
-          <div><dt class="lcd caption-4">Memória</dt><dd class="body-6">4 GB de RAM e cerca de 400 MB livres</dd></div>
-          <div><dt class="lcd caption-4">Internet</dt><dd class="body-6">Não precisa para usar. Depois de instalado, funciona offline</dd></div>
-          <div><dt class="lcd caption-4">Preço</dt><dd class="body-6">Grátis, sem prazo e sem limite de aparelhos. Apoie com o valor que quiser</dd></div>
-        </dl>
-      </div>
-      <aside class="manual-card rv" aria-labelledby="manual-title">
-        <p class="lcd caption-4 kicker">Manual online</p>
-        <h2 class="heading-5" id="manual-title">Do primeiro som ao palco</h2>
-        <p class="body-6 muted">Manual completo em português, com telas numeradas, conceitos de síntese para quem nunca usou um sintetizador, receitas de som, o menu Ajustes explicado item por item e solução de problemas.</p>
-        <div class="manual-links">
-          <a class="btn btn-secondary button-sm" href="https://ledixplugins.com.br/aurasynth/manual/">Ler online</a>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-
-  <!-- 11. Outros plugins -->
-  <section class="more" id="outros-plugins" aria-labelledby="more-title">
-    <div class="wrap">
-      <div class="more-head rv">
-        <h2 class="heading-3" id="more-title">Conheça também</h2>
-        <a class="link button-sm" href="/#plugins">Todos os produtos<span aria-hidden="true">›</span></a>
-      </div>
-      <article class="more-card rv">
-        <div class="more-text">
-          <p class="lcd caption-4 kicker">Destaque · firmware para o SMK-37 Pro</p>
-          <h3 class="heading-3">AURA Keys</h3>
-          <p class="body-3 muted">Transforme o M-Vave SMK-37 Pro num sintetizador de verdade. Três osciladores, filtro ladder, 28 presets, pads infinitos e bateria, direto no teclado, sem computador no palco.</p>
-          <ul class="chips lcd caption-4" aria-label="Formatos e sistemas">
-            <li>Firmware</li><li>SMK-37 Pro</li><li>Código aberto</li>
-          </ul>
-          <p class="body-6 muted">Grátis e sem cadastro.</p>
-          <div class="actions">
-            <a class="btn btn-primary button-md" href="/firmware/aura-keys/">Conhecer</a>
-            <a class="link button-md" href="/firmware/aura-keys/#instalar">Instalar grátis<span aria-hidden="true">›</span></a>
-          </div>
-        </div>
-        <a class="more-art" href="/firmware/aura-keys/" tabindex="-1" aria-hidden="true">
-          <img src="/firmware/aura-keys/video/teclado-3d.webp?v=1" width="1440" height="880" loading="lazy" alt="">
-        </a>
-      </article>
-      <article class="more-card rv">
-        <div class="more-text">
-          <p class="lcd caption-4 kicker">Pads e bateria para o louvor</p>
-          <h3 class="heading-3">AURA Pad</h3>
-          <p class="body-3 muted">O fundo do louvor, numa tela só. Pads infinitos nos 12 tons, drum pads, bateria em loop, teclado de palco, metrônomo e setlist. No computador ou no tablet.</p>
-          <ul class="chips lcd caption-4" aria-label="Formatos e sistemas">
-            <li>App</li><li>Windows</li><li>Mac</li><li>Tablet, no navegador</li>
-          </ul>
-          <p class="body-6 muted">Grátis, sem cadastro e sem prazo.</p>
-          <div class="actions">
-            <a class="btn btn-primary button-md" href="/aurapad/">Conhecer</a>
-            <a class="link button-md" href="/aurapad/#baixar">Baixar grátis<span aria-hidden="true">›</span></a>
-          </div>
-        </div>
-        <a class="more-art" href="/aurapad/" tabindex="-1" aria-hidden="true">
-          <img src="/aurapad/img/palco-800.webp?v=2" srcset="/aurapad/img/palco-800.webp?v=2 800w, /aurapad/img/palco-1452.webp?v=2 1452w" sizes="(min-width: 900px) 600px, 92vw" width="1452" height="886" loading="lazy" alt="">
-        </a>
-      </article>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner caption-4 muted">
-    <a href="/#plugins">Todos os produtos</a>
-    <a href="/firmware/aura-keys/">AURA Keys</a>
-    <a href="/aurasynth/">AURA Synth</a>
-    <a href="/aurapad/">AURA Pad</a>
-    <a href="/aurasynth/manual/">Manual</a>
-    <a href="/apoiar/">Apoie</a>
-    <a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
-    <a href="https://www.instagram.com/ledixplugins/" target="_blank" rel="noopener">@ledixplugins</a>
-    <p class="footer-legal">Uma criação Ledix Plugins · © 2026 Ledix Plugins. Todos os direitos reservados.<br>Nomes de outros fabricantes citados pertencem a seus donos; não há afiliação.</p>
-  </div>
-</footer>
-
-<!-- Barra fixa no celular -->
-<div class="dock" id="dock" aria-hidden="true">
-  <span class="dock-price"><span class="lcd caption-4 muted">AURA Synth</span><b>Grátis</b></span>
-  <a class="btn btn-primary button-sm" href="#baixar" tabindex="-1">Baixar grátis</a>
+<body data-p="synth">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<nav class="bar" id="bar" aria-label="Principal"><a class="logo" href="/" aria-label="Ledix Plugins, página inicial"><span><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""></span></a><a href="/firmware/aura-keys/" aria-label="AURA Keys">Keys</a><a href="/aurasynth/" aria-label="AURA Synth" aria-current="page">Synth</a><a href="/aurapad/" aria-label="AURA Pad">Pad</a><a class="ap" href="/apoiar/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5 3.9 12.6a5.2 5.2 0 0 1 7.4-7.4l.7.7.7-.7a5.2 5.2 0 0 1 7.4 7.4z"/></svg><span>Apoie</span></a><div role="group" aria-label="Idioma / Language"><a href="/aurasynth/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-label="PT, Português" aria-current="true">PT</a><a href="/aurasynth/en/" hreflang="en" lang="en" data-l="en" aria-label="EN, English">EN</a></div></nav>
+<main id="conteudo">
+<section class="pin" id="stage" data-n="8" style="height:740svh">
+<span class="anc" id="topo" style="top:0"></span><span class="anc" id="por-dentro" style="top:160svh"></span><div class="stick">
+<div class="word two" aria-hidden="true">AURA SYNTH</div><canvas></canvas><img class="prop" src="/assets/site/img/k1.webp" alt="" decoding="async"><img class="prop" src="/assets/site/img/k2.webp" alt="" decoding="async">
+<div class="foot"><h1>Molde o som do seu jeito</h1><p>Um sintetizador para leads, arpejos, efeitos e baixos. No palco ou no estúdio, no Windows e no Mac, como programa ou plugin.</p><div class="acts"><a class="btn on" href="#baixar">Baixar grátis</a><a class="btn" href="https://synth.ledixplugins.com.br/">Testar agora</a></div></div>
+<div class="halo"><small>AURA Synth</small><p><span style="--i:0">Liga,</span> <span style="--i:1">escolhe</span> <span style="--i:2">o</span> <span style="--i:3">timbre</span> <span style="--i:4">e</span> <span style="--i:5">toca.</span> <span style="--i:6">Sem</span> <span style="--i:7">curva</span> <span style="--i:8">de</span> <span style="--i:9">aprendizado</span> <span style="--i:10">entre</span> <span style="--i:11">você</span> <span style="--i:12">e</span> <span style="--i:13">o</span> <span style="--i:14">som.</span></p></div>
+<div class="steps" id="exp">
+<div class="step"><small>Por dentro</small><h2>Tudo à vista. Nada escondido em menus</h2><p>E, se algo der errado no show, o botão de pânico, o cadeado e a tela cheia estão sempre no alto.</p></div>
+<div class="step"><small>Osciladores</small><h2>Três osciladores. Do som fino ao encorpado</h2><p>Combine ondas, oitavas, detune, sub e ruído, cada um no seu knob.</p><div class="ph"><img src="/assets/site/img/d1.webp" width="960" height="600" decoding="async" alt="AURA Synth: Três osciladores. Do som fino ao encorpado"></div></div>
+<div class="step"><small>Filtro 24 dB</small><h2>Abra, feche e suje o som no ritmo da música</h2><p>Do brilho aberto ao som escuro, com cutoff, ressonância e drive em um filtro de 24 dB.</p><div class="ph"><img src="/assets/site/img/d2.webp" width="960" height="600" decoding="async" alt="AURA Synth: Abra, feche e suje o som no ritmo da música"></div></div>
+<div class="step"><small>Movimento</small><h2>Ataque, corpo e respiração em cada nota</h2><p>LFO e envelopes de pitch, de filtro e de volume, do som curto ao que cresce devagar.</p><div class="ph"><img src="/assets/site/img/d3.webp" width="960" height="600" decoding="async" alt="AURA Synth: Ataque, corpo e respiração em cada nota"></div></div>
+<div class="step"><small>Efeitos</small><h2>Nove efeitos embutidos</h2><p>Distorção, fuzz, bitcrusher, chorus, flanger, phaser, ring, delay e reverb.</p><div class="ph"><img src="/assets/site/img/d4.webp" width="960" height="600" decoding="async" alt="AURA Synth: Nove efeitos embutidos"></div></div>
+<div class="step"><small>MIDI</small><h2>Ligue o seu controlador e toque</h2><p>USB ou Bluetooth. Qualquer botão em qualquer knob, em segundos.</p><div class="ph"><img src="/assets/site/img/d5.webp" width="960" height="600" decoding="async" alt="AURA Synth: Ligue o seu controlador e toque"></div></div>
+<div class="step"><small>Sem instalar</small><h2>Toque antes de baixar</h2><p>Abra o AURA Synth no navegador, sem instalar nada. Use fones e, se tiver, um teclado MIDI.</p><a class="btn on" href="https://synth.ledixplugins.com.br/">Testar agora</a></div>
 </div>
+</div></section>
+<section class="pin" id="mos" data-n="4" style="height:420svh">
+<span class="anc" id="recursos" style="top:0"></span><div class="stick">
+<h2>Tudo o que um sintetizador precisa</h2><div class="grid">
+<div class="tile" data-v="osc"><canvas></canvas><div><h3>Ondas</h3><p>Combine ondas, oitavas, detune, sub e ruído.</p></div></div>
+<div class="tile" data-v="filt"><canvas></canvas><div><h3>Filtro 24 dB</h3><p>Do brilho aberto ao som escuro, com cutoff, ressonância e drive.</p></div></div>
+<div class="tile" data-v="env"><canvas></canvas><div><h3>Envelopes</h3><p>De pitch, de filtro e de volume, do som curto ao que cresce devagar.</p></div></div>
+<div class="tile lt" data-v="lfo"><canvas></canvas><div><h3>LFO</h3><p>Movimento em cada nota.</p></div></div>
+<div class="tile" data-v="names"><canvas></canvas><div><h3>28 timbres de fábrica</h3><p>E espaço para criar os seus.</p></div></div>
+<div class="tile" data-v="arp"><canvas></canvas><div><h3>Arpejador</h3><p>Padrões, divisão, swing e trava, no andamento da música.</p></div></div>
+<div class="tile lt" data-v="echo"><canvas></canvas><div><h3>Nove efeitos embutidos</h3><p>Do fuzz e do chorus ao delay e ao reverb.</p></div></div>
+<div class="tile" data-v="set"><canvas></canvas><div><h3>Presets e setlist</h3><p>Favoritos, busca, ordem do show e troca por Program Change. O arquivo de backup leva os seus sons para outro computador.</p></div></div>
+</div>
+</div></section>
+<section class="pin" id="fin" data-n="0" style="height:148svh">
+<span class="anc" id="acabamento" style="top:0"></span><div class="stick">
+<div class="fin"><div class="glow"></div><img src="/assets/site/img/grafite.webp" alt="AURA Synth"><div id="turn" role="slider" tabindex="0" aria-label="Girar o AURA Synth" aria-valuemin="-29" aria-valuemax="40" aria-valuenow="0"></div><div class="side"><div class="ft"><h2>Grafite para o palco. Prateado para a luz forte</h2><p>Os dois têm exatamente as mesmas funções. Só a cor muda.</p></div><div class="sw" role="group" aria-label="Acabamento"><i></i><button data-f="0" aria-pressed="true">Grafite</button><button data-f="1" aria-pressed="false">Prateado</button></div><p class="hint">Arraste para girar</p></div></div>
+</div></section>
+<div class="plain">
+<section class="sec" id="baixar">
+<div class="a"><h2>Baixe grátis</h2><p>Todos os recursos liberados, sem prazo e sem cadastro. Se o AURA Synth ajudar o seu som, <a href="/apoiar/">apoie com o valor que quiser</a>.</p><p class="small" id="mobile-note" hidden>O instalador é para Windows e Mac. Neste aparelho, você pode <a href="https://synth.ledixplugins.com.br/">tocar o AURA Synth no navegador</a>.</p></div>
+<div class="b"><div class="dls"><a class="dl" data-os="win" href="https://github.com/ledixplugins/Synth/releases/latest/download/AURA-Synth-Windows.exe"><span class="r">Recomendado para você</span><b>Windows</b><span>10 ou 11 · 64 bits</span><i>Baixar para Windows</i></a><a class="dl" data-os="mac" href="https://github.com/ledixplugins/Synth/releases/latest/download/AURA-Synth-macOS.pkg"><span class="r">Recomendado para você</span><b>macOS</b><span>11 ou superior · Intel e Apple Silicon</span><i>Baixar para Mac</i></a></div>
+<div class="warn"><h3>Vai aparecer um aviso ao abrir? É normal</h3><p>O instalador do AURA Synth ainda não tem assinatura digital paga, então o Windows e o Mac mostram “desenvolvedor desconhecido”. Se você baixou desta página, pode continuar.</p><dl class="tb2">
+<div><dt>Windows</dt><dd>Toque em “Mais informações” e depois em “Executar assim mesmo”.</dd></div>
+<div><dt>Mac</dt><dd>Clique com o botão direito no instalador, escolha “Abrir” e confirme em “Abrir”.</dd></div>
+</dl></div></div>
+</section>
 
-<script src="app.js?v=8" defer></script>
-<script src="/assets/teclado-3d.js?v=1" defer></script>
+<section class="sec" id="usos">
+<div class="a"><h2>Nasceu no louvor. Serve a qualquer estilo</h2></div>
+<div class="b"><ul class="ls">
+<li><h3>No culto</h3><p>Leads para os momentos de destaque, arpejos e subs para encorpar o louvor. Com botão de pânico, cadeado de tela e Program Change para trocar de timbre por pedal.</p></li>
+<li><h3>Na banda</h3><p>Solos com o Warm Lead, levadas com o Disco Arp e grooves com o Funk Bass, tocados pela sua controladora MIDI, por USB ou Bluetooth.</p></li>
+<li><h3>No estúdio</h3><p>VST3 ou AU na sua DAW. Crie leads, efeitos e texturas do zero, ou parta de um timbre pronto, com arpejador e nove efeitos embutidos.</p></li>
+</ul></div>
+</section>
+
+<section class="sec" id="especificacoes">
+<div class="a"><h2>Especificações</h2></div>
+<div class="b"><dl class="tb2">
+<div><dt>Formatos</dt><dd>Aplicativo, VST3 (Windows e Mac) e Audio Unit (Mac)</dd></div>
+<div><dt>Windows</dt><dd>Windows 10 ou 11, 64 bits</dd></div>
+<div><dt>macOS</dt><dd>macOS 11 ou superior, Intel e Apple Silicon</dd></div>
+<div><dt>Som</dt><dd>Monofônico, com 3 osciladores, sub, ruído, filtro de 24 dB, envelopes e LFO</dd></div>
+<div><dt>Efeitos</dt><dd>Distorção, fuzz, bitcrusher, chorus, flanger, phaser, ring, delay e reverb</dd></div>
+<div><dt>MIDI</dt><dd>USB e Bluetooth, com mapeamento fácil</dd></div>
+<div><dt>Memória</dt><dd>4 GB de RAM e cerca de 400 MB livres</dd></div>
+<div><dt>Internet</dt><dd>Não precisa para usar. Depois de instalado, funciona offline</dd></div>
+<div><dt>Preço</dt><dd>Grátis, sem prazo e sem limite de aparelhos. Apoie com o valor que quiser</dd></div>
+</dl></div>
+</section>
+
+<section class="sec" id="manual">
+<div class="a"><h2>Do primeiro som ao palco</h2></div>
+<div class="b"><p>Manual completo em português, com telas numeradas, conceitos de síntese para quem nunca usou um sintetizador, receitas de som, o menu Ajustes explicado item por item e solução de problemas.</p><p class="acts"><a class="btn" href="/aurasynth/manual/">Ler online</a></p></div>
+</section>
+
+<section class="sec" id="duvidas">
+<div class="a"><h2>Dúvidas frequentes</h2></div>
+<div class="b"><div class="faq">
+<details><summary>O AURA Synth é só para igreja?</summary><p>Não. Ele nasceu no louvor, mas serve a qualquer estilo: pop, rock, funk, eletrônica, trilha e o que mais você tocar, no palco ou no estúdio.</p></details>
+<details><summary>Qual é a diferença para o AURA Keys?</summary><p>O <a href="/firmware/aura-keys/">AURA Keys</a> é um firmware: roda dentro do teclado M-Vave SMK-37 Pro, sem computador. O AURA Synth roda no Windows e no Mac, com qualquer controlador MIDI. Os dois trazem os mesmos 28 timbres, com som parecido, não idêntico, porque os motores são diferentes.</p></details>
+<details><summary>Ele serve só para tocar baixo?</summary><p>Não. Boa parte dos timbres de fábrica é de baixos e subs, mas também há lead, arpejo, pad e 808. Com três osciladores, ruído, filtro, LFO e efeitos, você cria solos, efeitos e texturas do zero e salva como presets seus.</p></details>
+<details><summary>Dá para tocar acordes?</summary><p>Não. O AURA Synth é monofônico: toca uma nota por vez, como os sintetizadores clássicos de solo e de baixo. O arpejador toca as notas do acorde em sequência. Para o fundo contínuo, conheça o <a href="/aurapad/">AURA Pad</a>.</p></details>
+<details><summary>Posso instalar em mais de um computador?</summary><p>Pode, em quantos quiser. Não há chave de ativação nem limite de aparelhos.</p></details>
+<details><summary>É grátis mesmo? Tem prazo?</summary><p>É grátis, sem teste, sem prazo e sem cadastro. Todos os recursos ficam liberados. Se o AURA Synth ajudar o seu som, você pode <a href="/apoiar/">apoiar com o valor que quiser</a>, ou nada.</p></details>
+<details><summary>Preciso de internet para usar?</summary><p>Não. Todos os sons vão dentro do instalador e o AURA Synth funciona offline.</p></details>
+<details><summary>Funciona com o meu teclado MIDI?</summary><p>Com qualquer controlador MIDI USB compatível com o seu sistema, e por Bluetooth MIDI nos computadores que oferecem esse recurso.</p></details>
+<details><summary>Funciona no Reaper e em outras DAWs?</summary><p>Sim, como plugin VST3 no Windows e no Mac, ou Audio Unit no Mac.</p></details>
+</div></div>
+</section>
+
+<section class="sec one" id="outros-plugins"><h2>Conheça também</h2><div class="more"><a class="m" href="/firmware/aura-keys/" data-m="keys"><canvas class="bg"></canvas><canvas class="ln"></canvas><span>AURA Keys<small>Firmware para o SMK-37 Pro</small></span></a><a class="m" href="/aurapad/" data-m="pad"><canvas class="bg"></canvas><canvas class="ln"></canvas><span>AURA Pad<small>Pads e bateria para o louvor</small></span></a></div></section>
+</div>
+</main>
+<footer><div class="ft4">
+<div class="ct"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt="Ledix Plugins" loading="lazy"><a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a><a href="https://www.instagram.com/ledixplugins/">@ledixplugins</a><a href="/apoiar/">Apoie com o valor que quiser</a></div>
+<div><h2>AURA Keys</h2><ul><li><a href="/firmware/aura-keys/">Visão geral</a></li><li><a href="/firmware/aura-keys/timbres/">Timbres</a></li><li><a href="/firmware/aura-keys/teste/">Testar agora</a></li><li><a href="/firmware/aura-keys/editor/">Editor</a></li><li><a href="/firmware/aura-keys/manual/">Manual</a></li><li><a href="/firmware/aura-keys/#instalar">Instalar</a></li></ul></div>
+<div><h2>AURA Synth</h2><ul><li><a href="/aurasynth/">Visão geral</a></li><li><a href="https://synth.ledixplugins.com.br/">Testar agora</a></li><li><a href="/aurasynth/manual/">Manual</a></li><li><a href="/aurasynth/#baixar">Baixar</a></li></ul></div>
+<div><h2>AURA Pad</h2><ul><li><a href="/aurapad/">Visão geral</a></li><li><a href="https://pad.ledixplugins.com.br/">Testar agora</a></li><li><a href="/aurapad/manual/">Manual</a></li><li><a href="/aurapad/#baixar">Baixar</a></li></ul></div>
+</div><p class="lg">Uma criação Ledix Plugins · © 2026 Ledix Plugins. Todos os direitos reservados. Nomes de outros fabricantes citados pertencem a seus donos; não há afiliação.</p></footer>
 </body>
 </html>

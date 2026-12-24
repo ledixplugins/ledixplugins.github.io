@@ -1,301 +1,186 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className = "js";</script>
 <title>AURA Keys · firmware for the M-Vave SMK-37 Pro</title>
-<meta content="Free firmware that turns the M-Vave SMK-37 Pro into a three-oscillator synthesizer with a ladder filter, 28 presets, endless pads, drums, an arpeggiator and a sequencer. Installs from your browser." name="description"/>
-<link href="https://ledixplugins.com.br/firmware/aura-keys/en/" rel="canonical"/><link href="https://ledixplugins.com.br/firmware/aura-keys/" hreflang="x-default" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/en/" hreflang="en" rel="alternate"/><link href="https://ledixplugins.com.br/firmware/aura-keys/" hreflang="pt-BR" rel="alternate"/>
-<meta content="website" property="og:type"/>
-<meta content="AURA Keys · the SMK-37 Pro becomes a synthesizer" property="og:title"/>
-<meta content="Three oscillators, a ladder filter, 28 factory presets, an arpeggiator and a sequencer inside the keyboard. Free firmware, installed from your browser." property="og:description"/>
-<meta content="https://ledixplugins.com.br/firmware/aura-keys/en/" property="og:url"/>
-<meta content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=2" property="og:image"/>
-<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
-<meta content="en_US" property="og:locale"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="#0E0D0C" name="theme-color"/>
-<link href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" rel="icon" type="image/svg+xml"/><link href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6" rel="apple-touch-icon"/>
-<link as="font" crossorigin="" href="/assets/fonts/Archivo-var-latin.woff" rel="preload" type="font/woff"/>
-<link rel="preload" as="image" href="/firmware/aura-keys/video/teclado-3d.webp?v=1">
-<link href="/firmware/aura-keys/styles.css?v=14" rel="stylesheet"/>
-<link rel="stylesheet" href="/firmware/aura-keys/timbres/cards.css?v=1">
+<meta content="Free firmware that turns the M-Vave SMK-37 Pro into a three-oscillator synthesizer with a ladder filter, 28 presets, endless pads, drums, an arpeggiator and a sequencer. Installs from your browser." name="description">
+<meta content="website" property="og:type">
+<meta content="AURA Keys · the SMK-37 Pro becomes a synthesizer" property="og:title">
+<meta content="Three oscillators, a ladder filter, 28 factory presets, an arpeggiator and a sequencer inside the keyboard. Free firmware, installed from your browser." property="og:description">
+<meta content="https://ledixplugins.com.br/firmware/aura-keys/en/" property="og:url">
+<meta content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=2" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="#0E0D0C" name="theme-color">
+<link href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" rel="icon" type="image/svg+xml">
+<link href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6" rel="apple-touch-icon">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Keys (firmware for the SMK-37 Pro)","applicationCategory":"MultimediaApplication","operatingSystem":"M-Vave SMK-37 Pro firmware","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"description":"Firmware that turns the M-Vave SMK-37 Pro into a three-oscillator synthesizer with a ladder filter, 28 factory presets, an arpeggiator and a sequencer.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"en"}</script>
-<script defer="" src="/assets/stats.js?v=2"></script>
-<style id="langsw-css">.langsw{display:flex;gap:8px;align-items:center;margin:0 4px 0 auto;flex:none}.langsw a{display:block;line-height:0;border-radius:5px;opacity:.5;outline-offset:3px;transition:opacity .2s}.langsw a:hover,.langsw a:focus-visible{opacity:1}.langsw a[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px #F5A524}.langsw svg{display:block;width:26px;height:auto}@media(max-width:639px){.langsw{gap:6px}.langsw svg{width:22px}}.nav .langsw+.btn{margin-left:0}</style><link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
-<link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
+<meta property="og:site_name" content="Ledix Plugins">
+<link rel="canonical" href="https://ledixplugins.com.br/firmware/aura-keys/en/"><link rel="alternate" hreflang="pt-BR" href="https://ledixplugins.com.br/firmware/aura-keys/"><link rel="alternate" hreflang="en" href="https://ledixplugins.com.br/firmware/aura-keys/en/"><link rel="alternate" hreflang="x-default" href="https://ledixplugins.com.br/firmware/aura-keys/">
+<link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/assets/site/img/capa-keys.webp" fetchpriority="high">
+<link rel="prefetch" as="image" href="/assets/site/img/capa-home.webp"><link rel="prefetch" as="image" href="/assets/site/img/capa-synth.webp"><link rel="prefetch" as="image" href="/assets/site/img/capa-pad.webp">
+<link rel="stylesheet" href="/assets/site/site.css?v=2">
+<link rel="modulepreload" href="/assets/site/site.js?v=2"><link rel="modulepreload" href="/assets/site/lib/three.module.min.js">
+<script type="module" src="/assets/site/site.js?v=2"></script>
+<script defer src="/assets/stats.js?v=2"></script>
 </head>
-<body class="lx-tem-sub">
-<!-- menu: gerado por ferramentas/menu.py -->
-<nav class="lx" aria-label="Main"><div class="lx-bar"><a class="lx-logo" href="/" aria-label="Ledix Plugins, home page"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""><b>LEDIX</b></a>
-<ul class="lx-main"><li><a href="/firmware/aura-keys/en/" aria-current="page">AURA Keys</a></li><li><a href="/aurasynth/">AURA Synth</a></li><li><a href="/aurapad/">AURA Pad</a></li><li><a href="/apoiar/en/">Support</a></li></ul><ul class="lx-lang" aria-label="Idioma / Language"><li><a href="/firmware/aura-keys/" hreflang="pt-BR" lang="pt-BR" aria-label="Português" title="Português" onclick="try{localStorage.setItem('aura-lang','pt')}catch(e){}"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="3" fill="#1b9a46"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#f7d417"/><circle cx="14" cy="10" r="4.1" fill="#27418f"/><path d="M10.2 9.2c2.7-.6 5.6-.1 7.7 1.3" stroke="#fff" stroke-width=".9" fill="none"/></svg></a></li><li><a href="/firmware/aura-keys/en/" hreflang="en" lang="en" aria-label="English" title="English" aria-current="true" onclick="try{localStorage.setItem('aura-lang','en')}catch(e){}"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="3" fill="#1d2f6f"/><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 28 20M28 0 0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M14 0v20M0 10h28" stroke="#fff" stroke-width="6.5"/><path d="M14 0v20M0 10h28" stroke="#c8102e" stroke-width="3.6"/></svg></a></li></ul><a class="btn btn-primary button-sm" href="#instalar">Install for free</a>
-<details class="lx-more"><summary><i aria-hidden="true"></i>Menu</summary><div class="lx-panel"><ul><li><a href="/firmware/aura-keys/en/" aria-current="page">AURA Keys<small>Firmware for the SMK-37 Pro</small></a></li><li><a href="/aurasynth/">AURA Synth<small>Synth for Windows and Mac</small></a></li><li><a href="/aurapad/">AURA Pad<small>Pads and drums for worship</small></a></li><li><a href="/apoiar/en/">Support<small>Card or Pix, if you like</small></a></li></ul><ul class="lx-plang" aria-label="Idioma / Language"><li><a href="/firmware/aura-keys/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('aura-lang','pt')}catch(e){}"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="3" fill="#1b9a46"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#f7d417"/><circle cx="14" cy="10" r="4.1" fill="#27418f"/><path d="M10.2 9.2c2.7-.6 5.6-.1 7.7 1.3" stroke="#fff" stroke-width=".9" fill="none"/></svg>Português</a></li><li><a href="/firmware/aura-keys/en/" hreflang="en" lang="en" aria-current="true" onclick="try{localStorage.setItem('aura-lang','en')}catch(e){}"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="3" fill="#1d2f6f"/><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 28 20M28 0 0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M14 0v20M0 10h28" stroke="#fff" stroke-width="6.5"/><path d="M14 0v20M0 10h28" stroke="#c8102e" stroke-width="3.6"/></svg>English</a></li></ul></div></details></div></nav>
-<nav class="lx-sub" aria-label="AURA Keys"><ul><li><a href="/firmware/aura-keys/en/" aria-current="page">Overview</a></li><li><a href="/firmware/aura-keys/en/timbres/">Sounds</a></li><li><a href="/firmware/aura-keys/en/teste/">Try now</a></li><li><a href="/firmware/aura-keys/editor/">Editor</a></li><li><a href="/firmware/aura-keys/en/manual/">Manual</a></li><li><a href="#duvidas">FAQ</a></li></ul></nav>
-<!-- /menu -->
-<a class="skip" href="#main">Skip to content</a>
-<main id="main">
-<section aria-labelledby="intro-title" class="intro" id="topo">
-<div class="intro-sticky">
-<div class="intro-copy" id="intro-copy">
-<p class="lcd caption-4 kicker">Firmware · M-Vave SMK-37 Pro</p>
-<h1 class="intro-title" id="intro-title">Your keyboard becomes<br/>a synthesizer</h1>
-<p class="intro-sub">AURA Keys replaces the SMK-37 Pro firmware: three oscillators, a ladder filter, 28 factory presets, endless pads, drums, an arpeggiator and a sequencer inside the keyboard, no computer on stage. Free, installed from your browser.</p>
-<div class="actions">
-<a class="btn btn-primary button-md" href="#instalar">Install for free</a>
-<a class="btn btn-secondary button-md" href="/firmware/aura-keys/en/teste/">Try now</a>
+<body data-p="keys">
+<a class="skip" href="#conteudo">Skip to content</a>
+<nav class="bar" id="bar" aria-label="Main"><a class="logo" href="/en/" aria-label="Ledix Plugins, home page"><span><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""></span></a><a href="/firmware/aura-keys/en/" aria-label="AURA Keys" aria-current="page">Keys</a><a href="/aurasynth/en/" aria-label="AURA Synth">Synth</a><a href="/aurapad/en/" aria-label="AURA Pad">Pad</a><a class="ap" href="/apoiar/en/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5 3.9 12.6a5.2 5.2 0 0 1 7.4-7.4l.7.7.7-.7a5.2 5.2 0 0 1 7.4 7.4z"/></svg><span>Support</span></a><div role="group" aria-label="Idioma / Language"><a href="/firmware/aura-keys/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-label="PT, Português">PT</a><a href="/firmware/aura-keys/en/" hreflang="en" lang="en" data-l="en" aria-label="EN, English" aria-current="true">EN</a></div></nav>
+<main id="conteudo">
+<section class="pin" id="stage" data-n="9" style="height:820svh">
+<span class="anc" id="topo" style="top:0"></span><span class="anc" id="por-dentro" style="top:160svh"></span><div class="stick">
+<div class="word s4" aria-hidden="true">AURA KEYS</div><canvas></canvas><img class="prop" src="/assets/site/img/kp1.webp" alt="" decoding="async"><img class="prop" src="/assets/site/img/kp2.webp" alt="" decoding="async">
+<div class="foot"><h1>Your keyboard becomes a synthesizer</h1><p>Three oscillators, a ladder filter, 28 factory presets, endless pads, drums, an arpeggiator and a sequencer inside the keyboard, no computer on stage. Free, installed from your browser.</p><div class="acts"><a class="btn on" href="#instalar">Install for free</a><a class="btn" href="/firmware/aura-keys/en/teste/">Try it now</a><button class="btn" id="hear">Listen</button></div></div>
+<div class="halo"><small>Firmware · M-Vave SMK-37 Pro</small><p><span style="--i:0">Three</span> <span style="--i:1">oscillators,</span> <span style="--i:2">a</span> <span style="--i:3">filter</span> <span style="--i:4">that</span> <span style="--i:5">sings</span> <span style="--i:6">and</span> <span style="--i:7">your</span> <span style="--i:8">hands</span> <span style="--i:9">on</span> <span style="--i:10">the</span> <span style="--i:11">knobs.</span> <span style="--i:12">The</span> <span style="--i:13">sound</span> <span style="--i:14">is</span> <span style="--i:15">born</span> <span style="--i:16">in</span> <span style="--i:17">the</span> <span style="--i:18">keyboard</span> <span style="--i:19">itself.</span></p></div>
+<div class="steps" id="exp">
+<div class="step"><small>Features</small><h2>A classic synthesizer inside the SMK-37 Pro</h2></div>
+<div class="step"><small>On the keyboard screen</small><h2>The screen</h2><p>Controllers, oscillators, mixer, filter, the two envelopes and the effects, each on a page of the SMK-37 Pro's 240 × 240 screen.</p><div class="ph live"><canvas id="mini" width="960" height="960" role="img" aria-label="AURA Keys: The screen"></canvas></div></div>
+<div class="step"><small>The controls</small><h2>8 knobs</h2><p>K1 is the master volume. K2 to K5 are the four knobs of the page on screen. K8 goes straight to the filter cutoff.</p><div class="ph"><img src="/assets/site/img/kd2.webp" width="900" height="523" decoding="async" alt="AURA Keys: 8 knobs"></div></div>
+<div class="step"><small>The controls</small><h2>16 pads</h2><p>The 16 presets of the current preset page, one on each pad. In the DRUM KIT bank, two drum kits while the keys play your sound.</p><div class="ph"><img src="/assets/site/img/kd3.webp" width="900" height="523" decoding="async" alt="AURA Keys: 16 pads"></div></div>
+<div class="step"><small>The controls</small><h2>4 faders</h2><p>The four controls of the bank chosen with FADER BANK. By default, the volume envelope.</p><div class="ph"><img src="/assets/site/img/kd4.webp" width="900" height="523" decoding="async" alt="AURA Keys: 4 faders"></div></div>
+<div class="step"><small>Mono or poly</small><h2>37 keys</h2><p>Mono for basses and solos, with glide. Poly with up to 12 voices for chords and pads.</p><div class="ph"><img src="/assets/site/img/kd5.webp" width="900" height="523" decoding="async" alt="AURA Keys: 37 keys"></div></div>
+<div class="step"><small>The controls</small><h2>Wheels</h2><p>Pitch bend and modulation.</p><div class="ph"><img src="/assets/site/img/kd6.webp" width="900" height="523" decoding="async" alt="AURA Keys: Wheels"></div></div>
+<div class="step"><small>Listen now</small><h2>28 sounds straight from AURA Keys</h2><p>Made by the firmware’s own sound engine, with nothing added.</p></div>
 </div>
+</div></section>
+<section class="pin" id="vivo" data-n="0" style="height:148svh">
+<span class="anc" id="telas" style="top:0"></span><div class="stick">
+<div class="tv"><canvas id="dive" aria-hidden="true"></canvas><div class="tt"><small>On the keyboard screen</small><h2>Each block of the panel has its own page</h2><p class="lead">Controllers, oscillators, mixer, filter, the two envelopes and the effects, each on a page of the SMK-37 Pro's 240 × 240 screen, with the physical knobs to tweak while you play.</p><div id="tvd"><h3 id="tvn"></h3><p id="tvp"></p></div></div>
+<div class="tb"><div class="sc"><canvas id="tvc" width="960" height="960"></canvas><div class="tabs"><button style="left:4.583%;width:15%" aria-label="CTRL"></button><button style="left:18.75%;width:13.333%" aria-label="OSC"></button><button style="left:31.25%;width:11.667%" aria-label="MIX"></button><button style="left:42.083%;width:12.083%" aria-label="FILT"></button><button style="left:53.333%;width:15.833%" aria-label="F.ENV"></button><button style="left:68.333%;width:16.25%" aria-label="A.ENV"></button><button style="left:83.75%;width:10%" aria-label="FX"></button></div></div><div class="kn"><div><button role="slider" aria-valuemin="0" aria-valuemax="127"><i></i></button><span>K2</span></div><div><button role="slider" aria-valuemin="0" aria-valuemax="127"><i></i></button><span>K3</span></div><div><button role="slider" aria-valuemin="0" aria-valuemax="127"><i></i></button><span>K4</span></div><div><button role="slider" aria-valuemin="0" aria-valuemax="127"><i></i></button><span>K5</span></div></div></div></div>
+</div></section>
+<section class="pin" id="ouv" data-n="0" style="height:148svh">
+<span class="anc" id="ouvir" style="top:0"></span><div class="stick">
+<div class="ouv"><div class="now"><small id="kind">000 · Bass · 32' TRI · 16' TRI · 8' SAW</small><h2 id="name">WORSHIP SUB</h2><p id="desc">A round sub-bass to carry the worship. Glide on, filter closed and an instant attack: the note comes in firm and stays warm, with no brightness.</p><ul id="tags" aria-label="Sound settings"><li class="env"><svg viewBox="0 0 120 36" aria-hidden="true"><polyline id="envp" points="0,34 2.0,4 22.2,6.0 40.2,6.0 44.2,34"/></svg>A.ENV</li><li>OCTAVE 0</li><li>GLIDE</li><li>FX DRIVE</li></ul><div class="ctl"><button class="btn on" id="play">Play</button><button class="btn" id="nxt">Next sound</button><p id="msg" role="status">Made by the firmware’s own sound engine, with nothing added.</p></div></div><canvas id="scope"></canvas>
+<div class="list">
+<!-- sons: gerado por ferramentas/cards_timbres.py -->
+<button data-i="0" data-n="000" data-k="Bass · 32' TRI · 16' TRI · 8' SAW" data-d="A round sub-bass to carry the worship. Glide on, filter closed and an instant attack: the note comes in firm and stays warm, with no brightness." data-e="0,34 2.0,4 22.2,6.0 40.2,6.0 44.2,34" data-c="OCTAVE 0|GLIDE|FX DRIVE" aria-pressed="false">WORSHIP SUB</button>
+<button data-i="1" data-n="001" data-k="Bass · 32' TRI · 16' TRI" data-d="A clean, deep sub with moderate drive. A steady note, no modulation, to hold down the base of the arrangement." data-e="0,34 7.7,4 27.9,7.8 45.9,7.8 84.8,34" data-c="OCTAVE -1|FX DRIVE" aria-pressed="false">DEEP SUB</button>
+<button data-i="2" data-n="002" data-k="Bass · 16' TRI · 32' TRI" data-d="The purest low end on the list, almost a sine wave. No effects: the filter closes right after the attack and leaves only the body of the note. Good for doubling the bass." data-e="0,34 2.0,4 22.7,13.6 40.7,13.6 79.9,34" data-c="OCTAVE -1" aria-pressed="false">CYNDEL SUB</button>
+<button data-i="3" data-n="003" data-k="Bass · 32' TRI · 16' SHARK · 8' SAW" data-d="A silky sub with a long glide and a wide-open chorus. Triangles and a saw, a soft, full note." data-e="0,34 5.9,4 26.1,6.0 44.1,6.0 81.1,34" data-c="OCTAVE 0|GLIDE|FX DRIVE/CHORUS" aria-pressed="false">SILK SUB</button>
+<button data-i="4" data-n="004" data-k="Bass · 16' SAW · 16' SAW · 8' TRI" data-d="A warm, full-bodied bass: slightly detuned saws over a triangle, light drive and a little reverb. The everyday bass." data-e="0,34 5.1,4 26.2,7.8 44.2,7.8 85.6,34" data-c="OCTAVE -1|FX DRIVE/REVERB" aria-pressed="false">WARM BASS</button>
+<button data-i="5" data-n="005" data-k="FX · 16' SQR" data-d="A dropping sub. The envelope pulls the pitch down right at the attack, with a single oscillator. Great for transitions." data-e="0,34 2.0,4 28.3,32.0 46.3,32.0 101.5,34" data-c="OCTAVE 0|FX DRIVE/REVERB" aria-pressed="false">SHEEP SUB</button>
+<button data-i="6" data-n="006" data-k="Bass · 32' SIN · 16' TRI" data-d="AMBER BASS's sibling: sine and triangle, short release, no effects. A sweet, discreet sub." data-e="0,34 2.0,4 16.0,24.2 34.0,24.2 46.2,34" data-c="OCTAVE -1|FX DRIVE" aria-pressed="false">AMBER SUB</button>
+<button data-i="7" data-n="007" data-k="Lead · 8' SAW · 16' SAW · 16' SQR" data-d="A warm lead, one octave up: long glide, delay and an LFO that fades in gradually. For single-note solos." data-e="0,34 5.1,4 26.2,9.5 44.2,9.5 86.7,34" data-c="OCTAVE +1|GLIDE|FX DRIVE/DELAY/REVERB" aria-pressed="false">WARM LEAD</button>
+<button data-i="8" data-n="008" data-k="Bass · 16' SAW · 16' SAW · 8' TRI" data-d="A brighter version of WARM BASS, one octave up and with no reverb. Direct, with a pop feel." data-e="0,34 5.1,4 26.2,7.8 44.2,7.8 85.0,34" data-c="OCTAVE 0|FX DRIVE" aria-pressed="false">POP BASS</button>
+<button data-i="9" data-n="009" data-k="Bass · 16' SAW · 16' SQR · 32' SQR" data-d="An analog-synth bass: saw and squares, the third oscillator all the way up for weight, short reverb." data-e="0,34 3.8,4 23.3,19.7 41.3,19.7 82.5,34" data-c="OCTAVE -1|FX DRIVE/REVERB" aria-pressed="false">MOOGSYNTH</button>
+<button data-i="10" data-n="010" data-k="Bass · 8' SAW · 16' SAW · 16' SQR" data-d="A classic, versatile bass: saws and a square, light glide and discreet reverb. Works from bass lines to short solos." data-e="0,34 5.1,4 26.2,9.5 44.2,9.5 86.7,34" data-c="OCTAVE 0|GLIDE|FX DRIVE/REVERB" aria-pressed="false">MOOGMINI</button>
+<button data-i="11" data-n="011" data-k="Bass · 8' SAW · 16' SAW · 16' SQR" data-d="A funk bass: the MOOGMINI base one octave down, with a shorter release so the notes stay choppy." data-e="0,34 5.1,4 26.2,9.5 44.2,9.5 75.1,34" data-c="OCTAVE -1|GLIDE|FX DRIVE/REVERB" aria-pressed="false">FUNK BASS</button>
+<button data-i="12" data-n="012" data-k="Bass · 16' SAW · 8' TRI" data-d="A valve bass. Drive at 45 and a touch of reverb give square, triangle and saw the warmth of a valve." data-e="0,34 5.1,4 25.7,17.7 43.7,17.7 83.7,34" data-c="OCTAVE -1|FX DRIVE/REVERB" aria-pressed="false">VALVE BASS</button>
+<button data-i="13" data-n="013" data-k="Bass · 16' SQR · 8' SQR · 16' SQR" data-d="A dirty bass. Three square waves with the drive all the way up and the arpeggiator already on. Aggressive, for rock and electronic." data-e="0,34 3.8,4 23.6,8.5 41.6,8.5 80.9,34" data-c="OCTAVE -1|ARP|FX DRIVE/REVERB" aria-pressed="false">GRIT BASS</button>
+<button data-i="14" data-n="014" data-k="Bass · 16' SAW · 16' PLS W · 16' SHARK" data-d="A party bass: saw, wide pulse and shark with pink noise, chorus and a more open filter. Instant attack." data-e="0,34 2.0,4 21.0,24.2 39.0,24.2 87.3,34" data-c="OCTAVE -1|FX DRIVE/CHORUS" aria-pressed="false">CASH BASS</button>
+<button data-i="15" data-n="015" data-k="Bass · 16' PLS W · 16' SAW · 16' SIN" data-d="A soul bass, round and smooth: wide pulse, saw and sine, a short filter envelope, discreet chorus and reverb." data-e="0,34 2.0,4 15.6,21.4 33.6,21.4 60.4,34" data-c="OCTAVE -1|FX DRIVE/CHORUS/REVERB" aria-pressed="false">SOUL BASS</button>
+<button data-i="16" data-n="016" data-k="Bass · 16' SAW · 16' PLS W · 32' SIN" data-d="An R&amp;B bass, dry and firm: saw, narrow pulse and sine, drive only, no spatial effects." data-e="0,34 2.0,4 16.0,16.4 34.0,16.4 79.6,34" data-c="OCTAVE -1|FX DRIVE" aria-pressed="false">RNB BASS</button>
+<button data-i="17" data-n="017" data-k="Bass · 32' PLS W · 16' TRI" data-d="A sweet, short bass: pulse, triangle and sine with one oscillator detuned, fast release." data-e="0,34 2.0,4 18.6,19.3 36.6,19.3 49.2,34" data-c="OCTAVE -1|FX DRIVE" aria-pressed="false">AMBER BASS</button>
+<button data-i="18" data-n="018" data-k="Bass · 16' SAW · 16' SAW · 32' SIN" data-d="An '80s bass: saws and sine with light chorus and reverb. Full, for long notes." data-e="0,34 2.0,4 22.4,17.5 40.4,17.5 85.0,34" data-c="OCTAVE -1|FX DRIVE/CHORUS/REVERB" aria-pressed="false">SUSAN BASS</button>
+<button data-i="19" data-n="019" data-k="Bass · 16' SAW · 16' SAW · 32' SQR" data-d="A disco bass: a high-emphasis filter and a very short release. Dry, bouncy notes." data-e="0,34 2.0,4 14.9,16.4 32.9,16.4 38.8,34" data-c="OCTAVE -1|FX DRIVE/REVERB" aria-pressed="false">DISCO BASS</button>
+<button data-i="20" data-n="020" data-k="Bass · 16' SAW · 8' SQR · 16' TRI" data-d="A groove bass, with a long glide between notes, square and saw and a little delay." data-e="0,34 5.1,4 26.2,11.5 44.2,11.5 83.9,34" data-c="OCTAVE -1|GLIDE|FX DRIVE/DELAY/REVERB" aria-pressed="false">GROOVE BASS</button>
+<button data-i="21" data-n="021" data-k="Bass · 16' SAW · 16' SAW · 32' SQR" data-d="A stepping bass, with the arpeggiator on. Saws and a square, instant attack." data-e="0,34 2.0,4 21.7,19.7 39.7,19.7 81.2,34" data-c="OCTAVE -1|ARP|FX DRIVE/REVERB" aria-pressed="false">WALK BASS</button>
+<button data-i="22" data-n="022" data-k="Pad · 8' TRI · 8' SQR · 4' TRI" data-d="A bed of sub for pads. The attack is slow, the sound rises gradually, with chorus and reverb. Hold a low chord and let it breathe." data-e="0,34 25.1,4 50.8,25.7 68.8,25.7 108.0,34" data-c="OCTAVE 0|FX CHORUS/REVERB" aria-pressed="false">ATMO PAD</button>
+<button data-i="23" data-n="023" data-k="Bass · 32' SHARK · 32' SAW · 32' TRI" data-d="A wide, bright bass: shark and saw waves with noise, glide, drive and chorus. The filter opens a lot with the envelope." data-e="0,34 4.5,4 17.6,6.0 35.6,6.0 39.6,34" data-c="OCTAVE 0|GLIDE|FX DRIVE/CHORUS/REVERB" aria-pressed="false">HYPER BASS</button>
+<button data-i="24" data-n="024" data-k="Bass · 16' SAW · 16' SAW · 8' SAW" data-d="A reese bass: three detuned saws and noise, with an LFO slowly moving the filter and chorus all the way up. For drum and bass." data-e="0,34 7.7,4 28.9,7.4 46.9,7.4 91.6,34" data-c="OCTAVE -1|FX DRIVE/CHORUS/REVERB|LFO" aria-pressed="false">DIZZY BASS</button>
+<button data-i="25" data-n="025" data-k="Bass · 16' SAW · 16' SQR" data-d="A classic wobble: the LFO moves the filter at a steady rate, with high emphasis on the filter." data-e="0,34 2.0,4 22.7,11.5 40.7,11.5 82.2,34" data-c="OCTAVE -1|FX DRIVE/REVERB|LFO" aria-pressed="false">TALK BASS</button>
+<button data-i="26" data-n="026" data-k="Bass · 16' SAW · 16' SQR · 32' TRI" data-d="A disco arpeggio, with the arpeggiator on and a little delay. Hold the notes and the pattern runs by itself." data-e="0,34 3.8,4 22.4,23.8 40.4,23.8 76.3,34" data-c="OCTAVE 0|ARP|FX DRIVE/DELAY/REVERB" aria-pressed="false">DISCO ARP</button>
+<button data-i="27" data-n="027" data-k="Bass · 16' SQR · 32' SQR" data-d="An 808 sub: the pitch drops on the attack, the arpeggiator is on and the tone is round and short." data-e="0,34 2.0,4 25.3,32.0 43.3,32.0 91.3,34" data-c="OCTAVE -1|ARP|FX DRIVE/REVERB" aria-pressed="false">808 BOOM</button>
+<!-- /sons -->
+</div></div>
+</div></section>
+<section class="pin" id="mos" data-n="4" style="height:420svh">
+<span class="anc" id="recursos" style="top:0"></span><div class="stick">
+<h2>What's inside</h2><div class="grid">
+<div class="tile" data-v="osc"><canvas></canvas><div><h3>Three oscillators</h3><p>Ranges from LO to 2', its own waveform on each one and independent fine tuning on oscillators 2 and 3. White or pink noise in the mixer.</p></div></div>
+<div class="tile" data-v="filt"><canvas></canvas><div><h3>Ladder filter</h3><p>24 dB per octave low-pass, with emphasis, contour and keyboard tracking. Also available as a high-pass.</p></div></div>
+<div class="tile" data-v="env"><canvas></canvas><div><h3>Two envelopes</h3><p>One for the filter and one for volume, with attack, decay, sustain and release. Glide, LFO and modulation complete the panel.</p></div></div>
+<div class="tile lt" data-v="poly"><canvas></canvas><div><h3>Mono or poly</h3><p>Mono for basses and solos, with glide. Poly with up to 12 voices for chords and pads.</p></div></div>
+<div class="tile" data-v="seq"><canvas></canvas><div><h3>Sequencer of up to 64 steps</h3><p>Recorded and played on the keyboard itself.</p></div></div>
+<div class="tile" data-v="arp"><canvas></canvas><div><h3>Arpeggiator</h3><p>Arpeggio with modes, octaves, gate and swing.</p></div></div>
+<div class="tile lt" data-v="swell"><canvas></canvas><div><h3>AURA PAD bank</h3><p>The 19 endless pads from AURA Pad, inside the keyboard. A key sets the tone, and the pad plays until you stop it, even underneath your presets.</p></div></div>
+<div class="tile" data-v="drum"><canvas></canvas><div><h3>DRUM KIT bank</h3><p>Two drum kits on the 16 pads while the keys play your sound. You can record the beat in the sequencer.</p></div></div>
 </div>
-<div class="intro-device" id="intro-device">
-<div aria-hidden="true" class="glow"></div>
-<video class="kbd kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="M-Vave SMK-37 Pro keyboard in 3D running AURA Keys: it turns slowly while it plays, and the enlarged screen behind it shows the synth pages"></video>
-<p aria-live="off" class="kbd-cap lcd caption-4" id="kbd-cap">AURA Keys on the SMK-37 Pro</p>
-</div>
-</div>
+</div></section>
+<div class="plain">
+<section class="sec" id="instalar">
+<div class="a"><h2>Install from your browser</h2><p>Free, for the M-Vave SMK-37 Pro.</p><p class="small" id="mobile-note" hidden>The installer and the editor use the browser's MIDI on a computer. Open this page on a computer, with Chrome or Edge.</p></div>
+<div class="b"><ul class="ls how">
+<li><h3>Connect</h3><p>Open this page in Google Chrome or Edge on a computer. Plug the SMK-37 Pro in with a USB data cable (Bluetooth cannot install) and close any DAWs and the M-Vave updater.</p></li>
+<li><h3>Install</h3><p>Open the installer, connect to the keyboard and press Install. It takes about 2 minutes: do not unplug the cable or close the page until it says Done.</p></li>
+<li><h3>Play</h3><p>The keyboard restarts with the AURA Keys intro and plays the first preset right away.</p></li>
+</ul>
+<div class="dls"><a class="dl" href="/firmware/aura-keys/instalador/"><b>Installer</b><span>Chrome or Edge on a computer · USB cable</span><i>Open the installer</i></a><a class="dl" href="/firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc" download="AURA-Keys-SMK-37-Pro.fwsc"><b>Firmware</b><span>.fwsc · 636 KB</span><i>Download the file</i></a></div>
+<div class="warn"><h3>Before you install</h3><p>AURA Keys replaces the keyboard's factory firmware. The first start-up erases the original firmware's settings. Installing alternative firmware is at your own risk.</p><dl class="tb2">
+<div><dt>Back up</dt><dd>Coming from another firmware, the presets saved on the keyboard and the knob settings go back to the AURA Keys defaults: save your presets in the current firmware's editor first. When you update AURA Keys your presets stay, but back them up anyway.</dd></div>
+<div><dt>Go back to the original</dt><dd>Use the official M-Vave updater with the SMK-37 Pro file from the M-Vave website.</dd></div>
+<div><dt>If it gets stuck</dt><dd>Holding OCTAVE − at power-on opens the USB rescue mode. The installer has a Finish interrupted installation button.</dd></div>
+</dl></div></div>
 </section>
-  <section class="hear-sec" id="ouvir" aria-labelledby="ouvir-title">
-    <div class="wrap">
-      <p class="lcd caption-4 kicker rv">Listen now</p>
-      <h2 class="heading-2 rv" id="ouvir-title">28 sounds<br>straight from AURA Keys</h2>
-      <div class="tg hear-row" id="hear-row" role="region" aria-label="The 28 sounds" tabindex="0">
-<!-- cards: gerado por ferramentas/cards_timbres.py -->
-<article class="tc" id="t000"><header><span class="lcd tn">000</span><span class="lcd tcat">Bass</span></header><h3>WORSHIP SUB</h3><p class="osc lcd">32' TRI · 16' TRI · 8' SAW</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 22.2,6.0 40.2,6.0 44.2,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A round sub-bass to carry the worship. Glide on, filter closed and an instant attack: the note comes in firm and stays warm, with no brightness.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to WORSHIP SUB" data-src="/firmware/aura-keys/timbres/audio/000.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>GLIDE</i><i>FX DRIVE</i></div></article>
-<article class="tc" id="t001"><header><span class="lcd tn">001</span><span class="lcd tcat">Bass</span></header><h3>DEEP SUB</h3><p class="osc lcd">32' TRI · 16' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 7.7,4 27.9,7.8 45.9,7.8 84.8,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A clean, deep sub with moderate drive. A steady note, no modulation, to hold down the base of the arrangement.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to DEEP SUB" data-src="/firmware/aura-keys/timbres/audio/001.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE</i></div></article>
-<article class="tc" id="t002"><header><span class="lcd tn">002</span><span class="lcd tcat">Bass</span></header><h3>CYNDEL SUB</h3><p class="osc lcd">16' TRI · 32' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 22.7,13.6 40.7,13.6 79.9,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>The purest low end on the list, almost a sine wave. No effects: the filter closes right after the attack and leaves only the body of the note. Good for doubling the bass.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to CYNDEL SUB" data-src="/firmware/aura-keys/timbres/audio/002.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i></div></article>
-<article class="tc" id="t003"><header><span class="lcd tn">003</span><span class="lcd tcat">Bass</span></header><h3>SILK SUB</h3><p class="osc lcd">32' TRI · 16' SHARK · 8' SAW</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.9,4 26.1,6.0 44.1,6.0 81.1,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A silky sub with a long glide and a wide-open chorus. Triangles and a saw, a soft, full note.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to SILK SUB" data-src="/firmware/aura-keys/timbres/audio/003.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>GLIDE</i><i>FX DRIVE/CHORUS</i></div></article>
-<article class="tc" id="t004"><header><span class="lcd tn">004</span><span class="lcd tcat">Bass</span></header><h3>WARM BASS</h3><p class="osc lcd">16' SAW · 16' SAW · 8' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 26.2,7.8 44.2,7.8 85.6,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A warm, full-bodied bass: slightly detuned saws over a triangle, light drive and a little reverb. The everyday bass.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to WARM BASS" data-src="/firmware/aura-keys/timbres/audio/004.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t005"><header><span class="lcd tn">005</span><span class="lcd tcat">FX</span></header><h3>SHEEP SUB</h3><p class="osc lcd">16' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 28.3,32.0 46.3,32.0 101.5,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A dropping sub. The envelope pulls the pitch down right at the attack, with a single oscillator. Great for transitions.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to SHEEP SUB" data-src="/firmware/aura-keys/timbres/audio/005.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t006"><header><span class="lcd tn">006</span><span class="lcd tcat">Bass</span></header><h3>AMBER SUB</h3><p class="osc lcd">32' SIN · 16' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 16.0,24.2 34.0,24.2 46.2,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>AMBER BASS's sibling: sine and triangle, short release, no effects. A sweet, discreet sub.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to AMBER SUB" data-src="/firmware/aura-keys/timbres/audio/006.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE</i></div></article>
-<article class="tc" id="t007"><header><span class="lcd tn">007</span><span class="lcd tcat">Lead</span></header><h3>WARM LEAD</h3><p class="osc lcd">8' SAW · 16' SAW · 16' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 26.2,9.5 44.2,9.5 86.7,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A warm lead, one octave up: long glide, delay and an LFO that fades in gradually. For single-note solos.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to WARM LEAD" data-src="/firmware/aura-keys/timbres/audio/007.mp3?v=4"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE +1</i><i>GLIDE</i><i>FX DRIVE/DELAY/REVERB</i></div></article>
-<article class="tc" id="t008"><header><span class="lcd tn">008</span><span class="lcd tcat">Bass</span></header><h3>POP BASS</h3><p class="osc lcd">16' SAW · 16' SAW · 8' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 26.2,7.8 44.2,7.8 85.0,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A brighter version of WARM BASS, one octave up and with no reverb. Direct, with a pop feel.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to POP BASS" data-src="/firmware/aura-keys/timbres/audio/008.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>FX DRIVE</i></div></article>
-<article class="tc" id="t009"><header><span class="lcd tn">009</span><span class="lcd tcat">Bass</span></header><h3>MOOGSYNTH</h3><p class="osc lcd">16' SAW · 16' SQR · 32' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 3.8,4 23.3,19.7 41.3,19.7 82.5,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>An analog-synth bass: saw and squares, the third oscillator all the way up for weight, short reverb.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to MOOGSYNTH" data-src="/firmware/aura-keys/timbres/audio/009.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t010"><header><span class="lcd tn">010</span><span class="lcd tcat">Bass</span></header><h3>MOOGMINI</h3><p class="osc lcd">8' SAW · 16' SAW · 16' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 26.2,9.5 44.2,9.5 86.7,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A classic, versatile bass: saws and a square, light glide and discreet reverb. Works from bass lines to short solos.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to MOOGMINI" data-src="/firmware/aura-keys/timbres/audio/010.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>GLIDE</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t011"><header><span class="lcd tn">011</span><span class="lcd tcat">Bass</span></header><h3>FUNK BASS</h3><p class="osc lcd">8' SAW · 16' SAW · 16' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 26.2,9.5 44.2,9.5 75.1,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A funk bass: the MOOGMINI base one octave down, with a shorter release so the notes stay choppy.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to FUNK BASS" data-src="/firmware/aura-keys/timbres/audio/011.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>GLIDE</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t012"><header><span class="lcd tn">012</span><span class="lcd tcat">Bass</span></header><h3>VALVE BASS</h3><p class="osc lcd">16' SAW · 8' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 25.7,17.7 43.7,17.7 83.7,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A valve bass. Drive at 45 and a touch of reverb give square, triangle and saw the warmth of a valve.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to VALVE BASS" data-src="/firmware/aura-keys/timbres/audio/012.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t013"><header><span class="lcd tn">013</span><span class="lcd tcat">Bass</span></header><h3>GRIT BASS</h3><p class="osc lcd">16' SQR · 8' SQR · 16' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 3.8,4 23.6,8.5 41.6,8.5 80.9,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A dirty bass. Three square waves with the drive all the way up and the arpeggiator already on. Aggressive, for rock and electronic.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to GRIT BASS" data-src="/firmware/aura-keys/timbres/audio/013.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>ARP</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t014"><header><span class="lcd tn">014</span><span class="lcd tcat">Bass</span></header><h3>CASH BASS</h3><p class="osc lcd">16' SAW · 16' PLS W · 16' SHARK</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 21.0,24.2 39.0,24.2 87.3,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A party bass: saw, wide pulse and shark with pink noise, chorus and a more open filter. Instant attack.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to CASH BASS" data-src="/firmware/aura-keys/timbres/audio/014.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/CHORUS</i></div></article>
-<article class="tc" id="t015"><header><span class="lcd tn">015</span><span class="lcd tcat">Bass</span></header><h3>SOUL BASS</h3><p class="osc lcd">16' PLS W · 16' SAW · 16' SIN</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 15.6,21.4 33.6,21.4 60.4,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A soul bass, round and smooth: wide pulse, saw and sine, a short filter envelope, discreet chorus and reverb.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to SOUL BASS" data-src="/firmware/aura-keys/timbres/audio/015.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/CHORUS/REVERB</i></div></article>
-<article class="tc" id="t016"><header><span class="lcd tn">016</span><span class="lcd tcat">Bass</span></header><h3>RNB BASS</h3><p class="osc lcd">16' SAW · 16' PLS W · 32' SIN</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 16.0,16.4 34.0,16.4 79.6,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>An R&amp;B bass, dry and firm: saw, narrow pulse and sine, drive only, no spatial effects.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to RNB BASS" data-src="/firmware/aura-keys/timbres/audio/016.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE</i></div></article>
-<article class="tc" id="t017"><header><span class="lcd tn">017</span><span class="lcd tcat">Bass</span></header><h3>AMBER BASS</h3><p class="osc lcd">32' PLS W · 16' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 18.6,19.3 36.6,19.3 49.2,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A sweet, short bass: pulse, triangle and sine with one oscillator detuned, fast release.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to AMBER BASS" data-src="/firmware/aura-keys/timbres/audio/017.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE</i></div></article>
-<article class="tc" id="t018"><header><span class="lcd tn">018</span><span class="lcd tcat">Bass</span></header><h3>SUSAN BASS</h3><p class="osc lcd">16' SAW · 16' SAW · 32' SIN</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 22.4,17.5 40.4,17.5 85.0,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>An '80s bass: saws and sine with light chorus and reverb. Full, for long notes.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to SUSAN BASS" data-src="/firmware/aura-keys/timbres/audio/018.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/CHORUS/REVERB</i></div></article>
-<article class="tc" id="t019"><header><span class="lcd tn">019</span><span class="lcd tcat">Bass</span></header><h3>DISCO BASS</h3><p class="osc lcd">16' SAW · 16' SAW · 32' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 14.9,16.4 32.9,16.4 38.8,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A disco bass: a high-emphasis filter and a very short release. Dry, bouncy notes.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to DISCO BASS" data-src="/firmware/aura-keys/timbres/audio/019.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t020"><header><span class="lcd tn">020</span><span class="lcd tcat">Bass</span></header><h3>GROOVE BASS</h3><p class="osc lcd">16' SAW · 8' SQR · 16' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 5.1,4 26.2,11.5 44.2,11.5 83.9,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A groove bass, with a long glide between notes, square and saw and a little delay.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to GROOVE BASS" data-src="/firmware/aura-keys/timbres/audio/020.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>GLIDE</i><i>FX DRIVE/DELAY/REVERB</i></div></article>
-<article class="tc" id="t021"><header><span class="lcd tn">021</span><span class="lcd tcat">Bass</span></header><h3>WALK BASS</h3><p class="osc lcd">16' SAW · 16' SAW · 32' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 21.7,19.7 39.7,19.7 81.2,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A stepping bass, with the arpeggiator on. Saws and a square, instant attack.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to WALK BASS" data-src="/firmware/aura-keys/timbres/audio/021.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>ARP</i><i>FX DRIVE/REVERB</i></div></article>
-<article class="tc" id="t022"><header><span class="lcd tn">022</span><span class="lcd tcat">Pad</span></header><h3>ATMO PAD</h3><p class="osc lcd">8' TRI · 8' SQR · 4' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 25.1,4 50.8,25.7 68.8,25.7 108.0,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A bed of sub for pads. The attack is slow, the sound rises gradually, with chorus and reverb. Hold a low chord and let it breathe.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to ATMO PAD" data-src="/firmware/aura-keys/timbres/audio/022.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>FX CHORUS/REVERB</i></div></article>
-<article class="tc" id="t023"><header><span class="lcd tn">023</span><span class="lcd tcat">Bass</span></header><h3>HYPER BASS</h3><p class="osc lcd">32' SHARK · 32' SAW · 32' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 4.5,4 17.6,6.0 35.6,6.0 39.6,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A wide, bright bass: shark and saw waves with noise, glide, drive and chorus. The filter opens a lot with the envelope.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to HYPER BASS" data-src="/firmware/aura-keys/timbres/audio/023.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>GLIDE</i><i>FX DRIVE/CHORUS/REVERB</i></div></article>
-<article class="tc" id="t024"><header><span class="lcd tn">024</span><span class="lcd tcat">Bass</span></header><h3>DIZZY BASS</h3><p class="osc lcd">16' SAW · 16' SAW · 8' SAW</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 7.7,4 28.9,7.4 46.9,7.4 91.6,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A reese bass: three detuned saws and noise, with an LFO slowly moving the filter and chorus all the way up. For drum and bass.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to DIZZY BASS" data-src="/firmware/aura-keys/timbres/audio/024.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/CHORUS/REVERB</i><i>LFO</i></div></article>
-<article class="tc" id="t025"><header><span class="lcd tn">025</span><span class="lcd tcat">Bass</span></header><h3>TALK BASS</h3><p class="osc lcd">16' SAW · 16' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 22.7,11.5 40.7,11.5 82.2,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A classic wobble: the LFO moves the filter at a steady rate, with high emphasis on the filter.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to TALK BASS" data-src="/firmware/aura-keys/timbres/audio/025.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>FX DRIVE/REVERB</i><i>LFO</i></div></article>
-<article class="tc" id="t026"><header><span class="lcd tn">026</span><span class="lcd tcat">Bass</span></header><h3>DISCO ARP</h3><p class="osc lcd">16' SAW · 16' SQR · 32' TRI</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 3.8,4 22.4,23.8 40.4,23.8 76.3,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>A disco arpeggio, with the arpeggiator on and a little delay. Hold the notes and the pattern runs by itself.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to DISCO ARP" data-src="/firmware/aura-keys/timbres/audio/026.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE 0</i><i>ARP</i><i>FX DRIVE/DELAY/REVERB</i></div></article>
-<article class="tc" id="t027"><header><span class="lcd tn">027</span><span class="lcd tcat">Bass</span></header><h3>808 BOOM</h3><p class="osc lcd">16' SQR · 32' SQR</p><div class="envrow"><svg aria-hidden="true" class="env" viewbox="0 0 120 36"><polyline fill="none" points="0,34 2.0,4 25.3,32.0 43.3,32.0 91.3,34" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></polyline></svg><span class="lcd envl">A.ENV</span></div><p>An 808 sub: the pitch drops on the attack, the arpeggiator is on and the tone is round and short.</p><div class="player" hidden><div class="scr" aria-hidden="true"><canvas class="scope"></canvas></div><button class="play" type="button" aria-pressed="false" aria-label="Listen to 808 BOOM" data-src="/firmware/aura-keys/timbres/audio/027.mp3?v=3"><svg class="pg" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><svg class="ps" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg><span class="pl">Listen</span></button><canvas class="wave" aria-hidden="true"></canvas></div><div class="chips"><i>OCTAVE -1</i><i>ARP</i><i>FX DRIVE/REVERB</i></div></article>
-<!-- /cards -->
-      </div>
-      <div class="hear-nav"><button type="button" class="hear-go" data-go="-1" aria-label="Previous sounds">‹</button><span class="hear-bar" aria-hidden="true"><i></i></span><button type="button" class="hear-go" data-go="1" aria-label="Next sounds">›</button></div>
-      <p class="body-6 muted rv">Made by the firmware’s own sound engine, with nothing added. <a href="/firmware/aura-keys/en/timbres/">See the details of each sound</a></p>
-    </div>
-  </section>
 
-<section aria-labelledby="instalar-title" class="download" id="instalar">
-<div class="wrap download-inner">
-<h2 class="heading-1 rv" id="instalar-title">Install from your browser</h2>
-<p class="body-3 muted rv">Free, for the M-Vave SMK-37 Pro.</p>
-<ol class="steps rv">
-<li><span class="lcd caption-4">1</span><h3 class="title-2">Connect</h3><p class="body-6 muted">Open this page in Google Chrome or Edge on a computer. Plug the SMK-37 Pro in with a USB data cable (Bluetooth cannot install) and close any DAWs and the M-Vave updater.</p></li>
-<li><span class="lcd caption-4">2</span><h3 class="title-2">Install</h3><p class="body-6 muted">Open the installer, connect to the keyboard and press Install. It takes about 2 minutes: do not unplug the cable or close the page until it says Done.</p></li>
-<li><span class="lcd caption-4">3</span><h3 class="title-2">Play</h3><p class="body-6 muted">The keyboard restarts with the AURA Keys intro and plays the first preset right away.</p></li>
-</ol>
-<div class="os rv">
-<a class="os-card" href="/firmware/aura-keys/instalador/">
-<span class="lcd caption-4 os-rec">In the browser</span>
-<span class="title-1">Installer</span>
-<span class="caption-4 muted">Chrome or Edge on a computer · USB cable</span>
-<span class="btn btn-primary button-sm">Open the installer</span>
-</a>
-<a class="os-card" download="AURA-Keys-SMK-37-Pro.fwsc" href="/firmware/aura-keys/aura-keys-2.6.8-smk37.fwsc">
-<span class="lcd caption-4 os-rec">File</span>
-<span class="title-1">Firmware</span>
-<span class="caption-4 muted">.fwsc · 636 KB</span>
-<span class="btn btn-secondary button-sm">Download the file</span>
-</a>
-</div>
-<div class="install-note rv">
-<h3 class="title-2"><span class="ln">Before you install</span></h3>
-<p class="body-6 muted">AURA Keys replaces the keyboard's factory firmware. The first start-up erases the original firmware's settings. Installing alternative firmware is at your own risk.</p>
-<dl class="install-steps body-6">
-<div><dt class="lcd caption-4">Back up</dt><dd>Coming from another firmware, the presets saved on the keyboard and the knob settings go back to the AURA Keys defaults: save your presets in the current firmware's editor first. When you update AURA Keys your presets stay, but back them up anyway.</dd></div>
-<div><dt class="lcd caption-4">Go back to the original</dt><dd>Use the official M-Vave updater with the SMK-37 Pro file from the M-Vave website.</dd></div>
-<div><dt class="lcd caption-4">If it gets stuck</dt><dd>Holding OCTAVE − at power-on opens the USB rescue mode. The installer has a Finish interrupted installation button.</dd></div>
-</dl>
-</div>
-<p class="caption-4 muted mobile-note rv" hidden="" id="mobile-note">The installer and the editor use the browser's MIDI on a computer. Open this page on a computer, with Chrome or Edge.</p>
-</div>
+<section class="sec" id="editor">
+<div class="a"><h2>Edit the sounds from your computer</h2></div>
+<div class="b"><p>With AURA Keys installed, the editor shows each panel page with on-screen knobs and changes the sound while you play. Save and open sounds as files, back up and restore all presets, and change their order and names.</p><p class="acts"><a class="btn on" href="/firmware/aura-keys/editor/">Open the editor</a><a class="btn" href="/firmware/aura-keys/en/manual/">Read the manual</a></p><p class="small">Chrome or Edge on a computer, with the keyboard connected by USB cable.</p></div>
 </section>
-<section aria-labelledby="editor-title" class="shot-sec" id="editor">
-<div class="wrap">
-<p class="lcd caption-4 kicker rv">Editor</p>
-<h2 class="heading-2 rv" id="editor-title">Edit the sounds from your computer</h2>
-<p class="body-3 muted rv">With AURA Keys installed, the editor shows each panel page with on-screen knobs and changes the sound while you play. Save and open sounds as files, back up and restore all presets, and change their order and names.</p>
-<div class="actions rv">
-<a class="btn btn-primary button-md" href="/firmware/aura-keys/editor/">Open the editor</a>
-<a class="btn btn-secondary button-md" href="/firmware/aura-keys/en/manual/">Read the manual</a>
-</div>
-<p class="caption-4 muted rv">Chrome or Edge on a computer, with the keyboard connected by USB cable.</p>
-</div>
-</section>
-<section aria-label="Manifesto" class="statement">
-<p class="statement-text" id="statement">Three oscillators, a filter that sings and your hands on the knobs. The <em>sound</em> is born in the keyboard itself.</p>
-</section>
-<section aria-labelledby="recursos-title" class="features" id="recursos">
-<div class="wrap">
-<h2 class="heading-2 rv" id="recursos-title">A classic synthesizer<br/>inside the SMK-37 Pro</h2>
-<div class="bento-bass">
-<article class="tile tile-presets rv">
-<p class="tile-num">28</p>
-<h3 class="title-1">factory presets</h3>
-<p class="body-6 muted">The sounds that really get used live: basses and subs, a lead, a pad and an arpeggio. Every sound you create goes at the end of the list. Choose with the &lt; &gt; buttons or the 16 pads.</p>
-<p class="lcd caption-4 tile-lcd">Worship Sub · Deep Sub · Cyndel Sub · Grit Bass · Valve Bass · Dizzy Bass · Talk Bass · 808 Boom · Walk Bass · Warm Lead…</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Three oscillators</h3>
-<p class="body-6 muted">Ranges from LO to 2', its own waveform on each one and independent fine tuning on oscillators 2 and 3. White or pink noise in the mixer.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Ladder filter</h3>
-<p class="body-6 muted">24 dB per octave low-pass, with emphasis, contour and keyboard tracking. Also available as a high-pass.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Two envelopes</h3>
-<p class="body-6 muted">One for the filter and one for volume, with attack, decay, sustain and release. Glide, LFO and modulation complete the panel.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Mono or poly</h3>
-<p class="body-6 muted">Mono for basses and solos, with glide. Poly with up to 12 voices for chords and pads.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Effects</h3>
-<p class="body-6 muted">Reverb, tempo-synced delay, chorus and drive, each with its own amount. They are saved with every preset.</p>
-</article>
-<article class="tile rv">
-  <h3 class="title-1">AURA PAD bank</h3>
-  <p class="body-6 muted">The 19 endless pads from AURA Pad, inside the keyboard. A key sets the tone, and the pad plays until you stop it, even underneath your presets.</p>
-</article>
-<article class="tile rv">
-  <h3 class="title-1">DRUM KIT bank</h3>
-  <p class="body-6 muted">Two drum kits on the 16 pads while the keys play your sound. You can record the beat in the sequencer.</p>
-</article>
-<article class="tile rv">
-  <h3 class="title-1">Preset banks</h3>
-  <p class="body-6 muted">Build up to 5 banks of 8 presets each, name them your way, and step only through the sounds of the show.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Arpeggiator and sequencer</h3>
-<p class="body-6 muted">Arpeggio with modes, octaves, gate and swing. A sequencer of up to 64 steps, recorded and played on the keyboard itself.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">MIDI</h3>
-<p class="body-6 muted">Plays and is played over MIDI through USB, with clock. Keys, pads, knobs, faders and wheels also go out as MIDI to control other instruments.</p>
-</article>
-<article class="tile rv">
-<h3 class="title-1">Save your own</h3>
-<p class="body-6 muted">Shape a sound and save it as a new preset at the end of the list, or over an existing one, with any name you like. The preset order is yours too.</p>
-</article>
-</div>
-</div>
-</section>
-<section aria-labelledby="telas-title" class="shot-sec" id="telas">
-<div class="wrap">
-<p class="lcd caption-4 kicker rv">On the keyboard screen</p>
-<h2 class="heading-2 rv" id="telas-title">Each block of the panel<br/>has its own page</h2>
-<p class="body-3 muted rv">Controllers, oscillators, mixer, filter, the two envelopes and the effects, each on a page of the SMK-37 Pro's 240 × 240 screen, with the physical knobs to tweak while you play.</p>
-<div class="screens rv">
-<figure><img alt="CTRL page: tuning, glide, modulation mix and LFO speed" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-ctrl-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">CTRL</figcaption></figure>
-<figure><img alt="OSC page: range and waveform of the three oscillators and the fine tuning of oscillators 2 and 3" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-osc-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">OSC</figcaption></figure>
-<figure><img alt="MIX page: volume of the three oscillators and the noise" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-mix-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">MIX</figcaption></figure>
-<figure><img alt="FILT page: cutoff, emphasis, contour and keyboard tracking, with the filter curve" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-filt-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">FILT</figcaption></figure>
-<figure><img alt="F.ENV page: filter envelope, with the envelope drawing" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-fenv-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">F.ENV</figcaption></figure>
-<figure><img alt="A.ENV page: volume envelope, with the envelope drawing" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-aenv-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">A.ENV</figcaption></figure>
-<figure><img alt="FX page: reverb, delay, chorus and drive" height="480" loading="lazy" src="/firmware/aura-keys/img/tela-fx-sb.webp?v=10" width="480"/><figcaption class="lcd caption-4">FX</figcaption></figure>
-</div>
-</div>
-</section>
-<section aria-labelledby="knobs-title" class="specs-sec" id="knobs">
-<div class="wrap specs-inner">
-<div class="specs-col">
-<p class="lcd caption-4 kicker rv">The controls</p>
-<h2 class="heading-3 rv" id="knobs-title">The AURA Keys knobs</h2>
-<dl class="spec-table rv">
-<div><dt class="lcd caption-4">K1</dt><dd class="body-6">Master volume</dd></div>
-<div><dt class="lcd caption-4">K2 to K5</dt><dd class="body-6">The four knobs of the page on screen. The KNOB BANK button switches to the filter, LFO or effects knobs</dd></div>
-<div><dt class="lcd caption-4">K6</dt><dd class="body-6">SELECT: picks the control on screen</dd></div>
-<div><dt class="lcd caption-4">K7</dt><dd class="body-6">ALGORITHM: changes the value of the chosen control</dd></div>
-<div><dt class="lcd caption-4">K8</dt><dd class="body-6">Filter cutoff, direct (the screen shows the filter for 1 s). When saving, it picks the preset slot</dd></div>
-<div><dt class="lcd caption-4">Faders 1 to 4</dt><dd class="body-6">The four controls of the bank chosen with FADER BANK (by default, the volume envelope)</dd></div>
-<div><dt class="lcd caption-4">&lt; and &gt;</dt><dd class="body-6">Previous and next preset. Held down, it runs faster and faster, one preset at a time: 10 per second and, after 2 s, 20 per second</dd></div>
-<div><dt class="lcd caption-4">16 pads</dt><dd class="body-6">The 16 presets of the current preset page, one on each pad</dd></div>
-<div><dt class="lcd caption-4">Wheels</dt><dd class="body-6">Pitch bend and modulation</dd></div>
-</dl>
-</div>
-<aside aria-labelledby="botoes-title" class="manual-card rv">
-<p class="lcd caption-4 kicker">The buttons</p>
-<h2 class="heading-5" id="botoes-title">Every page one touch away</h2>
-<p class="body-6 muted">SCALE opens the oscillators and the mixer, CHORD the envelopes, NOTE REPEAT the controllers, EFX the effects and PATCH goes back to the filter or, held down, opens the banks. ARP and SEQ open the arpeggiator and the sequencer, GLOBE the global settings and BT saves the preset.</p>
-</aside>
-</div>
-</section>
-  <section class="hear-sec" id="conte" aria-labelledby="conte-title">
-    <div class="wrap">
-      <p class="lcd caption-4 kicker rv">Already using AURA Keys?</p>
-      <h2 class="heading-2 rv" id="conte-title">Show us how it sounds<br>in your hands</h2>
-      <p class="body-3 muted rv hear-lead">Record a short video and tag @ledixplugins. Or write to us about what you like and what is missing. That is what guides the next improvements.</p>
-      <div class="actions rv">
-        <a class="btn btn-primary button-md" href="https://www.instagram.com/ledixplugins/" target="_blank" rel="noopener">Tag us on Instagram</a>
-        <a class="btn btn-secondary button-md" href="mailto:contato@ledixplugins.com.br?subject=AURA%20Keys">Write to us</a>
-        <a class="btn btn-secondary button-md" href="https://github.com/ledixplugins/aura-smk37" target="_blank" rel="noopener">Star us on GitHub</a>
-      </div>
-    </div>
-  </section>
 
-<section aria-labelledby="faq-title" class="faq" id="duvidas">
-<div class="wrap faq-inner">
-<h2 class="heading-3 rv" id="faq-title">Frequently asked questions</h2>
-<dl class="faq-list">
-<div class="rv"><dt class="title-2">Which keyboards does it work on?</dt><dd class="body-6 muted">The M-Vave SMK-37 Pro. The installer checks the connected model before writing and will not write to the wrong one.</dd></div>
-<div class="rv"><dt class="title-2">Do I need a computer to play?</dt><dd class="body-6 muted">No. The computer is only used to install and, if you like, to edit sounds. After that, the sound comes from the keyboard itself.</dd></div>
-<div class="rv"><dt class="title-2">Can I install from a phone or over Bluetooth?</dt><dd class="body-6 muted">No. Installing needs a computer with Chrome or Edge and a USB data cable.</dd></div>
-<div class="rv"><dt class="title-2">Do I lose my presets when updating?</dt><dd class="body-6 muted">No: updating from one AURA Keys version to another keeps your presets, unless the new one brings a different list of factory presets. To be safe, back them up with the editor first.</dd></div>
-<div class="rv"><dt class="title-2">How do I go back to the factory firmware?</dt><dd class="body-6 muted">With the official M-Vave updater and the SMK-37 Pro file, both available on the M-Vave website.</dd></div>
-<div class="rv"><dt class="title-2">Where do I learn everything?</dt><dd class="body-6 muted">In the <a href="/firmware/aura-keys/en/manual/">AURA Keys manual</a>: installation, the keyboard controls, every sound page, presets, banks, pads, drums, arpeggiator, sequencer, MIDI and the editor.</dd></div>
-<div class="rv"><dt class="title-2">Does it cost anything?</dt><dd class="body-6 muted">No. AURA Keys is free software under the GPL-3.0 license, and the source code is open.</dd></div>
+<section class="sec" id="presets">
+<div class="a"><h2>28 factory presets</h2><p>The sounds that really get used live: basses and subs, a lead, a pad and an arpeggio. Every sound you create goes at the end of the list. Choose with the &lt; &gt; buttons or the 16 pads.</p><p class="acts"><a class="btn" href="/firmware/aura-keys/en/timbres/">See the details of each sound</a></p></div>
+<div class="b"><ul class="ls">
+<li><h3>Preset banks</h3><p>Build up to 5 banks of 8 presets each, name them your way, and step only through the sounds of the show.</p></li>
+<li><h3>Save your own</h3><p>Shape a sound and save it as a new preset at the end of the list, or over an existing one, with any name you like. The preset order is yours too.</p></li>
+<li><h3>Effects</h3><p>Reverb, tempo-synced delay, chorus and drive, each with its own amount. They are saved with every preset.</p></li>
+<li><h3>MIDI</h3><p>Plays and is played over MIDI through USB, with clock. Keys, pads, knobs, faders and wheels also go out as MIDI to control other instruments.</p></li>
+</ul></div>
+</section>
+
+<section class="sec" id="knobs">
+<div class="a"><h2>The AURA Keys knobs</h2></div>
+<div class="b"><dl class="tb2">
+<div><dt>K1</dt><dd>Master volume</dd></div>
+<div><dt>K2 to K5</dt><dd>The four knobs of the page on screen. The KNOB BANK button switches to the filter, LFO or effects knobs</dd></div>
+<div><dt>K6</dt><dd>SELECT: picks the control on screen</dd></div>
+<div><dt>K7</dt><dd>ALGORITHM: changes the value of the chosen control</dd></div>
+<div><dt>K8</dt><dd>Filter cutoff, direct (the screen shows the filter for 1 s). When saving, it picks the preset slot</dd></div>
+<div><dt>Faders 1 to 4</dt><dd>The four controls of the bank chosen with FADER BANK (by default, the volume envelope)</dd></div>
+<div><dt>&lt; and &gt;</dt><dd>Previous and next preset. Held down, it runs faster and faster, one preset at a time: 10 per second and, after 2 s, 20 per second</dd></div>
+<div><dt>16 pads</dt><dd>The 16 presets of the current preset page, one on each pad</dd></div>
+<div><dt>Wheels</dt><dd>Pitch bend and modulation</dd></div>
 </dl>
-</div>
+<div class="warn"><h3>Every page one touch away</h3><p>SCALE opens the oscillators and the mixer, CHORD the envelopes, NOTE REPEAT the controllers, EFX the effects and PATCH goes back to the filter or, held down, opens the banks. ARP and SEQ open the arpeggiator and the sequencer, GLOBE the global settings and BT saves the preset.</p></div></div>
 </section>
-<section aria-labelledby="licenca-title" class="specs-sec" id="licenca">
-<div class="wrap specs-inner">
-<div class="specs-col">
-<h2 class="heading-3 rv" id="licenca-title">License</h2>
-<p class="body-6 muted rv">AURA Keys is free software under the <a class="inline-link" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener" target="_blank">GPL-3.0 license</a>. Source code: <a class="inline-link" href="https://github.com/ledixplugins/aura-smk37/tree/main/source" rel="noopener" target="_blank">github.com/ledixplugins/aura-smk37</a>. M-Vave and SMK-37 are trademarks of their owners; there is no affiliation.</p>
-</div>
-</div>
+
+<section class="sec" id="conte">
+<div class="a"><h2>Show us how it sounds in your hands</h2></div>
+<div class="b"><p>Record a short video and tag @ledixplugins. Or write to us about what you like and what is missing. That is what guides the next improvements.</p><p class="acts"><a class="btn on" href="https://www.instagram.com/ledixplugins/">Tag us on Instagram</a><a class="btn" href="mailto:contato@ledixplugins.com.br?subject=AURA%20Keys">Write to us</a><a class="btn" href="https://github.com/ledixplugins/aura-smk37">Star us on GitHub</a></p></div>
 </section>
+
+<section class="sec" id="duvidas">
+<div class="a"><h2>Frequently asked questions</h2></div>
+<div class="b"><div class="faq">
+<details><summary>Which keyboards does it work on?</summary><p>The M-Vave SMK-37 Pro. The installer checks the connected model before writing and will not write to the wrong one.</p></details>
+<details><summary>Do I need a computer to play?</summary><p>No. The computer is only used to install and, if you like, to edit sounds. After that, the sound comes from the keyboard itself.</p></details>
+<details><summary>Can I install from a phone or over Bluetooth?</summary><p>No. Installing needs a computer with Chrome or Edge and a USB data cable.</p></details>
+<details><summary>Do I lose my presets when updating?</summary><p>No: updating from one AURA Keys version to another keeps your presets, unless the new one brings a different list of factory presets. To be safe, back them up with the editor first.</p></details>
+<details><summary>How do I go back to the factory firmware?</summary><p>With the official M-Vave updater and the SMK-37 Pro file, both available on the M-Vave website.</p></details>
+<details><summary>Where do I learn everything?</summary><p>In the <a href="/firmware/aura-keys/en/manual/">AURA Keys manual</a>: installation, the keyboard controls, every sound page, presets, banks, pads, drums, arpeggiator, sequencer, MIDI and the editor.</p></details>
+<details><summary>Does it cost anything?</summary><p>No. AURA Keys is free software under the GPL-3.0 license, and the source code is open.</p></details>
+</div></div>
+</section>
+
+<section class="sec" id="licenca">
+<div class="a"><h2>License</h2></div>
+<div class="b"><p>AURA Keys is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a>. Source code: <a href="https://github.com/ledixplugins/aura-smk37/tree/main/source">github.com/ledixplugins/aura-smk37</a>. M-Vave and SMK-37 are trademarks of their owners; there is no affiliation.</p></div>
+</section>
+
+<section class="sec one" id="outros-plugins"><h2>You may also like</h2><div class="more"><a class="m" href="/aurasynth/en/" data-m="synth"><canvas class="bg"></canvas><canvas class="ln"></canvas><span>AURA Synth<small>Synthesizer for Windows and Mac</small></span></a><a class="m" href="/aurapad/en/" data-m="pad"><canvas class="bg"></canvas><canvas class="ln"></canvas><span>AURA Pad<small>Pads and drums for worship</small></span></a></div></section>
+</div>
 </main>
-<footer class="footer">
-<div class="wrap footer-inner caption-4 muted">
-<a href="/#plugins">All products</a>
-<a href="/firmware/aura-keys/en/">AURA Keys</a>
-<a href="/aurasynth/">AURA Synth</a>
-<a href="/aurapad/">AURA Pad</a>
-<a href="/apoiar/en/">Support</a>
-<a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
-<a href="https://www.instagram.com/ledixplugins/" rel="noopener" target="_blank">@ledixplugins</a>
-<p class="footer-legal">© 2026 Ledix Plugins. Free firmware under the GPL-3.0 license.<br/>Other manufacturers' names mentioned belong to their owners; there is no affiliation.</p>
-</div>
-</footer>
-<div aria-hidden="true" class="dock" id="dock">
-<span class="dock-price"><span class="lcd caption-4 muted">AURA Keys · SMK-37 Pro</span><b>Free firmware</b></span>
-<a class="btn btn-primary button-sm" href="#instalar" tabindex="-1">Install</a>
-</div>
-<script defer="" src="/firmware/aura-keys/app.js?v=5"></script>
-<script defer="" src="/assets/teclado-3d.js?v=1"></script>
-<script defer src="/firmware/aura-keys/timbres/demos.js?v=3"></script>
-<script defer src="/firmware/aura-keys/ouvir.js?v=3"></script>
+<footer><div class="ft4">
+<div class="ct"><img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt="Ledix Plugins" loading="lazy"><a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a><a href="https://www.instagram.com/ledixplugins/">@ledixplugins</a><a href="/apoiar/en/">Support us with any amount</a></div>
+<div><h2>AURA Keys</h2><ul><li><a href="/firmware/aura-keys/en/">Overview</a></li><li><a href="/firmware/aura-keys/en/timbres/">Sounds</a></li><li><a href="/firmware/aura-keys/en/teste/">Try now</a></li><li><a href="/firmware/aura-keys/editor/">Editor</a></li><li><a href="/firmware/aura-keys/en/manual/">Manual</a></li><li><a href="/firmware/aura-keys/en/#instalar">Install</a></li></ul></div>
+<div><h2>AURA Synth</h2><ul><li><a href="/aurasynth/en/">Overview</a></li><li><a href="https://synth.ledixplugins.com.br/">Try now</a></li><li><a href="/aurasynth/manual/">Manual (Portuguese)</a></li><li><a href="/aurasynth/en/#baixar">Download</a></li></ul></div>
+<div><h2>AURA Pad</h2><ul><li><a href="/aurapad/en/">Overview</a></li><li><a href="https://pad.ledixplugins.com.br/">Try now</a></li><li><a href="/aurapad/manual/">Manual (Portuguese)</a></li><li><a href="/aurapad/en/#baixar">Download</a></li></ul></div>
+</div><p class="lg">© 2026 Ledix Plugins. Free firmware under the GPL-3.0 license. Other manufacturers’ names mentioned belong to their owners; there is no affiliation.</p></footer>
 </body>
 </html>
