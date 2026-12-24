@@ -46,14 +46,15 @@
   var tourImg = document.getElementById("tour-img");
   var caps = Array.prototype.slice.call(document.querySelectorAll(".tour-cap"));
   var bar = document.getElementById("tour-bar");
+  // de cima para baixo no painel: a imagem só desce, como a rolagem (na mesma ordem das legendas)
   // regiões em frações da imagem do painel (4:3), mesmas dos quadros nítidos
   var RATIO = 4 / 3;
   var REGIONS = [
     { x: 0.00, y: 0.00, w: 1.00, h: 1.00 }, // painel inteiro
+    { x: 0.60, y: 0.005, w: 0.39, h: 0.08 }, // pânico, cadeado, tela cheia
     { x: 0.03, y: 0.05, w: 0.78, h: 0.17 }, // osciladores
     { x: 0.54, y: 0.20, w: 0.43, h: 0.15 }, // filtro
     { x: 0.03, y: 0.345, w: 0.94, h: 0.125 }, // LFO e envelopes
-    { x: 0.60, y: 0.005, w: 0.39, h: 0.08 }, // pânico, cadeado, tela cheia
     { x: 0.00, y: 0.58, w: 1.00, h: 0.42 }  // pitch, mod e teclado
   ];
 
