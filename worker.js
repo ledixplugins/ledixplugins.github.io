@@ -1,6 +1,5 @@
 // Na raiz de tone.ledixplugins.com.br mostra o AURA Tone (/auratone/app/).
-// Em synth.ledixplugins.com.br mostra a versão online do AURA Synth (pasta /synth/): link secreto para amigos e
-// parceiros, fora do site e do sitemap, com robots.txt bloqueando tudo e X-Robots-Tag noindex em cada resposta.
+// Em synth.ledixplugins.com.br mostra a versão online do AURA Synth (pasta /synth/), com robots.txt e X-Robots-Tag noindex.
 // O script só é chamado nos caminhos listados em run_worker_first (wrangler.jsonc); em qualquer outro endereço,
 // e em qualquer outro caminho, o site segue estático como antes.
 const SYNTH_HOST = "synth.ledixplugins.com.br";
