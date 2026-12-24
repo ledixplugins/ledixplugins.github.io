@@ -18,11 +18,12 @@
 <meta name="theme-color" content="#0E0D0C">
 <link rel="icon" href="https://ledixplugins.com.br/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="https://ledixplugins.com.br/assets/apple-touch-icon.png?v=6">
 <link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
-<link rel="preload" as="image" href="video/pad-3d.webp?v=1">
+<link rel="preload" as="image" href="video/pad-tablet.webp?v=1">
 <link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
 <link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AURA Pad","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS","description":"Pads infinitos nos 12 tons, drum pads, bateria em loop, teclado de palco, metrônomo e setlist para louvor ao vivo.","author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"},"inLanguage":"pt-BR"}</script>
 <script defer src="/assets/stats.js?v=2"></script>
+<style>.intro-web{margin:0;font-size:14px;line-height:20px}.intro-web a{display:inline-block;padding:12px 2px;margin:-12px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
 <link rel="stylesheet" href="/assets/menu.css?v=1"><script defer src="/assets/menu.js?v=1"></script>
 </head>
 <body class="lx-tem-sub">
@@ -47,10 +48,11 @@
           <a class="btn btn-primary button-md" href="#baixar">Baixar grátis</a>
           <a class="link button-md" href="#recursos">Ver o que tem<span aria-hidden="true">›</span></a>
         </div>
+        <p class="caption-4 muted intro-web">No tablet, <a href="https://pad.ledixplugins.com.br/">abra pelo navegador</a></p>
       </div>
       <div class="intro-device" id="intro-device">
         <div class="glow" aria-hidden="true"></div>
-        <video class="kbd3d" id="kbd3d" data-video="/aurapad/video/pad-3d" width="1440" height="880" poster="video/pad-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="AURA Pad em 3D: a tela Palco como uma controladora de madeira que gira devagar, com o tom trocando e os drum pads acendendo"></video>
+        <video class="kbd3d" id="kbd3d" data-video="/aurapad/video/pad-tablet" width="1440" height="880" poster="video/pad-tablet.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="AURA Pad aberto num tablet que gira devagar: a tela Palco com o tom trocando e os drum pads acendendo"></video>
       </div>
     </div>
   </section>
@@ -135,6 +137,7 @@
         <div class="rv"><dt class="title-2">Funciona com o meu teclado ou controladora?</dt><dd class="body-6 muted">Funciona com controladores MIDI por USB. Por padrão, as notas 36 a 51 tocam os drum pads e as notas 60 a 71 trocam o tom do pad. Dá para ligar qualquer botão ou knob a uma ação do app.</dd></div>
         <div class="rv"><dt class="title-2">Preciso de uma interface de áudio?</dt><dd class="body-6 muted">Não é obrigatório: o AURA Pad toca pela saída de som do computador. No palco, uma interface ou um cabo direto para a mesa deixam o som mais limpo.</dd></div>
         <div class="rv"><dt class="title-2">É plugin de DAW?</dt><dd class="body-6 muted">Não. O AURA Pad é um programa para Windows e Mac, feito para tocar ao vivo sem abrir DAW nenhuma.</dd></div>
+        <div class="rv"><dt class="title-2">Funciona no tablet?</dt><dd class="body-6 muted">Funciona pelo navegador, com o tablet na horizontal: <a href="https://pad.ledixplugins.com.br/">abra o AURA Pad online</a>. Não há app para instalar no tablet. No iPad, o Safari não aceita controladores MIDI.</dd></div>
         <div class="rv"><dt class="title-2">Posso instalar em mais de um computador?</dt><dd class="body-6 muted">Pode, em quantos quiser. Não há chave de ativação nem limite de aparelhos.</dd></div>
         <div class="rv"><dt class="title-2">É grátis mesmo? Tem prazo?</dt><dd class="body-6 muted">É grátis, sem teste, sem prazo e sem cadastro. Todos os recursos ficam liberados. Se o AURA Pad ajudar o seu som, você pode <a href="/apoiar/">apoiar com o valor que quiser</a>, ou nada.</dd></div>
         <div class="rv"><dt class="title-2">Posso usar nos cultos, eventos e gravações?</dt><dd class="body-6 muted">Pode, sem pagar nada e sem precisar dar crédito.</dd></div>
@@ -168,7 +171,7 @@
           <div><dt class="lcd caption-4">Mac</dt><dd>Clique com o botão direito no instalador, escolha “Abrir” e confirme em “Abrir”.</dd></div>
         </dl>
       </div>
-      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador é para Windows e Mac. Abra esta página num computador para baixar.</p>
+      <p class="caption-4 muted mobile-note rv" id="mobile-note" hidden>O instalador é para Windows e Mac. Abra esta página num computador para baixar. No tablet, <a href="https://pad.ledixplugins.com.br/">abra pelo navegador</a>.</p>
     </div>
   </section>
 
@@ -177,7 +180,7 @@
       <div class="specs-col">
         <h2 class="heading-3 rv" id="specs-title">Especificações</h2>
         <dl class="spec-table rv">
-          <div><dt class="lcd caption-4">Formato</dt><dd class="body-6">Programa para Windows e Mac</dd></div>
+          <div><dt class="lcd caption-4">Formato</dt><dd class="body-6">Programa para Windows e Mac. No tablet, pelo navegador</dd></div>
           <div><dt class="lcd caption-4">Windows</dt><dd class="body-6">Windows 10 ou 11, 64 bits</dd></div>
           <div><dt class="lcd caption-4">macOS</dt><dd class="body-6">macOS 10.15 ou superior, Intel e Apple Silicon</dd></div>
           <div><dt class="lcd caption-4">Pads</dt><dd class="body-6">19 timbres nos 12 tons, com loop sem emenda, troca de tom por crossfade e segunda camada</dd></div>
