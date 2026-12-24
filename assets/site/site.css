@@ -545,3 +545,9 @@ html:not(.js) .halo span{display:inline!important}html:not(.js) :is(.drum,.ph.li
 .c3 .bg{background:radial-gradient(100% 90% at 50% 108%,#3a352f 0,#24201d 42%,#141210 82%)}
 .drum .card.lit,.drum .card.front.lit,.drum a.card.lit:hover{border-color:var(--cor,var(--gold))}
 @media(hover:hover){.card:hover,.more a:hover{border-color:var(--cor,var(--gold))}}
+
+/* O que tem dentro, celular em pé: caixas de tamanho fixo, duas por tela (o passo está em mos(), no site.js) */
+@media(max-width:760px) and (orientation:portrait){#mos{height:340svh!important}#mos .stick>h2{right:24px;font-size:min(28px,6.5vw)}.grid{top:132px;left:24px;right:24px}.tile div{left:16px;right:16px;bottom:14px}.tile h3{font-size:18px}.tile p{display:block;margin-top:4px;max-width:none;font-size:14px;line-height:1.4}}
+
+/* Celular em pé: o texto sobe perto da metade da sobra entre ele e o instrumento. Em tela baixa não há sobra, e ele fica onde está */
+@media(max-width:760px) and (orientation:portrait){.stick{--sobra:max(0px,64svh - 32.5vw - 239px)}#exp{margin-bottom:calc(var(--sobra)*.5)}.halo{margin-bottom:calc(var(--sobra)*.3)}#home .foot{margin-bottom:calc(var(--sobra)*.4)}#hs{margin-bottom:max(0px,(71svh - 52vw - 335px)*.5)}}
