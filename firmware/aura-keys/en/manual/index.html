@@ -50,11 +50,13 @@
 <figure><video class="kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="The M-Vave SMK-37 Pro keyboard in 3D running AURA Keys, playing"></video><figcaption>The M-Vave SMK-37 Pro. With AURA Keys, the sound comes from the keyboard itself.</figcaption></figure>
 <p><b>AURA Keys</b> is free firmware that turns the M-Vave SMK-37 Pro into a monophonic and polyphonic synthesizer with <b>three oscillators</b>, a 24 dB per octave <b>ladder filter</b>, two envelopes, an LFO, four effects, an <b>arpeggiator</b>, a <b>64-step sequencer</b> and <b>28 presets</b>. Everything runs inside the keyboard: once installed, you plug headphones or a speaker into the SMK-37 output and play, no computer needed.</p>
 <div class="quick">
-<div><b>28 presets</b>From 000 to 027, the basses used live. Yours go after them.</div>
+<div><b>28 presets</b>From 000 to 027, basses and subs, a lead, a pad and an arpeggio. Yours go after them.</div>
 <div><b>3 oscillators</b>Seven waveforms, six octave ranges and white or pink noise.</div>
 <div><b>Ladder filter</b>24 dB/octave low-pass, emphasis, contour and a high-pass mode.</div>
 <div><b>Mono or poly</b>Mono for basses and solos, with glide. Poly with up to 12 voices.</div>
 <div><b>4 effects</b>Reverb, delay, chorus and drive, stored with every preset.</div>
+<div><b>Pads and drums</b>19 endless pads and two kits, in the AURA PAD and DRUM KIT banks.</div>
+<div><b>Preset banks</b>Up to 5 banks of 8 presets each, for the show.</div>
 <div><b>Arpeggio and sequence</b>14 arpeggio modes and a sequencer recorded on the keyboard.</div>
 <div><b>MIDI over USB</b>Plays and is played over MIDI. With MIDI ONLY, it becomes just a controller.</div>
 <div><b>Editor</b>Edit, back up, and change the order and names of presets from your computer.</div>
@@ -235,7 +237,7 @@
 <li><b>Put a preset in the bank:</b> choose the preset, hold <span class="kbd">PATCH</span> and tap <span class="kbd">&gt;</span>. The screen says ADDED. If the bank already has 8, it says BANK FULL; if the preset is already in it, ALREADY IN.</li>
 <li><b>Take it out:</b> hold <span class="kbd">PATCH</span> and tap <span class="kbd">&lt;</span> (REMOVED).</li></ul>
 <p>With banks off, <span class="kbd">&lt;</span> and <span class="kbd">&gt;</span> go through all the presets again. The banks and their state (on or off, and the bank in use) are kept: the keyboard comes back as you left it. So the sound is never interrupted, they are written only after 2 seconds with no note sounding; wait that long before you switch off. The pads and the sounds do not change. You can also build the banks, rename them and change their order in the editor, on the <b>BANKS</b> tab.</p>
-<h3 id="aura-pad" style="scroll-margin-top:110px">AURA PAD bank (SMK-37 Pro only)</h3>
+<h3 id="aura-pad" style="scroll-margin-top:110px">AURA PAD bank</h3>
 <p>A fixed bank with the <b>19 pads of AURA Pad</b>. Here a key does not play a note: it chooses the <b>tone</b>, and the pad sounds endlessly until you stop it.</p>
 <ul><li><b>Enter:</b> hold <span class="kbd">PATCH</span> and tap <b>pad 6</b>. With banks on, tapping <span class="kbd">PATCH</span> also gets there, after your own banks.</li>
 <li><b>Play and stop:</b> press a key to start its tone, in any octave. The same tone again stops the pad; another tone crossfades with it. Fading in and out takes 4 seconds.</li>
@@ -248,7 +250,7 @@
 <li><b>Stop:</b> hold <span class="kbd">PATCH</span> and tap <b>pad 8</b>, or press the same tone again with <span class="kbd">PATCH</span> held.</li>
 <li><b>Turn banks on or off while a pad sounds:</b> hold <span class="kbd">PATCH</span> for 1.5 seconds.</li></ul>
 <p>This bank is not on the editor's BANKS tab, because it is fixed.</p>
-<h3 id="drum-kit" style="scroll-margin-top:110px">DRUM KIT bank (SMK-37 Pro only)</h3>
+<h3 id="drum-kit" style="scroll-margin-top:110px">DRUM KIT bank</h3>
 <p>A fixed bank with <b>two drum kits</b> on the 16 pads. The keys go on playing the last preset, so you can play drums with one hand and bass with the other.</p>
 <ul><li><b>Enter:</b> first choose the preset you want on the keys. Then hold <span class="kbd">PATCH</span> and tap <b>pad 7</b>. With banks on, tapping <span class="kbd">PATCH</span> also gets there, after AURA PAD.</li>
 <li><b>Play:</b> the top row (pads 1 to 8) is the <b>Worship Kit</b>: Kick, Snare, Hi-Hat, Open Hat, Tom 1, Tom 2, Tom 3 and Crash. The bottom row (9 to 16) is <b>Worship FX</b>: Sub Kick, Boom, Perc, Wood, Tumb, Blop, Noise and Swell. How hard you hit changes the volume, and the closed Hi-Hat cuts the open one.</li>
@@ -417,8 +419,11 @@
 addEventListener('scroll',function(){var y=scrollY+120,c=0;H.forEach(function(h,i){if(h&&h.offsetTop<=y)c=i});L.forEach(function(a,i){a.className=i===c?'on':''})},{passive:true});</script>
 <footer class="footer">
 <div class="wrap footer-inner caption-4 muted">
-<a href="/">All plugins</a>
-<a href="/firmware/aura-keys/en/">AURA Keys (firmware)</a>
+<a href="/">All products</a>
+<a href="/firmware/aura-keys/en/">AURA Keys</a>
+<a href="/aurasynth/">AURA Synth</a>
+<a href="/aurapad/">AURA Pad</a>
+<a href="/apoiar/en/">Support</a>
 <a href="mailto:contato@ledixplugins.com.br">contato@ledixplugins.com.br</a>
 <a href="https://www.instagram.com/ledixplugins/" rel="noopener" target="_blank">@ledixplugins</a>
 <p class="footer-legal">© 2026 Ledix Plugins. Free firmware under the GPL-3.0 license.<br/>Other manufacturers' names mentioned belong to their owners; there is no affiliation.</p>
