@@ -11,10 +11,10 @@ PT = '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusab
 EN = '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="3" fill="#1d2f6f"/><path d="M0 0 28 20M28 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 28 20M28 0 0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M14 0v20M0 10h28" stroke="#fff" stroke-width="6.5"/><path d="M14 0v20M0 10h28" stroke="#c8102e" stroke-width="3.6"/></svg>'
 PRODUTOS = {
     "pt": [("keys", "AURA Keys", K, "Firmware para o SMK-37 Pro"), ("synth", "AURA Synth", "/aurasynth/", "Sintetizador para Windows e Mac"),
-           ("pad", "AURA Pad", "/aurapad/", "Pads e bateria para o louvor"), ("tone", "AURA Tone", "/auratone/", "Descubra o tom da música"),
+           ("pad", "AURA Pad", "/aurapad/", "Pads e bateria para o louvor"),
            ("apoie", "Apoie", "/apoiar/", "Pix ou cartão, se quiser")],
     "en": [("keys", "AURA Keys", K + "en/", "Firmware for the SMK-37 Pro"), ("synth", "AURA Synth", "/aurasynth/", "Synth for Windows and Mac"),
-           ("pad", "AURA Pad", "/aurapad/", "Pads and drums for worship"), ("tone", "AURA Tone", "/auratone/", "Find the key of the song"),
+           ("pad", "AURA Pad", "/aurapad/", "Pads and drums for worship"),
            ("apoie", "Support", "/apoiar/en/", "Card or Pix, if you like")]}
 SUB = {
     ("keys", "pt"): [("inicio", "Visão geral", K), ("timbres", "Timbres", K + "timbres/"), ("teste", "Testar online", K + "teste/"), ("editor", "Editor", K + "editor/"),
@@ -22,8 +22,7 @@ SUB = {
     ("keys", "en"): [("inicio", "Overview", K + "en/"), ("timbres", "Sounds", K + "en/timbres/"), ("teste", "Try online", K + "en/teste/"), ("editor", "Editor", K + "editor/"),
                      ("manual", "Manual", K + "en/manual/"), ("duvidas", "FAQ", K + "en/#duvidas")],
     ("synth", "pt"): [("inicio", "Visão geral", "/aurasynth/"), ("recursos", "Recursos", "/aurasynth/#recursos"), ("manual", "Manual", "/aurasynth/manual/"), ("duvidas", "Dúvidas", "/aurasynth/#duvidas")],
-    ("pad", "pt"): [("inicio", "Visão geral", "/aurapad/"), ("recursos", "Recursos", "/aurapad/#recursos"), ("manual", "Manual", "/aurapad/manual/"), ("duvidas", "Dúvidas", "/aurapad/#duvidas")],
-    ("tone", "pt"): [("inicio", "Visão geral", "/auratone/"), ("recursos", "Recursos", "/auratone/#recursos"), ("duvidas", "Dúvidas", "/auratone/#duvidas")]}
+    ("pad", "pt"): [("inicio", "Visão geral", "/aurapad/"), ("recursos", "Recursos", "/aurapad/#recursos"), ("manual", "Manual", "/aurapad/manual/"), ("duvidas", "Dúvidas", "/aurapad/#duvidas")]}
 INST = {"pt": ("Instalar grátis", K + "#instalar"), "en": ("Install for free", K + "en/#instalar")}
 # arquivo: (produto, página, idioma, botão, outro idioma)
 PAGINAS = {
@@ -35,7 +34,6 @@ PAGINAS = {
     "aurasynth/manual/index.html": ("synth", "manual", "pt", ("Baixar grátis", "/aurasynth/#baixar"), None),
     "aurapad/index.html": ("pad", "inicio", "pt", ("Baixar grátis", "/aurapad/#baixar"), None),
     "aurapad/manual/index.html": ("pad", "manual", "pt", ("Baixar grátis", "/aurapad/#baixar"), None),
-    "auratone/index.html": ("tone", "inicio", "pt", ("Abrir grátis", "/auratone/app/"), None),
     "firmware/aura-keys/index.html": ("keys", "inicio", "pt", INST["pt"], K + "en/"),
     "firmware/aura-keys/en/index.html": ("keys", "inicio", "en", INST["en"], K)}
 for p in ("timbres", "teste", "manual"):

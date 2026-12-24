@@ -4,13 +4,25 @@
 // e em qualquer outro caminho, o site segue estático como antes.
 // Arquivos do AURA Tone que a raiz de tone.ledixplugins.com.br entrega (sw.js e manifest.json: abrir sem internet e instalar).
 const TONE_APP = { "/": "/auratone/app/", "/index.html": "/auratone/app/", "/sw.js": "/auratone/app/sw.js", "/manifest.json": "/auratone/app/manifest.json" };
+// O AURA Tone está em testes: fora do site, só em tone.ledixplugins.com.br (não vai ao Google). No resto, /auratone/ leva ao início.
+// Os arquivos continuam em auratone/app/ porque é dessa pasta que o endereço de testes é servido: não apagar.
+const TONE_HOST = "tone.ledixplugins.com.br";
+// Quem guardou o app no endereço antigo (/auratone/app/) tem a cópia apagada.
+const SW_FIM = "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('tone-')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));";
 const SYNTH_HOST = "synth.ledixplugins.com.br";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "tone.ledixplugins.com.br" && TONE_APP[url.pathname]) {
+    if (url.hostname === TONE_HOST && TONE_APP[url.pathname]) {
       url.pathname = TONE_APP[url.pathname];
-      return env.ASSETS.fetch(new Request(url, request));
+      const r = await env.ASSETS.fetch(new Request(url, request));
+      const out = new Response(r.body, r);
+      out.headers.set("x-robots-tag", "noindex, nofollow");
+      return out;
+    }
+    if (url.pathname === "/auratone" || url.pathname.startsWith("/auratone/")) {
+      if (url.pathname === "/auratone/app/sw.js") return new Response(SW_FIM, { headers: { "content-type": "text/javascript", "cache-control": "no-store" } });
+      return new Response(null, { status: 302, headers: { location: "/", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
     }
     if (url.hostname === SYNTH_HOST) {
       if (url.pathname === "/robots.txt") {
