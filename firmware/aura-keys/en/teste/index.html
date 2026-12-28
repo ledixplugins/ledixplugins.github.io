@@ -230,7 +230,7 @@ $("#go").addEventListener("click",async()=>{
  try{
   ctx=new AudioContext({latencyHint:"interactive"});
   await ctx.audioWorklet.addModule("/firmware/aura-keys/teste/worklet.js");
-  const wasm=await (await fetch("/firmware/aura-keys/teste/felucca.wasm")).arrayBuffer();
+  const wasm=await (await fetch("/firmware/aura-keys/teste/felucca.wasm?v=269")).arrayBuffer();
   node=new AudioWorkletNode(ctx,"fmini-smk",{outputChannelCount:[2]});node.connect(ctx.destination);
   let saved={};try{saved=JSON.parse(localStorage.getItem("aurakeys-emu")||"{}")}catch(e){}
   node.port.onmessage=e=>{const m=e.data;
