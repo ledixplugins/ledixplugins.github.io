@@ -3,7 +3,7 @@
 <meta name="description" content="Manual completo do firmware AURA Keys para o M-Vave SMK-37 Pro: instalação, painel, as sete páginas do som, efeitos, presets, arpejador, sequenciador, MIDI, modo MIDI ONLY e editor.">
 <link rel="icon" href="/assets/ledix-icon.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6"><meta name="theme-color" content="#0E0D0C"><link rel="preload" as="font" type="font/woff" href="/assets/fonts/Archivo-var-latin.woff" crossorigin>
 <link rel="canonical" href="https://ledixplugins.com.br/firmware/aura-keys/manual/"><link rel="alternate" hreflang="pt-BR" href="https://ledixplugins.com.br/firmware/aura-keys/manual/"><link rel="alternate" hreflang="en" href="https://ledixplugins.com.br/firmware/aura-keys/en/manual/"><link rel="alternate" hreflang="x-default" href="https://ledixplugins.com.br/firmware/aura-keys/manual/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://ledixplugins.com.br/firmware/aura-keys/manual/"><meta property="og:title" content="Manual do AURA Keys · firmware para o SMK-37 Pro"><meta property="og:description" content="Tudo sobre o AURA Keys no SMK-37 Pro: do primeiro som ao palco."><meta property="og:image" content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ledixplugins.com.br/firmware/aura-keys/manual/"><meta property="og:title" content="Manual do AURA Keys · firmware para o SMK-37 Pro"><meta property="og:description" content="Tudo sobre o AURA Keys no SMK-37 Pro: do primeiro som ao palco."><meta property="og:image" content="https://ledixplugins.com.br/assets/aurakeys-firmware-card.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR">
 <link rel="stylesheet" href="/assets/vitrine.css?v=7"><link rel="stylesheet" href="manual.css?v=1"><script defer src="/assets/stats.js?v=2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Manual do AURA Keys (firmware para o M-Vave SMK-37 Pro)","inLanguage":"pt-BR","about":{"@type":"SoftwareApplication","name":"AURA Keys (firmware para o SMK-37 Pro)"},"author":{"@type":"Organization","name":"Ledix Plugins","url":"https://ledixplugins.com.br/"}}</script>
 <style id="langsw-css">.langsw{display:flex;gap:8px;align-items:center;margin:0 4px 0 auto;flex:none}.langsw a{display:block;line-height:0;border-radius:5px;opacity:.5;outline-offset:3px;transition:opacity .2s}.langsw a:hover,.langsw a:focus-visible{opacity:1}.langsw a[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px #F5A524}.langsw svg{display:block;width:26px;height:auto}@media(max-width:639px){.langsw{gap:6px}.langsw svg{width:22px}}.nav .langsw+.btn{margin-left:0}</style><link rel="stylesheet" href="/assets/teclado-3d.css?v=2">
@@ -49,7 +49,7 @@
 <div class="top-actions"><a class="btn btn-primary button-sm" href="/firmware/aura-keys/#instalar">Instalar o firmware</a><a class="btn btn-secondary button-sm" href="/firmware/aura-keys/editor/">Abrir o editor</a></div>
 
 <section class="wp"><h2 id="bem-vindo">1 · Bem-vindo</h2>
-<figure><video class="kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=1" muted loop playsinline preload="none" disablepictureinpicture aria-label="O teclado M-Vave SMK-37 Pro em 3D com o AURA Keys, tocando"></video><figcaption>O M-Vave SMK-37 Pro. Com o AURA Keys, o som sai do próprio teclado.</figcaption></figure>
+<figure><video class="kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-label="O teclado M-Vave SMK-37 Pro em 3D com o AURA Keys, tocando"></video><figcaption>O M-Vave SMK-37 Pro. Com o AURA Keys, o som sai do próprio teclado.</figcaption></figure>
 <p>O <b>AURA Keys</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>28 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
 <div class="quick">
 <div><b>28 presets</b>De 000 a 027, baixos e subs, um lead, um pad e um arpejo. Os seus entram depois deles.</div>
@@ -139,9 +139,12 @@
 </section>
 
 <section class="wp"><h2 id="tela">5 · A tela</h2>
-<div class="shot"><figure><img class="scr" src="img/filt.webp?v=10" width="480" height="480" alt="Tela da página FILT com o preset 000 WORSHIP SUB" loading="lazy"><figcaption>A página FILT com o preset 000.</figcaption></figure>
-<div><ol class="leg"><li><b>Título da página</b> à esquerda (por exemplo, Filter).</li><li><b>Marcas da página</b> à direita: são sete, na ordem CTRL, OSC, MIX, FILT, F.ENV, A.ENV e FX. A da página aberta fica âmbar. Embaixo delas aparecem o aviso <b>MIDI ONLY</b> ou o tom do pad que está soando (por exemplo, PAD C).</li><li><b>Knobs</b>: os quatro knobs da página, desenhados como knobs de verdade, com o valor embaixo. O controle escolhido pelo SELECT ganha ponteiro laranja, escala âmbar até a posição e nome em branco. Nos outros, o ponteiro é branco e o nome é cinza.</li><li><b>Gráfico</b> nas páginas FILT, F.ENV e A.ENV: a curva muda enquanto você gira.</li><li><b>Controles da página</b>: interruptores (âmbar quando ligados) e seletores como MONO | POLY e LP | HP (a opção em uso fica clara). O controle escolhido ganha contorno âmbar.</li><li><b>Rodapé</b>: o número do preset, o nome em letras maiúsculas e a bateria.</li></ol></div></div>
-<p>Janelas como ARPEGGIATOR, SEQUENCER, SAVE PRESET e GLOBAL tomam o lugar da página enquanto estão abertas. A linha escolhida fica clara. A última linha de cada janela lembra os controles: por exemplo, <i>K6 K7 GLOBE=BACK</i> quer dizer “K6 escolhe, K7 muda, GLOBE volta”.</p>
+<div class="shot"><figure><img class="scr" src="img/filt.webp?v=11" width="480" height="480" alt="Tela da página FILT com o preset 000 WORSHIP SUB" loading="lazy"><figcaption>A página FILT com o preset 000.</figcaption></figure>
+<div><ol class="leg"><li><b>Preset</b>: no alto, o número, o nome e a bateria. Um ponto laranja depois do nome avisa que o som foi alterado e ainda não foi salvo. Ao lado da bateria aparecem o aviso <b>MIDI ONLY</b> ou o tom do pad que está soando (por exemplo, PAD C).</li><li><b>Páginas</b>: CTRL, OSC, MIX, FILT, F.ENV, A.ENV e FX, sempre à vista. A página aberta fica em branco, com um traço laranja embaixo.</li><li><b>Knob</b>: mostra o controle escolhido, com o valor no centro e a escala acesa até a posição. Se você mudou o valor, uma marca laranja na escala mostra onde ele estava no preset salvo.</li><li><b>Janela do som</b>: um desenho do que a página faz (a onda, os volumes, a curva do filtro, o contorno ou o efeito), que muda enquanto você gira.</li><li><b>Lâmpadas</b>: as chaves da página, laranja quando estão ligadas. A escolhida pelo SELECT ganha um traço laranja embaixo.</li><li><b>Os quatro controles</b>: os valores dos quatro knobs da página. O escolhido fica na placa clara.</li></ol></div></div>
+<div class="cols2"><figure><img class="scr" src="img/filt-wave.webp?v=11" width="480" height="480" alt="Página FILT na vista WAVE" loading="lazy"><figcaption>A mesma página com SCREEN VIEW em WAVE.</figcaption></figure><figure><img class="scr" src="img/chave.webp?v=11" width="480" height="480" alt="Tecla de uma chave na página CTRL" loading="lazy"><figcaption>Uma chave: a tecla no lugar do knob.</figcaption></figure></div>
+<p>Quando o <span class="kbd">K6</span> chega a uma chave, o knob dá lugar a uma <b>tecla</b>: o lado aceso é o que está valendo, e ela fica cinza em OFF. Ao trocar de preset, de página ou de controle, o ponteiro desliza até o novo valor.</p>
+<p>Prefere ver o desenho do som em tamanho grande? Em <span class="kbd">GLOBE</span>, mude <b>SCREEN VIEW</b> de KNOB para <b>WAVE</b> (capítulo 19).</p>
+<p>Janelas como ARPEGGIATOR, SEQUENCER, SAVE PRESET e GLOBAL tomam o lugar da página enquanto estão abertas. A linha escolhida fica na placa clara. A última linha de cada janela lembra os controles: por exemplo, <i>K6 K7 GLOBE=BACK</i> quer dizer “K6 escolhe, K7 muda, GLOBE volta”.</p>
 </section>
 
 <section class="wp"><h2 id="caminho">6 · Como o som é feito</h2>
@@ -156,63 +159,64 @@
 </section>
 
 <section class="wp"><h2 id="ctrl">7 · CTRL: controladores</h2>
-<div class="shot"><figure><img class="scr" src="img/ctrl.webp?v=10" width="480" height="480" alt="Página CTRL" loading="lazy"><figcaption>Botão NOTE REPEAT.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/ctrl.webp?v=11" width="480" height="480" alt="Página CTRL" loading="lazy"><figcaption>Botão NOTE REPEAT.</figcaption></figure>
 <div><div class="tblw"><table><tr><th>Controle</th><th>O que faz</th></tr>
 <tr><td>TUNE</td><td>Afinação fina do preset, em torno do lá 440 (5,0 = no centro).</td></tr>
 <tr><td>GLIDE (knob)</td><td>Tempo do deslize entre uma nota e outra.</td></tr>
 <tr><td>MOD MIX</td><td>A fonte da modulação: de 0 (só o LFO) a 127 (só ruído, um movimento aleatório).</td></tr>
 <tr><td>LFO RATE</td><td>Velocidade do LFO.</td></tr>
 <tr><td>MOD OSC</td><td>Chave: manda a modulação para a afinação dos osciladores.</td></tr>
-<tr><td>MOD FLT</td><td>Chave: manda a modulação para o filtro.</td></tr>
+<tr><td>MOD FILTER</td><td>Chave: manda a modulação para o filtro.</td></tr>
 <tr><td>GLIDE (chave)</td><td>Liga ou desliga o glide.</td></tr>
-<tr><td>LFO SQR</td><td>Chave: troca a onda do LFO pela quadrada (um “trinado”).</td></tr>
-<tr><td>MONO / POLY</td><td>Mono toca uma nota por vez, com glide e contornos ligados. Poly toca até 12 notas.</td></tr></table></div></div></div>
+<tr><td>LFO SQUARE</td><td>Chave: troca a onda do LFO pela quadrada (um “trinado”).</td></tr>
+<tr><td>VOICES: MONO / POLY</td><td>Mono toca uma nota por vez, com glide e contornos ligados. Poly toca até 12 notas.</td></tr></table></div></div></div>
 <div class="tip">Chaves e o seletor MONO/POLY não têm knob próprio: escolha com <span class="kbd">K6</span> e mude com <span class="kbd">K7</span>.</div>
 </section>
 
 <section class="wp"><h2 id="osc">8 · OSC: osciladores</h2>
-<div class="shot"><figure><img class="scr" src="img/osc.webp?v=10" width="480" height="480" alt="Página OSC" loading="lazy"><figcaption>Botão SCALE.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/osc.webp?v=11" width="480" height="480" alt="Página OSC" loading="lazy"><figcaption>Botão SCALE.</figcaption></figure>
 <div><div class="tblw"><table><tr><th>Controle</th><th>O que faz</th></tr>
 <tr><td>OSC 1, 2, 3 (knobs)</td><td>A faixa de cada oscilador: LO, 32', 16', 8', 4' e 2'. Cada passo é uma oitava; 32' é o mais grave e LO é uma faixa extra-grave.</td></tr>
-<tr><td>DET 2 e DET 3</td><td>Afinação do oscilador 2 e do 3 em relação ao 1. Pouco desafinado engrossa; em intervalos (quinta, oitava) forma acordes.</td></tr>
-<tr><td>Formas de onda</td><td>As três caixas embaixo: TRI (triângulo), SHARK (barbatana), SAW (serra), SQR (quadrada), PLS W (pulso largo), PLS N (pulso estreito) e SIN (seno).</td></tr></table></div></div></div>
+<tr><td>DETUNE 2 e DETUNE 3</td><td>Afinação do oscilador 2 e do 3 em relação ao 1. Pouco desafinado engrossa; em intervalos (quinta, oitava) forma acordes.</td></tr>
+<tr><td>WAVE 1, 2 e 3</td><td>A forma de onda de cada oscilador. Escolha com o <span class="kbd">K6</span> e gire o <span class="kbd">K7</span>; as ondas ficam desenhadas em volta do knob: TRI (triângulo), SHARK (barbatana), SAW (serra), SQR (quadrada), PLS W (pulso largo), PLS N (pulso estreito) e SIN (seno).</td></tr></table></div></div></div>
 </section>
 
 <section class="wp"><h2 id="mix">9 · MIX: mixer</h2>
-<div class="shot"><figure><img class="scr" src="img/mix.webp?v=10" width="480" height="480" alt="Página MIX" loading="lazy"><figcaption>Botão SCALE duas vezes.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/mix.webp?v=11" width="480" height="480" alt="Página MIX" loading="lazy"><figcaption>Botão SCALE duas vezes.</figcaption></figure>
 <div><div class="tblw"><table><tr><th>Controle</th><th>O que faz</th></tr>
 <tr><td>OSC 1, OSC 2, OSC 3</td><td>O volume de cada oscilador antes do filtro.</td></tr>
 <tr><td>NOISE</td><td>O volume do ruído: ar, sopro, percussão.</td></tr>
 <tr><td>Chaves ON / OFF</td><td>Ligam ou desligam cada fonte sem perder o volume ajustado.</td></tr>
-<tr><td>WHITE / PINK</td><td>Ruído branco (brilhante) ou rosa (mais escuro).</td></tr></table></div>
+<tr><td>NOISE COLOR: WHITE / PINK</td><td>Ruído branco (brilhante) ou rosa (mais escuro).</td></tr></table></div>
 <div class="tip">Volume alto em várias fontes satura a entrada do filtro e dá um som mais gordo. É parte do caráter do instrumento.</div></div></div>
 </section>
 
 <section class="wp"><h2 id="filt">10 · FILT: filtro</h2>
-<div class="shot"><figure><img class="scr" src="img/filt.webp?v=10" width="480" height="480" alt="Página FILT" loading="lazy"><figcaption>Botão PATCH ou PARA.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/filt.webp?v=11" width="480" height="480" alt="Página FILT" loading="lazy"><figcaption>Botão PATCH ou PARA.</figcaption></figure>
 <div><div class="tblw"><table><tr><th>Controle</th><th>O que faz</th></tr>
 <tr><td>CUTOFF</td><td>A frequência de corte, de 0 a 127. Também no <span class="kbd">K8</span>, em qualquer página.</td></tr>
 <tr><td>EMPHASIS</td><td>Ressonância: realça o corte. Perto de 100 a 127, o filtro começa a assobiar sozinho.</td></tr>
 <tr><td>CONTOUR</td><td>Quanto o contorno do filtro (F.ENV) abre o corte a cada nota.</td></tr>
 <tr><td>KBD CTRL</td><td>Quanto o filtro acompanha a nota: notas agudas ficam mais brilhantes.</td></tr>
-<tr><td>MODE LP / HP</td><td>Passa-baixa (LP, o clássico) ou passa-alta (HP, corta os graves).</td></tr>
-<tr><td>FILT. MOD</td><td>Liga a modulação (LFO ou ruído) no filtro. É a mesma chave MOD FLT da página CTRL.</td></tr></table></div>
-<p>O gráfico mostra a curva do filtro com os valores de agora. O número grande ao lado é o do controle escolhido.</p></div></div>
+<tr><td>FILTER TYPE: LP / HP</td><td>Passa-baixa (LP, o clássico) ou passa-alta (HP, corta os graves).</td></tr>
+<tr><td>FILTER MOD</td><td>Liga a modulação (LFO ou ruído) no filtro. É a mesma chave MOD FILTER da página CTRL.</td></tr></table></div>
+<p>A janela do som mostra a curva do filtro com os valores de agora. O ponto laranja é o corte.</p></div></div>
 </section>
 
 <section class="wp"><h2 id="env">11 · F.ENV e A.ENV: contornos</h2>
-<div class="cols2"><figure><img class="scr" src="img/fenv.webp?v=10" width="480" height="480" alt="Página F.ENV" loading="lazy"><figcaption>F.ENV: o contorno do filtro (CHORD).</figcaption></figure><figure><img class="scr" src="img/aenv.webp?v=10" width="480" height="480" alt="Página A.ENV" loading="lazy"><figcaption>A.ENV: o contorno do volume (CHORD duas vezes).</figcaption></figure></div>
-<p>As duas páginas têm os mesmos quatro knobs: <b>ATTACK</b>, <b>DECAY</b>, <b>SUSTAIN</b> e <b>RELEASE</b>. O gráfico desenha o contorno com os valores atuais.</p>
+<div class="cols2"><figure><img class="scr" src="img/fenv.webp?v=11" width="480" height="480" alt="Página F.ENV" loading="lazy"><figcaption>F.ENV: o contorno do filtro (CHORD).</figcaption></figure><figure><img class="scr" src="img/aenv.webp?v=11" width="480" height="480" alt="Página A.ENV" loading="lazy"><figcaption>A.ENV: o contorno do volume (CHORD duas vezes).</figcaption></figure></div>
+<p>As duas páginas têm os mesmos quatro knobs: <b>ATTACK</b>, <b>DECAY</b>, <b>SUSTAIN</b> e <b>RELEASE</b>. A janela do som desenha o contorno com os valores atuais.</p>
+<p>No ATTACK, no DECAY e no RELEASE, a escala em volta do knob é de <b>tempo</b>, de 1 ms a 12 s, e o tempo do valor atual aparece em laranja embaixo. No DECAY e no RELEASE, é o tempo até o som quase sumir.</p>
 <ul><li><b>F.ENV</b> move o filtro a cada nota. A quantidade vem do knob CONTOUR da página FILT. Ataque curto e decay curto dão o “tchum” de um baixo; ataque longo dá um wah lento.</li>
 <li><b>A.ENV</b> molda o volume. Release longo deixa a nota soando depois de soltar a tecla; sustain baixo com decay curto vira um pluck.</li></ul>
 <div class="tip">De fábrica, os quatro faders controlam o A.ENV. Ao vivo, o fader 4 (RELEASE) é ótimo para encurtar ou alongar as notas.</div>
 </section>
 
 <section class="wp"><h2 id="fx">12 · FX: efeitos</h2>
-<div class="shot"><figure><img class="scr" src="img/fx.webp?v=10" width="480" height="480" alt="Página FX" loading="lazy"><figcaption>Botão EFX.</figcaption></figure>
-<div><p>A página FX tem a dose de cada efeito: <b>REVERB</b>, <b>DELAY</b> e <b>CHORUS</b> (MIX) e o <b>DRIVE</b> (GAIN). Em 0 o efeito fica desligado.</p><p>Aperte <span class="kbd">EFX</span> de novo para abrir a janela de cada efeito, uma por vez. Nas janelas, <span class="kbd">K2</span> a <span class="kbd">K5</span> mudam os quatro valores.</p></div></div>
-<p class="cap">Nas dicas da tela, o botão EFX aparece como FX (por exemplo, <i>FX=NEXT</i> e <i>Press FX to edit effects</i>).</p>
-<div class="cols2"><figure><img class="scr" src="img/fx-reverb.webp?v=10" width="480" height="480" alt="Janela do reverb" loading="lazy"><figcaption>Janela do REVERB.</figcaption></figure><figure><img class="scr" src="img/fx-delay.webp?v=10" width="480" height="480" alt="Janela do delay" loading="lazy"><figcaption>Janela do DELAY.</figcaption></figure></div>
+<div class="shot"><figure><img class="scr" src="img/fx.webp?v=11" width="480" height="480" alt="Página FX" loading="lazy"><figcaption>Botão EFX.</figcaption></figure>
+<div><p>A página FX tem a dose de cada efeito: <b>REVERB</b>, <b>DELAY</b> e <b>CHORUS</b> (MIX) e o <b>DRIVE</b> (GAIN). Em 0 o efeito fica desligado.</p><p>Aperte <span class="kbd">EFX</span> de novo para abrir a janela de cada efeito, uma por vez. Nas janelas, <span class="kbd">K2</span> a <span class="kbd">K5</span> mudam os quatro valores.</p><p>Cada efeito tem o seu desenho: o reverb é uma cauda que some, o delay são repetições, o chorus é a onda com duas cópias e o drive é a onda achatada.</p></div></div>
+<p class="cap">Nas dicas da tela, o botão EFX aparece como FX (por exemplo, <i>FX NEXT</i>, que passa para o próximo efeito).</p>
+<div class="cols2"><figure><img class="scr" src="img/fx-reverb.webp?v=11" width="480" height="480" alt="Janela do reverb" loading="lazy"><figcaption>Janela do REVERB.</figcaption></figure><figure><img class="scr" src="img/fx-delay.webp?v=11" width="480" height="480" alt="Janela do delay" loading="lazy"><figcaption>Janela do DELAY.</figcaption></figure></div>
 <div class="tblw"><table><tr><th>Efeito</th><th>Os quatro valores</th></tr>
 <tr><td>REVERB</td><td>MIX · TYPE (ROOM, HALL, PLATE, SPRING, CLOUD) · DECAY (tamanho) · TONE (brilho).</td></tr>
 <tr><td>DELAY</td><td>MIX · TYPE (ANALOG, A-SYNC, DIGITAL, TAPE, P-PONG, MULTI, SLAP, REVERSE) · TIME · FEEDBK (repetições). No A-SYNC, o tempo é uma figura de nota no andamento. Nesta janela, <span class="kbd">SCALE</span> bate o tempo.</td></tr>
@@ -222,7 +226,7 @@
 </section>
 
 <section class="wp"><h2 id="preset-settings">13 · Preset Settings</h2>
-<div class="shot"><figure><img class="scr" src="img/preset-settings.webp?v=10" width="480" height="480" alt="Janela PRESET SETTINGS" loading="lazy"><figcaption>Na página FILT, aperte PARA.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/preset-settings.webp?v=11" width="480" height="480" alt="Janela PRESET SETTINGS" loading="lazy"><figcaption>Na página FILT, aperte PARA.</figcaption></figure>
 <div><p>Ajustes que ficam guardados em cada preset. Escolha a linha com <span class="kbd">K6</span> e mude com <span class="kbd">K7</span>. Aperte <span class="kbd">PARA</span> de novo para fechar.</p>
 <div class="tblw"><table><tr><th>Linha</th><th>Opções</th></tr>
 <tr><td>VOLUME</td><td>Volume do preset, de 0 a 127. Serve para igualar presets mais fortes e mais fracos.</td></tr>
@@ -280,7 +284,7 @@
 </section>
 
 <section class="wp"><h2 id="salvar">15 · Salvar um preset</h2>
-<div class="cols2"><figure><img class="scr" src="img/salvar.webp?v=10" width="480" height="480" alt="Janela SAVE PRESET" loading="lazy"><figcaption>Aperte BT: a janela SAVE PRESET.</figcaption></figure><figure><img class="scr" src="img/salvar-confirma.webp?v=10" width="480" height="480" alt="Pergunta OVERWRITE" loading="lazy"><figcaption>BT de novo: a confirmação.</figcaption></figure></div>
+<div class="cols2"><figure><img class="scr" src="img/salvar.webp?v=11" width="480" height="480" alt="Janela SAVE PRESET" loading="lazy"><figcaption>Aperte BT: a janela SAVE PRESET.</figcaption></figure><figure><img class="scr" src="img/salvar-confirma.webp?v=11" width="480" height="480" alt="Pergunta OVERWRITE" loading="lazy"><figcaption>BT de novo: a confirmação.</figcaption></figure></div>
 <ol class="steps"><li>Ajuste o som e aperte <span class="kbd">BT</span>. A janela abre no lugar do preset que está tocando.</li>
 <li>Para gravar em outro lugar, gire o <span class="kbd">K8</span>, use <span class="kbd">&lt;</span> <span class="kbd">&gt;</span> ou toque um pad. Depois do último preset aparece o lugar <b>NEW</b>: é ali que um som novo entra na lista, sem apagar nenhum outro.</li>
 <li>O nome: <span class="kbd">K6</span> anda pelas letras e <span class="kbd">K7</span> troca a letra (espaço, A–Z, 0–9 e hífen, até 12 caracteres).</li>
@@ -291,7 +295,7 @@
 </section>
 
 <section class="wp"><h2 id="arp">16 · Arpejador</h2>
-<div class="shot"><figure><img class="scr" src="img/arp.webp?v=10" width="480" height="480" alt="Janela ARPEGGIATOR" loading="lazy"><figcaption>A janela do arpejador.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/arp.webp?v=11" width="480" height="480" alt="Janela ARPEGGIATOR" loading="lazy"><figcaption>A janela do arpejador.</figcaption></figure>
 <div><ul><li><b>Um toque</b> em <span class="kbd">ARP</span> liga ou desliga o arpejador e abre a janela. O botão fica aceso enquanto ele está ligado. Se ele já estiver ligado e a janela fechada, o toque só abre a janela.</li><li><b>Segurando</b> <span class="kbd">ARP</span>, você liga ou desliga o <b>HOLD</b>: as notas continuam arpejando depois de soltar as teclas.</li><li>Na janela, <span class="kbd">K2</span> a <span class="kbd">K5</span> mudam MODE, RATE, OCTAVES e GATE. <span class="kbd">K6</span> escolhe a linha e <span class="kbd">K7</span> muda.</li><li>Para <b>sair da janela sem desligar</b> o arpejador, aperte <span class="kbd">PATCH</span> (ou qualquer outro botão de página). O arpejo continua tocando e seus ajustes ficam. Apertar <span class="kbd">ARP</span> dentro da janela <b>desliga</b> o arpejador.</li></ul></div></div>
 <div class="tblw"><table><tr><th>Linha</th><th>O que faz</th></tr>
 <tr><td>MODE</td><td>OFF ou um dos 14 modos: UP, DN, UPDN, DNUP, RND (aleatório), ORD (ordem tocada), REPEAT, UP+8, CONV, DIVG, PINKY, THUMB, WALK e CHORD.</td></tr>
@@ -304,9 +308,9 @@
 </section>
 
 <section class="wp"><h2 id="seq">17 · Sequenciador</h2>
-<div class="cols2"><figure><img class="scr" src="img/seq.webp?v=10" width="480" height="480" alt="Grade do sequenciador" loading="lazy"><figcaption>A grade de 64 passos (botão SEQ).</figcaption></figure><figure><img class="scr" src="img/seq-ajustes.webp?v=10" width="480" height="480" alt="Ajustes do sequenciador" loading="lazy"><figcaption>Os ajustes (segure SEQ dentro da grade).</figcaption></figure></div>
+<div class="cols2"><figure><img class="scr" src="img/seq.webp?v=11" width="480" height="480" alt="Grade do sequenciador" loading="lazy"><figcaption>A grade de 64 passos (botão SEQ).</figcaption></figure><figure><img class="scr" src="img/seq-ajustes.webp?v=11" width="480" height="480" alt="Ajustes do sequenciador" loading="lazy"><figcaption>Os ajustes (segure SEQ dentro da grade).</figcaption></figure></div>
 <p>Uma sequência de até <b>64 notas</b>, gravada no próprio teclado e tocada em loop no andamento.</p>
-<ol class="steps"><li>Aperte <span class="kbd">SEQ</span>: abre a grade 8 × 8. Quadrados âmbar têm nota, o branco é o passo tocando, os escuros estão vazios. Um traço embaixo do quadrado indica bateria naquele passo.</li>
+<ol class="steps"><li>Aperte <span class="kbd">SEQ</span>: abre a grade 8 × 8. Lâmpadas laranja têm nota, a branca é o passo tocando, as escuras estão vazias e as de laranja escuro são pausas. Um traço embaixo da lâmpada indica bateria naquele passo.</li>
 <li>Aperte <span class="kbd">SEQ REC</span> (acende) e toque as notas, uma por passo. A primeira nota apaga a sequência antiga.</li>
 <li>Durante a gravação, gire o <span class="kbd">K6</span> para a direita para deixar uma <b>pausa</b>, ou para a esquerda para <b>voltar um passo</b> e apagá-lo.</li>
 <li>Aperte <span class="kbd">SEQ REC</span> de novo para terminar. Com 64 notas, a gravação termina sozinha.</li>
@@ -320,7 +324,7 @@
 </section>
 
 <section class="wp"><h2 id="tempo">18 · Tempo e tap tempo</h2>
-<div class="shot"><figure><img class="scr" src="img/tap-tempo.webp?v=10" width="480" height="480" alt="Janela TAP TEMPO" loading="lazy"><figcaption>A janela de tap tempo.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/tap-tempo.webp?v=11" width="480" height="480" alt="Janela TAP TEMPO" loading="lazy"><figcaption>A janela de tap tempo.</figcaption></figure>
 <div><p>O andamento (40 a 240 BPM) vale para o arpejador, o sequenciador, o LFO sincronizado e o delay A-SYNC.</p>
 <ul><li>Na linha <b>TEMPO</b> do arpejador ou do sequenciador, abre a janela de <b>tap tempo</b>. Bata no botão <span class="kbd">PARA</span> no ritmo: o andamento é a média das últimas batidas. <span class="kbd">K7</span> ajusta de 1 em 1 BPM (girando mais rápido, anda mais). O knob da linha TEMPO é mais grosso: pule para perto e acerte com o K7. Qualquer outro botão fecha.</li>
 <li>Na janela do <b>DELAY</b>, <span class="kbd">SCALE</span> bate o tempo.</li>
@@ -335,10 +339,12 @@
 <tr><td>TRANSPOSE</td><td>Transpõe o teclado de −12 a +12 semitons. Bom para tocar num tom difícil com o desenho de um tom fácil.</td></tr>
 <tr><td>NOTE PRIORITY</td><td>No modo MONO, qual nota vale quando você segura mais de uma: LAST (a última, de fábrica), LOW (a mais grave) ou HIGH (a mais aguda).</td></tr>
 <tr><td>PEDAL POLARITY</td><td>NORMAL ou REVERSE. Se o pedal de sustain funcionar ao contrário (segura ao soltar), troque.</td></tr>
+<tr><td>SCREEN VIEW</td><td>Como as páginas do som aparecem: KNOB (o knob grande, de fábrica) ou WAVE (o desenho do som em tamanho grande). Muda só a tela, nunca o som.</td></tr>
 <tr><td>FACTORY RESET</td><td>Volta aos 28 presets de fábrica (apaga os que você criou) e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
 <tr><td>CREDITS</td><td>Os créditos do AURA Keys, a licença, a versão e um QR code que abre o site da Ledix Plugins no celular.</td></tr>
 <tr><td>ABOUT</td><td>A tela de abertura com a versão instalada.</td></tr></table></div>
-<div class="cols2"><figure><img class="scr" src="img/factory-reset.webp?v=10" width="480" height="480" alt="Pergunta FACTORY RESET" loading="lazy"><figcaption>A pergunta do FACTORY RESET. NO vem escolhido.</figcaption></figure><figure><img class="scr" src="img/credits.webp?v=10" width="480" height="480" alt="Tela CREDITS" loading="lazy"><figcaption>CREDITS.</figcaption></figure></div>
+<div class="shot"><figure><img class="scr" src="img/global.webp?v=11" width="480" height="480" alt="Janela GLOBAL com a linha SCREEN VIEW escolhida" loading="lazy"><figcaption>A janela GLOBAL, na linha SCREEN VIEW.</figcaption></figure><div><p>Com SCREEN VIEW em <b>WAVE</b>, a janela do som ocupa o meio da tela, com o valor do controle em letras grandes. Os knobs, os botões e as páginas funcionam do mesmo jeito nas duas vistas.</p></div></div>
+<div class="cols2"><figure><img class="scr" src="img/factory-reset.webp?v=11" width="480" height="480" alt="Pergunta FACTORY RESET" loading="lazy"><figcaption>A pergunta do FACTORY RESET. NO vem escolhido.</figcaption></figure><figure><img class="scr" src="img/credits.webp?v=11" width="480" height="480" alt="Tela CREDITS" loading="lazy"><figcaption>CREDITS.</figcaption></figure></div>
 <div class="tip warn">O FACTORY RESET apaga todos os presets que você salvou. Faça um backup pelo editor antes.</div>
 </section>
 
@@ -370,7 +376,7 @@
 <ol class="steps"><li>Ligue o SMK-37 ao computador ou ao tablet pelo cabo USB.</li>
 <li>Aperte <span class="kbd">GLOBE</span>, escolha <b>MIDI SETTINGS</b> com <span class="kbd">K6</span> e entre com <span class="kbd">K7</span>.</li>
 <li>Vá até <b>MIDI ONLY</b> e gire <span class="kbd">K7</span> para a direita: <b>ON</b>.</li>
-<li>No alto da tela aparece <b>MIDI ONLY</b>, embaixo das marcas da página, em todas as páginas.</li></ol>
+<li>No alto da tela aparece <b>MIDI ONLY</b> em laranja, ao lado da bateria, em todas as páginas.</li></ol>
 <p>Teclas, pads, knobs, faders e rodas continuam enviando MIDI, como no capítulo 20. Para o som interno voltar, gire <span class="kbd">K7</span> para a esquerda: <b>OFF</b>.</p>
 <div class="tip">O MIDI ONLY <b>volta sempre para OFF quando o teclado liga</b>. Assim, você nunca chega no palco com o som interno desligado por engano.</div>
 </section>
@@ -394,7 +400,7 @@
 <section class="wp"><h2 id="palco">23 · No palco</h2>
 <ul><li><b>Faça um backup</b> pelo editor sempre que deixar os presets do jeito que quer. Leve o arquivo com você.</li>
 <li><b>Teste antes do show</b>, em casa, os presets que vai usar. Não instale firmware novo no local do evento.</li>
-<li>Use o <b>cabo USB</b> para alimentar o teclado durante o show e confira a bateria no rodapé da tela.</li>
+<li>Use o <b>cabo USB</b> para alimentar o teclado durante o show e confira a bateria no alto da tela.</li>
 <li>Deixe os presets da noite <b>em sequência</b> com o Alterar ordem do editor: no show, é só apertar <span class="kbd">&gt;</span>.</li>
 <li>Use o <b>VOLUME</b> do PRESET SETTINGS para igualar o volume entre os presets da noite.</li>
 <li>O <span class="kbd">K8</span> (CUTOFF) e os faders (A.ENV) são os controles mais úteis para mexer ao vivo.</li>
@@ -403,7 +409,7 @@
 
 <section class="wp"><h2 id="receitas">24 · Receitas de som</h2>
 <div class="cols2"><div><h3>Sub-grave limpo</h3><ul><li>OSC: oscilador 1 em 32' com SIN ou TRI; 2 e 3 desligados no MIX.</li><li>FILT: CUTOFF baixo, EMPHASIS 0.</li><li>A.ENV: ATTACK 0, SUSTAIN alto, RELEASE curto.</li><li>CTRL: MONO, GLIDE baixo.</li></ul>
-<h3>Baixo com “tchum”</h3><ul><li>Dois osciladores SAW, um deles com DET 2 um pouco desafinado.</li><li>FILT: CUTOFF baixo, EMPHASIS média, CONTOUR alto.</li><li>F.ENV: ATTACK 0, DECAY curto, SUSTAIN baixo.</li></ul></div>
+<h3>Baixo com “tchum”</h3><ul><li>Dois osciladores SAW, um deles com DETUNE 2 um pouco desafinado.</li><li>FILT: CUTOFF baixo, EMPHASIS média, CONTOUR alto.</li><li>F.ENV: ATTACK 0, DECAY curto, SUSTAIN baixo.</li></ul></div>
 <div><h3>Pad suave</h3><ul><li>CTRL: POLY.</li><li>Três SAW levemente desafinados.</li><li>A.ENV: ATTACK e RELEASE longos.</li><li>FX: CHORUS e REVERB altos (HALL ou CLOUD).</li></ul>
 <h3>Lead que canta</h3><ul><li>CTRL: MONO, GLIDE ligado, um pouco de MOD OSC com o LFO.</li><li>FILT: EMPHASIS alta, KBD CTRL alto.</li><li>FX: DELAY A-SYNC em 1/8 com um pouco de FEEDBK.</li></ul></div></div>
 <div class="tip">Achou um som que gosta? Salve num lugar livre com <span class="kbd">BT</span> antes de continuar mexendo.</div>
@@ -456,5 +462,5 @@ addEventListener('scroll',function(){var y=scrollY+120,c=0;H.forEach(function(h,
     <p class="footer-legal">© 2026 Ledix Plugins. Firmware livre sob a licença GPL-3.0.<br>Nomes de outros fabricantes citados pertencem a seus donos; não há afiliação.</p>
   </div>
 </footer><script>(function(){var t=document.getElementById("toc"),m=window.matchMedia("(min-width: 901px)");function f(){t.open=m.matches}f();if(m.addEventListener)m.addEventListener("change",f);[].forEach.call(t.querySelectorAll("a"),function(a){a.addEventListener("click",function(){if(!m.matches)t.open=false})})})();</script>
-<script src="/assets/teclado-3d.js?v=1" defer></script>
+<script src="/assets/teclado-3d.js?v=2" defer></script>
 </body></html>

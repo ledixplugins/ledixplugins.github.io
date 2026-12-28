@@ -8,7 +8,7 @@
   var EN = document.documentElement.lang === "en";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var px = v.clientWidth * (window.devicePixelRatio || 1);
-  var file = v.getAttribute("data-video") + "-" + (px > 860 && window.innerWidth >= 700 ? 1440 : 800) + ".mp4?v=1";
+  var file = v.getAttribute("data-video") + "-" + (px > 860 && window.innerWidth >= 700 ? 1440 : 800) + ".mp4?v=2";
 
   /* [segundo em que começa, legenda] */
   var steps = EN ? [[0, "SCALE · the three oscillators"], [2.2, "SCALE again · the mixer"], [4.2, "K8 · filter cutoff, direct"],
