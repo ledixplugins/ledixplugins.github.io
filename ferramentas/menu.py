@@ -4,7 +4,7 @@ Confere sem gravar:  python3 ferramentas/menu.py --conferir
 Linha 1 (todas as páginas): os produtos e o apoio. Linha 2 (páginas de um produto): as páginas daquele produto.
 A home, as páginas principais dos três produtos e o Apoie (PT e EN) têm o próprio cabeçalho, escrito nelas (assets/site/).
 O visual fica em assets/menu.css. O editor, o instalador e os aplicativos têm barra própria.
-O teclado virtual (teste/) usa a barra e a abertura do editor e do instalador: assets/barra.css."""
+As páginas do AURA Keys (testar, timbres, manual e cola) usam a barra e a abertura do editor e do instalador: assets/barra.css."""
 import pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 V = "1"                                            # mude ao alterar menu.css ou menu.js
@@ -34,6 +34,7 @@ PAGINAS = {
 for p in ("timbres", "teste", "manual"):
     PAGINAS[f"firmware/aura-keys/{p}/index.html"] = ("keys", p, "pt", INST["pt"], f"{K}en/{p}/")
     PAGINAS[f"firmware/aura-keys/en/{p}/index.html"] = ("keys", p, "en", INST["en"], f"{K}{p}/")
+PAGINAS["firmware/aura-keys/en/cheatsheet/index.html"] = ("keys", "cola", "en", None, None)
 VB = "1"                                           # mude ao alterar barra.css
 # as páginas do AURA Keys: o nome, a chamada e os botões da abertura
 ABRE = {
@@ -68,7 +69,7 @@ def barra(arq):
             f'<img src="/assets/ledix-logo.png?v=3" width="54" height="28" alt=""></a>{prods}<a class="ap" href="{ha}" aria-label="{apoie}">{CORACAO}<span>{apoie}</span></a>'
             f'<div role="group" aria-label="Idioma / Language">{l("pt", "pt-BR", "Português", hp)}{l("en", "en", "English", he)}</div></nav>\n'
             f'<header class="lh{" sm" if pag == "teste" else ""}"><p class="kick">Firmware · M-Vave SMK-37 Pro</p><h1><span class="name">AURA Keys</span> <span class="what">{nome}</span></h1>'
-            f'<p class="lead">{chamada}</p><nav class="pages" aria-label="AURA Keys">{bts}</nav></header>\n{FIM}')
+            f'<p class="lead">{chamada}</p><nav class="pages" aria-label="AURA Keys">{bts}</nav></header>\n<script src="/assets/hub.js?v=1"></script>\n{FIM}')
 
 
 def menu(arq):
@@ -101,7 +102,7 @@ def menu(arq):
 def aplica(arq):
     p = RAIZ / arq
     s = velho = p.read_bytes().decode()
-    keys = PAGINAS[arq][1] == "teste"              # só o teclado virtual, por enquanto; as outras seguem o menu
+    keys = PAGINAS[arq][0] == "keys"
     m, sub = (barra(arq), False) if keys else menu(arq)
     if INI in s:
         s = s[:s.index(INI)] + m + s[s.index(FIM) + len(FIM):]

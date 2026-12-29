@@ -1,4 +1,4 @@
-/* A barra e a abertura do teclado virtual do AURA Keys: as mesmas do editor e do instalador.
+/* A barra e a abertura das páginas do AURA Keys (testar, timbres, manual e cola): as mesmas do editor e do instalador.
    O HTML sai de ferramentas/menu.py. Cores e fonte escritas aqui, para valer com qualquer folha de estilo da página. */
 .lb{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 16px);margin:12px auto 0;padding:5px;background:#1a1816f2;border:1px solid #3a3632;border-radius:12px;white-space:nowrap;user-select:none;-webkit-user-select:none}
 .lb a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:8px;color:#A39A8F;font:600 16px/1 Archivo,system-ui,sans-serif;text-decoration:none}
