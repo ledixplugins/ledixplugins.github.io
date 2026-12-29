@@ -100,7 +100,7 @@
 <p class="cap">The eight knobs, left to right, as printed on the keyboard.</p>
 <h3>Knobs</h3>
 <div class="tblw"><table><tr><th>Knob</th><th>Function in AURA Keys</th></tr>
-<tr><td><span class="kbd">K1</span></td><td><b>Master volume</b> (MASTER). The screen briefly shows the value from 0 to 100.</td></tr>
+<tr><td><span class="kbd">K1</span></td><td><b>Master volume</b> (MASTER). The screen briefly shows the value from 0 to 100. With <span class="kbd">PATCH</span> held, it changes the volume of <b>the current preset alone</b> (chapter 13).</td></tr>
 <tr><td><span class="kbd">K2</span> to <span class="kbd">K5</span></td><td>The <b>four knobs of the page on screen</b>, in the same order as the knobs drawn there. The <b>KNOB BANK</b> button switches this bank: screen page (default) → FILTER → LFO → FX → screen page. Outside the screen bank, turning a knob shows the bank's page for 1 second.</td></tr>
 <tr><td>Numbers</td><td>Knobs and faders show values from <b>0 to 127</b> and go up or down <b>one at a time</b> when you turn slowly; turning faster makes the knob accelerate so you can sweep the range quickly (TUNE and DET keep their own scale).</td></tr>
 <tr><td><span class="kbd">K6</span></td><td><b>SELECT</b>: steps through the page's controls (the 4 knobs, then the switches and waveforms) and through the menu lines.</td></tr>
@@ -118,8 +118,8 @@
 <tr><td>Keys</td><td>The 37 keys play with touch intensity (velocity). If the preset's VELOCITY SENS. is OFF, all notes sound at the same volume.</td></tr></table></div>
 <h3>Buttons</h3>
 <div class="tblw"><table><tr><th>Button</th><th>In AURA Keys</th></tr>
-<tr><td>PATCH</td><td>Goes back to the <b>FILT</b> page and closes any open windows. Held: turns the preset banks on and off. With pads 1 to 5: chooses the bank. With pad 6: opens the AURA PAD bank. With pad 7: opens the DRUM KIT bank.</td></tr>
-<tr><td>PARA</td><td>Opens the FILT page. Pressed again on FILT, it opens <b>PRESET SETTINGS</b>. In the tap tempo window, it is the button you tap the tempo on.</td></tr>
+<tr><td>PATCH</td><td>Goes back to the <b>FILT</b> page and closes any open windows. Held: turns the preset banks on and off. With pads 1 to 5: chooses the bank. With pad 6: opens the AURA PAD bank. With pad 7: opens the DRUM KIT bank. With K1: changes the volume of the current preset alone.</td></tr>
+<tr><td>PARA</td><td>Opens the FILT page. Pressed again on FILT, it opens <b>PRESET SETTINGS</b>. Held for half a second, on any screen: opens <b>tap tempo</b>, and it is the button you tap (chapter 18).</td></tr>
 <tr><td>SCALE</td><td>Opens the <b>OSC</b> page. Again, the <b>MIX</b> page. In the delay window, it taps the tempo.</td></tr>
 <tr><td>CHORD</td><td>Opens the <b>F.ENV</b> page. Again, <b>A.ENV</b>.</td></tr>
 <tr><td>NOTE REPEAT</td><td>Opens the <b>CTRL</b> page (controllers and LFO).</td></tr>
@@ -214,11 +214,17 @@
 <div class="shot"><figure><img alt="PRESET SETTINGS window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/preset-settings.webp?v=11" width="480"/><figcaption>On the FILT page, press PARA.</figcaption></figure>
 <div><p>Settings stored in each preset. Choose the line with <span class="kbd">K6</span> and change with <span class="kbd">K7</span>. Press <span class="kbd">PARA</span> again to close.</p>
 <div class="tblw"><table><tr><th>Line</th><th>Options</th></tr>
-<tr><td>VOLUME</td><td>The preset's volume, from 0 to 127. Use it to even out louder and quieter presets.</td></tr>
+<tr><td>VOLUME</td><td>The preset's volume, from 0 to 127. Use it to even out louder and quieter presets. Shortcut: hold PATCH + K1.</td></tr>
 <tr><td>MODE</td><td>MONO or POLY (the same selector as on the CTRL page).</td></tr>
 <tr><td>PITCH BEND</td><td>PITCH wheel range: ±2, ±12, +2/−12 or +2/−24 semitones.</td></tr>
 <tr><td>MOD WHEEL</td><td>The MOD wheel's starting position when the preset loads (vibrato already on).</td></tr>
 <tr><td>VELOCITY SENS.</td><td>ON: the volume follows how hard you play. OFF: all notes at the same volume.</td></tr></table></div></div></div>
+<h3 id="volume-preset" style="scroll-margin-top:110px">Preset volume without opening the window</h3>
+<div class="shot"><figure><img alt="PRESET VOLUME window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/preset-volume.webp?v=1" width="480"/><figcaption>PATCH held + K1.</figcaption></figure>
+<div><p>Hold <span class="kbd">PATCH</span> and turn <span class="kbd">K1</span>: it changes the volume of <b>the current preset alone</b>, from 0 to 127, one at a time. The master volume does not move, and neither do the banks.</p>
+<ul><li>It works on any page and in every bank. In AURA PAD and DRUM KIT, it is the volume of the preset on the keys.</li>
+<li>The orange dot tells you the preset has changed. To keep the new volume, <b>save the preset</b> (chapter 15).</li>
+<li>Many factory presets are already close to the maximum. To even them out, lower the louder ones and make up for it with the master volume.</li></ul></div></div>
 </section>
 <section class="wp"><h2 id="presets">14 · Presets</h2>
 <p>Out of the box there are <b>28 presets</b>, from <b>000</b> to <b>027</b>. All of them can be replaced by a sound of your own: no preset is locked.</p>
@@ -304,9 +310,12 @@
 <tr><td>TEMPO</td><td>The tempo. On this line it opens tap tempo.</td></tr></table></div>
 </section>
 <section class="wp"><h2 id="tempo">18 · Tempo and tap tempo</h2>
-<div class="shot"><figure><img alt="TAP TEMPO window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/tap-tempo.webp?v=11" width="480"/><figcaption>The tap tempo window.</figcaption></figure>
+<div class="shot"><figure><img alt="TAP TEMPO window" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/tap-tempo.webp?v=12" width="480"/><figcaption>The tap tempo window.</figcaption></figure>
 <div><p>The tempo (40 to 240 BPM) applies to the arpeggiator, the sequencer, the synced LFO and the A-SYNC delay.</p>
-<ul><li>On the <b>TEMPO</b> line of the arpeggiator or the sequencer, it opens the <b>tap tempo</b> window. Tap the <span class="kbd">PARA</span> button in time: the tempo is the average of the last taps. <span class="kbd">K7</span> adjusts by 1 BPM (turning faster, it moves more). The TEMPO line knob is coarser: jump close and fine-tune with K7. Any other button closes.</li>
+<ul><li><b>On any screen:</b> hold <span class="kbd">PARA</span> for half a second to open <b>tap tempo</b>, then tap the same button in time. The tempo is the average of the last taps, and the PARA light blinks along. <span class="kbd">K7</span> adjusts by 1 BPM (turning faster, it moves more).</li>
+<li>The window closes by itself 3 seconds after the last tap and leaves you on the screen you were on. Any other button also closes it and does its own job right away: tap the tempo, then press <span class="kbd">SEQ PLAY</span>.</li>
+<li><b>To keep the tempo when you change preset:</b> each preset brings its own. Under <span class="kbd">GLOBE</span>, change <b>TEMPO</b> from PRESET to <b>LOCK</b>, and the tempo you tapped stays.</li>
+<li>The <b>TEMPO</b> line of the arpeggiator and the sequencer opens tap tempo too. There, another button only closes the window.</li>
 <li>In the <b>DELAY</b> window, <span class="kbd">SCALE</span> taps the tempo.</li>
 <li>With MIDI CLOCK set to USB (GLOBAL), the tempo follows the computer.</li></ul></div></div>
 </section>
@@ -319,10 +328,11 @@
 <tr><td>NOTE PRIORITY</td><td>In MONO mode, which note counts when you hold more than one: LAST (the last, default), LOW (the lowest) or HIGH (the highest).</td></tr>
 <tr><td>PEDAL POLARITY</td><td>NORMAL or REVERSE. If the sustain pedal works backwards (holds on release), switch it.</td></tr>
 <tr><td>SCREEN VIEW</td><td>How the sound pages look: KNOB (the large knob, default) or WAVE (the drawing of the sound in a large size). It changes only the screen, never the sound.</td></tr>
+<tr><td>TEMPO</td><td>PRESET (default): each preset brings its own tempo. LOCK: the tempo stays as it is when you change preset; a preset saved this way keeps the tempo of the moment.</td></tr>
 <tr><td>FACTORY RESET</td><td>Goes back to the 28 factory presets (erases the ones you created) and the GLOBAL settings to the originals. It asks first: K7 on YES and BT confirms.</td></tr>
 <tr><td>CREDITS</td><td>The AURA Keys credits, the license, the version and a QR code that opens the Ledix Plugins website on your phone.</td></tr>
 <tr><td>ABOUT</td><td>The start-up screen with the installed version.</td></tr></table></div>
-<div class="shot"><figure><img alt="GLOBAL window with the SCREEN VIEW line chosen" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/global.webp?v=11" width="480"/><figcaption>The GLOBAL window, on the SCREEN VIEW line.</figcaption></figure><div><p>With SCREEN VIEW on <b>WAVE</b>, the sound window fills the middle of the screen, with the control's value in large type. The knobs, buttons and pages work the same way in both views.</p></div></div>
+<div class="shot"><figure><img alt="GLOBAL window with the SCREEN VIEW line chosen" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/global.webp?v=12" width="480"/><figcaption>The GLOBAL window, on the SCREEN VIEW line.</figcaption></figure><div><p>With SCREEN VIEW on <b>WAVE</b>, the sound window fills the middle of the screen, with the control's value in large type. The knobs, buttons and pages work the same way in both views.</p></div></div>
 <div class="cols2"><figure><img alt="FACTORY RESET question" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/factory-reset.webp?v=11" width="480"/><figcaption>The FACTORY RESET question. NO is pre-selected.</figcaption></figure><figure><img alt="CREDITS screen" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/credits.webp?v=11" width="480"/><figcaption>CREDITS.</figcaption></figure></div>
 <div class="tip warn">FACTORY RESET erases every preset you saved. Back up with the editor first.</div>
 </section>
@@ -377,7 +387,8 @@
 <li><b>Test before the show</b>, at home, the presets you will use. Do not install new firmware at the venue.</li>
 <li>Use the <b>USB cable</b> to power the keyboard during the show and check the battery at the top of the screen.</li>
 <li>Keep the night's presets <b>in sequence</b> with the editor's Change order: at the show, just press <span class="kbd">&gt;</span>.</li>
-<li>Use the PRESET SETTINGS <b>VOLUME</b> to even out the volume between the night's presets.</li>
+<li>Hold <span class="kbd">PATCH</span> and turn <span class="kbd">K1</span> to even out the volume between the night's presets, and save each one.</li>
+<li>Playing with the arpeggiator, the sequencer or a synced delay? Set <b>TEMPO</b> to <b>LOCK</b> in GLOBAL and hold <span class="kbd">PARA</span> to tap the tempo with the band.</li>
 <li><span class="kbd">K8</span> (CUTOFF) and the faders (A.ENV) are the most useful controls to tweak live.</li>
 <li>Going to play sounds from the computer? Turn on <b>MIDI ONLY</b>. When you switch the keyboard off and on, the internal sound comes back by itself.</li></ul>
 </section>

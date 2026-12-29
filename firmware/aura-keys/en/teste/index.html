@@ -111,7 +111,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%}
 <div class="vivo"><canvas id="big" width="480" height="480" role="img" aria-label="The keyboard screen, live"></canvas><div><div class="demos off" id="demos" role="group" aria-label="Hear it play"><b>Hear it play</b><button type="button" data-demo="bass" aria-pressed="false" disabled>Bass</button><button type="button" data-demo="lead" aria-pressed="false" disabled>Lead</button><button type="button" data-demo="filt" aria-pressed="false" disabled>Filter sweep</button><button type="button" data-demo="pad" aria-pressed="false" disabled>Endless pad</button><button type="button" data-demo="kit" aria-pressed="false" disabled>Beat and bass</button><button type="button" data-demo="arp" aria-pressed="false" disabled>Arpeggio</button></div>
 <div aria-label="Keyboard color" class="themes" id="themes" role="group"><span>Keyboard color</span></div></div></div>
 <div class="midi" id="midiBox"><button class="btn sec" id="midiBtn" type="button">Connect my MIDI controller</button><select aria-label="MIDI input" hidden="" id="midiSel"></select><label class="mir"><input id="midiMir" type="checkbox"/> Mirror knobs, faders, wheels and pads (SMK-37)</label><span class="mon" id="midiMon"></span><span id="midiMsg" role="status"></span></div>
-<p class="hint">Knobs K1 to K8: drag up or down, or use the mouse wheel. Keys: click, or play on your computer keyboard (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). The <kbd>&lt;</kbd> <kbd>&gt;</kbd> buttons change preset; the 16 pads pick the preset on the page.</p>
+<p class="hint">Knobs K1 to K8: drag up or down, or use the mouse wheel. Keys: click, or play on your computer keyboard (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> …). The <kbd>&lt;</kbd> <kbd>&gt;</kbd> buttons change preset; the 16 pads pick the preset on the page. To keep a button held down, click it with <kbd>Shift</kbd>; click again to let go. That way, with <b>PATCH</b> held, <b>K1</b> changes the volume of the current preset alone.</p>
 <p class="note">This is a simulation of the firmware running in your browser, without the real keyboard. The sound and the response of the controls may differ a little from the device.</p>
 </main>
 <footer class="footer">
@@ -151,9 +151,9 @@ for(let c=0;c<6;c++){set(6+c,716+c*32,135,30,15);set(12+c,716+c*32,153,30,16)}
 const leds=[];
 B.forEach((r,i)=>{const [x,y,w,h]=r;
  leds[i]=el("circle",{class:"led",cx:x+w/2,cy:y-3,r:1.8});
- const e=el("rect",{class:"hit",x,y,width:w,height:h,rx:3});let held=0;
- const dn=ev=>{ev.preventDefault();e.classList.add("dn");e.setPointerCapture(ev.pointerId);send({type:"buttons",mask:(window.__m|=1<<i)>>>0})};
- const up=()=>{if(e.classList.contains("dn")){e.classList.remove("dn");send({type:"buttons",mask:(window.__m&=~(1<<i))>>>0})}};
+ const e=el("rect",{class:"hit",x,y,width:w,height:h,rx:3});let lat=false;/* Shift + click: it stays down until the next click */
+ const dn=ev=>{ev.preventDefault();if(lat){lat=false;up();return}lat=ev.shiftKey;e.classList.add("dn");e.setPointerCapture(ev.pointerId);send({type:"buttons",mask:(window.__m|=1<<i)>>>0})};
+ const up=()=>{if(!lat&&e.classList.contains("dn")){e.classList.remove("dn");send({type:"buttons",mask:(window.__m&=~(1<<i))>>>0})}};
  e.addEventListener("pointerdown",dn);e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up);
 });window.__m=0;
 /* pads (hardware order): top row 0..7, bottom row 8..15 */
@@ -240,7 +240,7 @@ $("#go").addEventListener("click",async()=>{
  try{
   ctx=new AudioContext({latencyHint:"interactive"});
   await ctx.audioWorklet.addModule("/firmware/aura-keys/teste/worklet.js");
-  const wasm=await (await fetch("/firmware/aura-keys/teste/felucca.wasm?v=300")).arrayBuffer();
+  const wasm=await (await fetch("/firmware/aura-keys/teste/felucca.wasm?v=301")).arrayBuffer();
   node=new AudioWorkletNode(ctx,"fmini-smk",{outputChannelCount:[2]});node.connect(ctx.destination);
   let saved={};try{saved=JSON.parse(localStorage.getItem("aurakeys-emu")||"{}")}catch(e){}
   node.port.onmessage=e=>{const m=e.data;

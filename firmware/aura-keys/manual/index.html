@@ -104,7 +104,7 @@
 <p class="cap">Os oito knobs, da esquerda para a direita, como estão impressos no teclado.</p>
 <h3>Knobs</h3>
 <div class="tblw"><table><tr><th>Knob</th><th>Função no AURA Keys</th></tr>
-<tr><td><span class="kbd">K1</span></td><td><b>Volume geral</b> (MASTER). A tela mostra o valor de 0 a 100 por um instante.</td></tr>
+<tr><td><span class="kbd">K1</span></td><td><b>Volume geral</b> (MASTER). A tela mostra o valor de 0 a 100 por um instante. Com <span class="kbd">PATCH</span> segurado, muda o volume <b>só do preset atual</b> (capítulo 13).</td></tr>
 <tr><td><span class="kbd">K2</span> a <span class="kbd">K5</span></td><td>Os <b>quatro knobs da página que está na tela</b>, na mesma ordem dos knobs desenhados. O botão <b>KNOB BANK</b> troca esse banco: página da tela (de fábrica) → FILTER → LFO → FX → página da tela. Fora do banco da tela, girar mostra a página do banco por 1 segundo.</td></tr>
 <tr><td>Números</td><td>Os knobs e os faders mostram o valor de <b>0 a 127</b> e sobem ou descem <b>de 1 em 1</b> quando você gira devagar; girando mais rápido o knob acelera, para varrer a faixa depressa (o TUNE e o DET continuam na escala deles).</td></tr>
 <tr><td><span class="kbd">K6</span></td><td><b>SELECT</b>: anda pelos controles da página (os 4 knobs e depois as chaves e formas de onda) e pelas linhas dos menus.</td></tr>
@@ -122,8 +122,8 @@
 <tr><td>Teclas</td><td>As 37 teclas tocam com intensidade do toque (velocity). Se o VELOCITY SENS. do preset estiver em OFF, todas as notas soam no mesmo volume.</td></tr></table></div>
 <h3>Botões</h3>
 <div class="tblw"><table><tr><th>Botão</th><th>No AURA Keys</th></tr>
-<tr><td>PATCH</td><td>Volta à página <b>FILT</b> e fecha as janelas abertas. Segurado: liga e desliga os bancos de presets. Com os pads 1 a 5: escolhe o banco. Com o pad 6: abre o banco AURA PAD. Com o pad 7: abre o banco DRUM KIT.</td></tr>
-<tr><td>PARA</td><td>Abre a página FILT. Apertado de novo na FILT, abre o <b>PRESET SETTINGS</b>. Na janela de tap tempo, é o botão de bater o tempo.</td></tr>
+<tr><td>PATCH</td><td>Volta à página <b>FILT</b> e fecha as janelas abertas. Segurado: liga e desliga os bancos de presets. Com os pads 1 a 5: escolhe o banco. Com o pad 6: abre o banco AURA PAD. Com o pad 7: abre o banco DRUM KIT. Com o K1: muda o volume só do preset atual.</td></tr>
+<tr><td>PARA</td><td>Abre a página FILT. Apertado de novo na FILT, abre o <b>PRESET SETTINGS</b>. Segurado por meio segundo, em qualquer tela: abre o <b>tap tempo</b>, e é nele que você bate o tempo (capítulo 18).</td></tr>
 <tr><td>SCALE</td><td>Abre a página <b>OSC</b>. De novo, a página <b>MIX</b>. Na janela do delay, bate o tempo.</td></tr>
 <tr><td>CHORD</td><td>Abre a página <b>F.ENV</b>. De novo, a <b>A.ENV</b>.</td></tr>
 <tr><td>NOTE REPEAT</td><td>Abre a página <b>CTRL</b> (controladores e LFO).</td></tr>
@@ -227,11 +227,17 @@
 <div class="shot"><figure><img class="scr" src="img/preset-settings.webp?v=11" width="480" height="480" alt="Janela PRESET SETTINGS" loading="lazy"><figcaption>Na página FILT, aperte PARA.</figcaption></figure>
 <div><p>Ajustes que ficam guardados em cada preset. Escolha a linha com <span class="kbd">K6</span> e mude com <span class="kbd">K7</span>. Aperte <span class="kbd">PARA</span> de novo para fechar.</p>
 <div class="tblw"><table><tr><th>Linha</th><th>Opções</th></tr>
-<tr><td>VOLUME</td><td>Volume do preset, de 0 a 127. Serve para igualar presets mais fortes e mais fracos.</td></tr>
+<tr><td>VOLUME</td><td>Volume do preset, de 0 a 127. Serve para igualar presets mais fortes e mais fracos. Atalho: PATCH segurado + K1.</td></tr>
 <tr><td>MODE</td><td>MONO ou POLY (o mesmo seletor da página CTRL).</td></tr>
 <tr><td>PITCH BEND</td><td>Faixa da roda PITCH: ±2, ±12, +2/−12 ou +2/−24 semitons.</td></tr>
 <tr><td>MOD WHEEL</td><td>A posição inicial da roda MOD quando o preset é carregado (vibrato já ligado).</td></tr>
 <tr><td>VELOCITY SENS.</td><td>ON: o volume segue a força do toque. OFF: todas as notas no mesmo volume.</td></tr></table></div></div></div>
+<h3 id="volume-preset" style="scroll-margin-top:110px">Volume do preset sem abrir a janela</h3>
+<div class="shot"><figure><img class="scr" src="img/preset-volume.webp?v=1" width="480" height="480" alt="Janela PRESET VOLUME" loading="lazy"><figcaption>PATCH segurado + K1.</figcaption></figure>
+<div><p>Segure <span class="kbd">PATCH</span> e gire <span class="kbd">K1</span>: muda o volume <b>só do preset atual</b>, de 0 a 127, de 1 em 1. O volume geral não se mexe, e os bancos também não.</p>
+<ul><li>Vale em qualquer página e em todos os bancos. No AURA PAD e no DRUM KIT, é o volume do preset das teclas.</li>
+<li>O ponto laranja avisa que o preset mudou. Para guardar o volume novo, <b>salve o preset</b> (capítulo 15).</li>
+<li>Muitos presets de fábrica já estão perto do máximo. Para igualar, abaixe os mais fortes e compense no volume geral.</li></ul></div></div>
 </section>
 
 <section class="wp"><h2 id="presets">14 · Presets</h2>
@@ -322,9 +328,12 @@
 </section>
 
 <section class="wp"><h2 id="tempo">18 · Tempo e tap tempo</h2>
-<div class="shot"><figure><img class="scr" src="img/tap-tempo.webp?v=11" width="480" height="480" alt="Janela TAP TEMPO" loading="lazy"><figcaption>A janela de tap tempo.</figcaption></figure>
+<div class="shot"><figure><img class="scr" src="img/tap-tempo.webp?v=12" width="480" height="480" alt="Janela TAP TEMPO" loading="lazy"><figcaption>A janela de tap tempo.</figcaption></figure>
 <div><p>O andamento (40 a 240 BPM) vale para o arpejador, o sequenciador, o LFO sincronizado e o delay A-SYNC.</p>
-<ul><li>Na linha <b>TEMPO</b> do arpejador ou do sequenciador, abre a janela de <b>tap tempo</b>. Bata no botão <span class="kbd">PARA</span> no ritmo: o andamento é a média das últimas batidas. <span class="kbd">K7</span> ajusta de 1 em 1 BPM (girando mais rápido, anda mais). O knob da linha TEMPO é mais grosso: pule para perto e acerte com o K7. Qualquer outro botão fecha.</li>
+<ul><li><b>Em qualquer tela:</b> segure <span class="kbd">PARA</span> por meio segundo para abrir o <b>tap tempo</b> e bata no mesmo botão, no ritmo. O andamento é a média das últimas batidas, e a luz do PARA pisca junto. <span class="kbd">K7</span> ajusta de 1 em 1 BPM (girando mais rápido, anda mais).</li>
+<li>A janela fecha sozinha 3 segundos depois da última batida, e você volta para a tela em que estava. Qualquer outro botão também fecha e já faz a função dele: bata o tempo e aperte <span class="kbd">SEQ PLAY</span>.</li>
+<li><b>Para o tempo não mudar com o preset:</b> cada preset traz o seu andamento. Em <span class="kbd">GLOBE</span>, mude <b>TEMPO</b> de PRESET para <b>LOCK</b>, e o tempo que você marcou fica ao trocar de preset.</li>
+<li>A linha <b>TEMPO</b> do arpejador e do sequenciador também abre o tap tempo. Ali, outro botão só fecha a janela.</li>
 <li>Na janela do <b>DELAY</b>, <span class="kbd">SCALE</span> bate o tempo.</li>
 <li>Com o MIDI CLOCK em USB (GLOBAL), o andamento segue o computador.</li></ul></div></div>
 </section>
@@ -338,10 +347,11 @@
 <tr><td>NOTE PRIORITY</td><td>No modo MONO, qual nota vale quando você segura mais de uma: LAST (a última, de fábrica), LOW (a mais grave) ou HIGH (a mais aguda).</td></tr>
 <tr><td>PEDAL POLARITY</td><td>NORMAL ou REVERSE. Se o pedal de sustain funcionar ao contrário (segura ao soltar), troque.</td></tr>
 <tr><td>SCREEN VIEW</td><td>Como as páginas do som aparecem: KNOB (o knob grande, de fábrica) ou WAVE (o desenho do som em tamanho grande). Muda só a tela, nunca o som.</td></tr>
+<tr><td>TEMPO</td><td>PRESET (de fábrica): cada preset traz o seu andamento. LOCK: o andamento fica como está ao trocar de preset; um preset salvo assim guarda o andamento do momento.</td></tr>
 <tr><td>FACTORY RESET</td><td>Volta aos 28 presets de fábrica (apaga os que você criou) e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
 <tr><td>CREDITS</td><td>Os créditos do AURA Keys, a licença, a versão e um QR code que abre o site da Ledix Plugins no celular.</td></tr>
 <tr><td>ABOUT</td><td>A tela de abertura com a versão instalada.</td></tr></table></div>
-<div class="shot"><figure><img class="scr" src="img/global.webp?v=11" width="480" height="480" alt="Janela GLOBAL com a linha SCREEN VIEW escolhida" loading="lazy"><figcaption>A janela GLOBAL, na linha SCREEN VIEW.</figcaption></figure><div><p>Com SCREEN VIEW em <b>WAVE</b>, a janela do som ocupa o meio da tela, com o valor do controle em letras grandes. Os knobs, os botões e as páginas funcionam do mesmo jeito nas duas vistas.</p></div></div>
+<div class="shot"><figure><img class="scr" src="img/global.webp?v=12" width="480" height="480" alt="Janela GLOBAL com a linha SCREEN VIEW escolhida" loading="lazy"><figcaption>A janela GLOBAL, na linha SCREEN VIEW.</figcaption></figure><div><p>Com SCREEN VIEW em <b>WAVE</b>, a janela do som ocupa o meio da tela, com o valor do controle em letras grandes. Os knobs, os botões e as páginas funcionam do mesmo jeito nas duas vistas.</p></div></div>
 <div class="cols2"><figure><img class="scr" src="img/factory-reset.webp?v=11" width="480" height="480" alt="Pergunta FACTORY RESET" loading="lazy"><figcaption>A pergunta do FACTORY RESET. NO vem escolhido.</figcaption></figure><figure><img class="scr" src="img/credits.webp?v=11" width="480" height="480" alt="Tela CREDITS" loading="lazy"><figcaption>CREDITS.</figcaption></figure></div>
 <div class="tip warn">O FACTORY RESET apaga todos os presets que você salvou. Faça um backup pelo editor antes.</div>
 </section>
@@ -400,7 +410,8 @@
 <li><b>Teste antes do show</b>, em casa, os presets que vai usar. Não instale firmware novo no local do evento.</li>
 <li>Use o <b>cabo USB</b> para alimentar o teclado durante o show e confira a bateria no alto da tela.</li>
 <li>Deixe os presets da noite <b>em sequência</b> com o Alterar ordem do editor: no show, é só apertar <span class="kbd">&gt;</span>.</li>
-<li>Use o <b>VOLUME</b> do PRESET SETTINGS para igualar o volume entre os presets da noite.</li>
+<li>Segure <span class="kbd">PATCH</span> e gire <span class="kbd">K1</span> para igualar o volume entre os presets da noite, e salve cada um.</li>
+<li>Vai usar arpejador, sequenciador ou delay no tempo? Deixe <b>TEMPO</b> em <b>LOCK</b> no GLOBAL e segure <span class="kbd">PARA</span> para marcar o andamento com a banda.</li>
 <li>O <span class="kbd">K8</span> (CUTOFF) e os faders (A.ENV) são os controles mais úteis para mexer ao vivo.</li>
 <li>Vai tocar sons do computador? Ligue o <b>MIDI ONLY</b>. Ao desligar e ligar o teclado, o som interno volta sozinho.</li></ul>
 </section>
