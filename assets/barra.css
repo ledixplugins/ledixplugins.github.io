@@ -1,0 +1,26 @@
+/* A barra e a abertura do teclado virtual do AURA Keys: as mesmas do editor e do instalador.
+   O HTML sai de ferramentas/menu.py. Cores e fonte escritas aqui, para valer com qualquer folha de estilo da página. */
+.lb{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 16px);margin:12px auto 0;padding:5px;background:#1a1816f2;border:1px solid #3a3632;border-radius:12px;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.lb a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border-radius:8px;color:#A39A8F;font:600 16px/1 Archivo,system-ui,sans-serif;text-decoration:none}
+.lb a:hover{color:#F2EDE6}
+.lb a[aria-current=true],.lb a[aria-current=page]{background:#35312d;color:#F2EDE6}
+.lb .logo{padding:0 10px}.lb .logo img{width:54px;height:28px;display:block}
+.lb .ap{color:#D0A00E}.lb .ap svg{fill:currentColor}
+.lb div{display:flex;margin-left:6px}
+.lb div a{padding:0 9px}
+.lb div a[aria-current]{background:none;text-decoration:underline 2px #D0A00E;text-underline-offset:8px}
+.lh{padding:46px 20px 28px;text-align:center;font-family:Archivo,system-ui,sans-serif}
+.lh .kick{margin:0 auto 14px;font:500 12px/16px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#D0A00E}
+.lh h1{display:flex;flex-direction:column;align-items:center;margin:0;line-height:1;font-size:clamp(24px,3.4vw,38px);font-weight:700;font-stretch:80%;letter-spacing:0;font-variation-settings:normal;color:#D0A00E}
+.lh h1 .name{display:block;font-size:clamp(58px,13vw,170px);line-height:.86;font-weight:800;font-stretch:75%;letter-spacing:-.025em;word-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#F2EDE6;margin-bottom:16px}
+.lh.sm{padding:30px 20px 20px}.lh.sm h1 .name{font-size:clamp(54px,9.5vw,124px);margin-bottom:12px}
+.lh .lead{max-width:640px;margin:14px auto 0;color:#A39A8F;font-size:17px;line-height:1.5;text-wrap:balance}
+.lh .pages{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.lh .pages a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid #D0A00E;border-radius:8px;color:#D0A00E;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.lh .pages a[aria-current]{background:#D0A00E;color:#141518}
+.lh .pages a:hover{filter:brightness(1.15)}
+.lb :focus-visible,.lh :focus-visible{outline:2px solid #7FD4C1;outline-offset:3px}
+/* no teclado virtual a barra não acompanha a rolagem, para não cobrir os knobs */
+.lb:has(+.lh.sm){position:relative;top:0}
+@media (max-width:640px){.lb{top:8px;gap:0}.lb a{padding:0 8px;font-size:14px}.lb .logo{padding:0 5px}.lb .logo img{width:42px;height:22px}.lb .ap span{display:none}.lb div{margin-left:0}.lb div a{padding:0 6px}.lh,.lh.sm{padding:30px 16px 18px}.lh .pages{gap:8px}.lh .pages a{padding:0 14px;min-height:44px;font-size:14px}}
+@media print{.lb,.lh .pages,.lh .kick,.lh .lead{display:none}.lh,.lh.sm{padding:0 0 8px;text-align:left}.lh h1{flex-direction:row;gap:10px;align-items:baseline;font-size:20pt;color:#000}.lh h1 .name,.lh.sm h1 .name{font-size:20pt;line-height:1.1;color:#000;margin:0}}
