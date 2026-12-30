@@ -29,13 +29,13 @@ button,.btn{font:600 16px Archivo,sans-serif;cursor:pointer}
 .step.on{opacity:1;visibility:visible;transform:none}
 .step p{margin:14px 0 22px}
 .step small{display:block;font:14px var(--mono);color:var(--gold);margin-bottom:12px}
-.drum{position:absolute;right:clamp(24px,6vw,110px);top:50%;width:min(50vw,720px);aspect-ratio:16/10;margin-top:calc(min(50vw,720px)*-.3125);perspective:1700px}
+.drum{visibility:hidden;position:absolute;right:clamp(24px,6vw,110px);top:50%;width:min(50vw,720px);aspect-ratio:16/10;margin-top:calc(min(50vw,720px)*-.3125);perspective:1700px}
 .drum i{position:absolute;inset:0;transform-style:preserve-3d}
 .card{position:absolute;inset:0;border:1px solid #57514a;border-radius:18px;background:var(--panel);backface-visibility:hidden;overflow:hidden}
 .card canvas,.tile canvas{position:absolute;inset:0;width:100%;height:100%}
 .card span{position:absolute;left:22px;top:18px;font-weight:700;font-size:20px}
 .card,.dots{font-style:normal}
-.dots{position:absolute;right:22px;top:50%;display:grid;gap:10px;transform:translateY(-50%)}
+.dots{opacity:0;position:absolute;right:22px;top:50%;display:grid;gap:10px;transform:translateY(-50%)}
 .dots i{width:6px;height:6px;border-radius:3px;background:#57514a;transition:height .3s,background .3s}
 .dots i.on{height:24px;background:var(--gold)}
 #mos .stick>h2{position:absolute;left:clamp(24px,4vw,56px);top:84px;font-size:clamp(28px,3.2vw,44px)}
