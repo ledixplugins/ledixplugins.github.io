@@ -150,7 +150,7 @@ a.card.front:hover{border-color:var(--gold)}
 .halo span{opacity:0;transition:opacity .25s}
 .halo.on small{opacity:1}
 .halo.on span{opacity:1;transition:opacity .55s calc(var(--i)*38ms)}
-.prop{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform;filter:brightness(.92)}
+.prop{visibility:hidden;position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform;filter:brightness(.92)}
 #exp{top:15%}
 #exp h2{font-size:clamp(28px,3.1vw,48px)}
 @media(max-height:640px) and (orientation:landscape){
