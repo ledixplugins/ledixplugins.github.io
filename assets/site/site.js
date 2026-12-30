@@ -258,8 +258,8 @@ addEventListener('touchstart',e=>{finger=true;ty=e.touches.length===1?e.touches[
 for(const n of['touchend','touchcancel'])addEventListener(n,()=>{finger=false;ty=null},{passive:true});
 addEventListener('touchmove',e=>{if(ty===null)return;if(held?.on||grab){if(e.cancelable)e.preventDefault();return}const d=ty-e.touches[0].clientY,end=stops[stops.length-1],y=scrollY;if(y>end+2||(y>=end-2&&d>0&&!fired))return;if(e.cancelable)e.preventDefault();if(!fired&&Math.abs(d)>24){fired=true;press(Math.sign(d))}},{passive:false});
 /* barra de rolagem ou toque em notebook: ao parar, encaixa no passo mais próximo */
-addEventListener('scroll',()=>{clearTimeout(idle);if(tw)return;idle=setTimeout(()=>{const y=scrollY,end=stops[stops.length-1];if(finger||tw||y>=end)return;const n=stops.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);if(Math.abs(n-y)>3)go(n,420)},260)},{passive:true});
-function loop(now){kick=0;if(tw){const u=cl((now-tw.t)/tw.ms),e=tw.ms>1000?sm(u):1-Math.pow(1-Math.pow(u,1.35),3);scrollTo(0,mix(tw.a,tw.b,e));kick=u>.6&&tw.ms<1000?Math.sin(PI*(u-.6)/.4)*Math.sign(tw.b-tw.a):0;if(u>=1){if(abre())chegou=now;tw=null;kick=0;dirty=true}if(queue&&u>=.8){const d=Math.sign(queue);queue-=d;if(!jump(d))queue=0}}
+addEventListener('scroll',()=>{clearTimeout(idle);if(tw)return;idle=setTimeout(()=>{marca();const y=scrollY,end=stops[stops.length-1];if(finger||tw||y>=end)return;const n=stops.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);if(Math.abs(n-y)>3)go(n,420)},260)},{passive:true});
+function loop(now){kick=0;if(tw){const u=cl((now-tw.t)/tw.ms),e=tw.ms>1000?sm(u):1-Math.pow(1-Math.pow(u,1.35),3);scrollTo(0,mix(tw.a,tw.b,e));kick=u>.6&&tw.ms<1000?Math.sin(PI*(u-.6)/.4)*Math.sign(tw.b-tw.a):0;if(u>=1){if(abre())chegou=now;tw=null;kick=0;dirty=true;marca()}if(queue&&u>=.8){const d=Math.sign(queue);queue-=d;if(!jump(d))queue=0}}
  const vh=innerHeight,k=innerWidth+'x'+vh,force=dirty||ow!==k;if(ow!==k||!stops.length)measure();dirty=false;ow=k;
  for(const s of SC){const r=s.e.getBoundingClientRect();if(r.bottom<=0||r.top>=vh){if(s.e.id==='ouv'&&playing)stopSound();continue}const n=passos(s.e);let p=cl(-r.top/(r.height-s.k.clientHeight));if(still&&n)p=Math.round(p*n)/n;if(force||p!==s.p||kick||((s.e.id==='mos'||s.e.id==='ouv'||s.e.id==='fin'||s.e.id==='vivo'||s.e.id==='home'||(s.e.id==='stage'&&G3[view]?.R))&&!still)){s.p=p;s.f(s.e,p,still?1:now/1000)}}
  $$('.more a').forEach(a=>{const lit=a.matches(':hover,:focus-visible');if(lit&&(!still||!a._l)){const[g,w,h]=fit($('.bg',a));campo(IDS.indexOf(a.dataset.m),g,w,h,still?1:now/1000,still?0:mx,still?0:my)}a._l=lit});
@@ -278,7 +278,7 @@ addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaul
  if(u.origin!==location.origin||u.pathname!==location.pathname)return;
  const y=u.hash.length>1?ancora(u.hash.slice(1)):0;if(y===null)return;e.preventDefault();history.pushState({y},'',u.hash||location.pathname);queue=0;go(y,1000);if(u.hash){const t=document.getElementById(u.hash.slice(1));if(t&&!t.classList.contains('anc')){t.tabIndex=-1;t.focus({preventScroll:true})}}});
 addEventListener('popstate',e=>{const y=e.state?.y??ancora(location.hash.slice(1))??0;tw=null;scrollTo(0,y);dirty=true});
-/* voltar do navegador e recarregar devolvem o ponto em que a pessoa estava */
+/* voltar do navegador e recarregar devolvem o ponto em que a pessoa estava. Ao recarregar, o navegador perde o que é gravado no pagehide: por isso o ponto também é gravado a cada parada da rolagem */
 const marca=()=>{try{history.replaceState({y:scrollY},'')}catch{}};addEventListener('pagehide',()=>{marca();stopSound()});
 if('scrollRestoration'in history)history.scrollRestoration='manual';
 /* instaladores: destaca o do sistema de quem visita; no celular, avisa */
@@ -291,7 +291,7 @@ wireSound();wireFin();wireTela();
 /* Apoie: copiar a chave Pix */
 $$('[data-copy]').forEach(b=>b.onclick=async()=>{const k=$('#pix-key'),m=$('#pix-msg');try{await navigator.clipboard.writeText(k.textContent);m.textContent=b.dataset.ok}catch{const r=document.createRange();r.selectNodeContents(k);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch{}m.textContent=ok?b.dataset.ok:b.dataset.no}});
 const nx=$('#next'),hr=$('#hear');if(nx)nx.onclick=()=>jump(1);if(hr)hr.onclick=()=>go($('#ouv').offsetTop,1100);
-function chega(){measure();const nav=performance.getEntriesByType('navigation')[0]?.type,passo=pega('aura-passo'),volta=nav&&nav!=='navigate'?history.state?.y:null,y=passo!==null&&passo>=0?stops[passo]:volta??ancora(location.hash.slice(1));if(y!=null)scrollTo(0,y);sol();dirty=true}
+function chega(){measure();const nav=performance.getEntriesByType('navigation')[0]?.type,passo=pega('aura-passo'),volta=nav&&nav!=='navigate'?history.state?.y:null,y=passo!==null&&passo>=0?stops[passo]:volta??ancora(location.hash.slice(1));if(y!=null)scrollTo(0,y);html.classList.remove('vai');sol();dirty=true}
 chega();document.fonts?.ready.then(()=>{const y=ancora(location.hash.slice(1)),junto=y!==null&&Math.abs(y-scrollY)<innerHeight;measure();if(junto&&!tw)scrollTo(0,y);dirty=true});
 requestAnimationFrame(loop);
 
