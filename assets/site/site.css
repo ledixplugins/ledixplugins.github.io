@@ -428,6 +428,8 @@ h1{text-wrap:balance}
 
 /* ===== Do fim da cena para baixo: rolagem livre ===== */
 [hidden]{display:none!important}
+/* a página vai abrir no meio (link de seção, recarregar, voltar, troca de idioma): espera o site.js chegar ao ponto, sem mostrar a capa. A classe sai no chega() ou em 2,5 s */
+html.vai main{opacity:0}
 .anc{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .skip{position:fixed;z-index:30;left:12px;top:-80px;padding:12px 18px;border-radius:8px;background:var(--gold);color:#141518;font-weight:600}.skip:focus{top:12px}
 .acts{display:flex;flex-wrap:wrap;gap:calc(10*var(--u))}.foot .acts .btn+.btn{margin-left:0}
