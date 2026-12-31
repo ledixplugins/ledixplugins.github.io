@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leva os 28 timbres da página Timbres para o tocador da página principal do AURA Keys (PT e EN): nome, tipo, ondas, contorno, descrição e etiquetas.
+"""Leva os 28 primeiros timbres da página Timbres (ela tem os 64) para o tocador da página principal do AURA Keys (PT e EN): nome, tipo, ondas, contorno, descrição e etiquetas.
 Mudou um card em firmware/aura-keys/timbres/ (ou en/timbres/): rode este script.
 Uso: python3 ferramentas/cards_timbres.py            -> atualiza as páginas
      python3 ferramentas/cards_timbres.py --conferir -> só confere (erro se estiverem diferentes)"""
@@ -11,7 +11,8 @@ at = lambda s: re.sub(r"&(?!\w+;)", "&amp;", s).replace('"', "&quot;")
 velhas = []
 for de, para in (("timbres/index.html", "index.html"), ("en/timbres/index.html", "en/index.html")):
     cards = CARD.findall(open(os.path.join(B, de), encoding="utf8").read())
-    assert len(cards) == 28, (de, len(cards))
+    assert len(cards) == 64, (de, len(cards))
+    cards = cards[:28]                       # a cena "Ouça agora" foi desenhada para 28 botões
     f = os.path.join(B, para)
     s = open(f, encoding="utf8").read()
     a, b = s.index(INI), s.index(FIM)

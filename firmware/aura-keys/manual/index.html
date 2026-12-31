@@ -48,9 +48,9 @@
 
 <section class="wp"><h2 id="bem-vindo">1 · Bem-vindo</h2>
 <figure><video class="kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-label="O teclado M-Vave SMK-37 Pro em 3D com o AURA Keys, tocando"></video><figcaption>O M-Vave SMK-37 Pro. Com o AURA Keys, o som sai do próprio teclado.</figcaption></figure>
-<p>O <b>AURA Keys</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>28 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
+<p>O <b>AURA Keys</b> é um firmware gratuito que transforma o M-Vave SMK-37 Pro num sintetizador monofônico e polifônico de <b>três osciladores</b>, com <b>filtro ladder</b> de 24 dB por oitava, dois contornos, LFO, quatro efeitos, <b>arpejador</b>, <b>sequenciador de 64 passos</b> e <b>64 presets</b>. Tudo roda dentro do teclado: depois de instalado, você liga o fone ou a caixa na saída do SMK-37 e toca, sem computador.</p>
 <div class="quick">
-<div><b>28 presets</b>De 000 a 027, baixos e subs, um lead, um pad e um arpejo. Os seus entram depois deles.</div>
+<div><b>64 presets</b>De 000 a 063: baixos, subs, leads, plucks, arpejos, um pad e efeitos. Os seus entram depois deles.</div>
 <div><b>3 osciladores</b>Sete formas de onda, seis faixas de oitava e ruído branco ou rosa.</div>
 <div><b>Filtro ladder</b>Passa-baixa de 24 dB/oitava, ênfase, contorno e modo passa-alta.</div>
 <div><b>Mono ou poly</b>Mono para baixos e solos, com glide. Poly com até 12 vozes.</div>
@@ -241,10 +241,10 @@
 </section>
 
 <section class="wp"><h2 id="presets">14 · Presets</h2>
-<p>De fábrica são <b>28 presets</b>, de <b>000</b> a <b>027</b>. Todos podem ser trocados por um som seu: não há preset bloqueado.</p>
+<p>De fábrica são <b>64 presets</b>, de <b>000</b> a <b>063</b>. Todos podem ser trocados por um som seu: não há preset bloqueado.</p>
 <div class="tblw"><table><tr><th>Faixa</th><th>O que tem</th></tr>
 <tr><td>000 – 027</td><td>Quase todos são <b>baixos</b> para tocar ao vivo: sub-graves e baixos de sintetizador, com drive, com arpejo e com oitava. Há também um <b>lead</b> (007), um <b>pad</b> sub (022) e um 808 (027).</td></tr>
-<tr><td>028 em diante</td><td>Os <b>seus presets</b>: cada som novo que você salva entra no fim da lista (028, 029…), até 199.</td></tr></table></div>
+<tr><td>028 – 063</td><td>Os <b>clássicos</b>: os 36 primeiros sons do AURA Synth, recriados no teclado. Subs (028 a 037), baixos com drive e em oitava (038 a 046), funk, pop e rock (047 a 051), leads (052 a 054), plucks (055 a 057), chorus (058 e 059) e efeitos (060 a 063).</td></tr> <tr><td>064 em diante</td><td>Os <b>seus presets</b>: cada som novo que você salva entra no fim da lista (064, 065…), até 199. Se você já tinha um preset salvo entre 028 e 063, ele continua lá, no lugar do clássico. Para ver o clássico, use <b>Presets de fábrica</b> no editor.</td></tr></table></div>
 <p>A lista só tem presets de verdade: as setas e os pads passam só por eles, e do último volta ao 000. Lugares vazios não aparecem.</p>
 <h3>Trocar de preset</h3>
 <ul><li><span class="kbd">&lt;</span> e <span class="kbd">&gt;</span>: um a um ou, segurando, correndo pela lista (carrega ao soltar).</li>
@@ -252,7 +252,7 @@
 <li><b>Program Change</b> por MIDI: o número do programa escolhe o preset. Com Bank Select (CC 0) em 1, soma 100: banco 1, programa 5 = preset 105. Um número sem preset é ignorado.</li></ul>
 <p>Ao trocar de preset, a página aberta na tela continua a mesma, para você seguir mexendo no mesmo bloco.</p>
 <h3>Bancos</h3>
-<p>Um banco é uma lista curta dos presets que você mais usa, para trocar entre eles sem passar pelos 28. São <b>5 bancos (A a E)</b>, com até <b>8 presets</b> cada, e você pode dar um nome de até 8 letras a cada um.</p>
+<p>Um banco é uma lista curta dos presets que você mais usa, para trocar entre eles sem passar pelos 64. São <b>5 bancos (A a E)</b>, com até <b>8 presets</b> cada, e você pode dar um nome de até 8 letras a cada um.</p>
 <ul><li><b>Ligar e desligar:</b> segure <span class="kbd">PATCH</span> por meio segundo. A tela mostra BANKS ON ou BANKS OFF, e o LED do PATCH pisca enquanto os bancos estão ligados.</li>
 <li><b>Trocar de banco:</b> com os bancos ligados, toque em <span class="kbd">PATCH</span>. A tela mostra o banco (por exemplo A 2/4: banco A, segundo preset de quatro). Bancos vazios são pulados. Depois do último vêm sempre os bancos AURA PAD e DRUM KIT.</li>
 <li><b>Ir direto a um banco:</b> segure <span class="kbd">PATCH</span> e toque num dos <b>pads 1 a 5</b> (A a E). Funciona também com um banco vazio: é assim que você começa a montar os bancos B a E no próprio teclado.</li>
@@ -352,7 +352,7 @@
 <tr><td>PEDAL POLARITY</td><td>NORMAL ou REVERSE. Se o pedal de sustain funcionar ao contrário (segura ao soltar), troque.</td></tr>
 <tr><td>SCREEN VIEW</td><td>Como as páginas do som aparecem: KNOB (o knob grande, de fábrica) ou WAVE (o desenho do som em tamanho grande). Muda só a tela, nunca o som.</td></tr>
 <tr><td>TEMPO</td><td>PRESET (de fábrica): cada preset traz o seu andamento. LOCK: o andamento fica como está ao trocar de preset; um preset salvo assim guarda o andamento do momento.</td></tr>
-<tr><td>FACTORY RESET</td><td>Volta aos 28 presets de fábrica (apaga os que você criou) e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
+<tr><td>FACTORY RESET</td><td>Volta aos 64 presets de fábrica (apaga os que você criou) e os ajustes do GLOBAL aos originais. Pergunta antes: K7 em YES e BT confirma.</td></tr>
 <tr><td>CREDITS</td><td>Os créditos do AURA Keys, a licença, a versão e um QR code que abre o site da Ledix Plugins no celular.</td></tr>
 <tr><td>ABOUT</td><td>A tela de abertura com a versão instalada.</td></tr></table></div>
 <div class="shot"><figure><img class="scr" src="img/global.webp?v=12" width="480" height="480" alt="Janela GLOBAL com a linha SCREEN VIEW escolhida" loading="lazy"><figcaption>A janela GLOBAL, na linha SCREEN VIEW.</figcaption></figure><div><p>Com SCREEN VIEW em <b>WAVE</b>, a janela do som ocupa o meio da tela, com o valor do controle em letras grandes. Os knobs, os botões e as páginas funcionam do mesmo jeito nas duas vistas.</p></div></div>
@@ -405,7 +405,7 @@
 <tr><td>Restaurar backup (.bkp)</td><td>Grava os presets e os bancos de um backup (um backup antigo, sem bancos, deixa os bancos do teclado como estão). O teclado pergunta antes: gire o <span class="kbd">K7</span> até YES e aperte <span class="kbd">BT</span>. Também dá para restaurar presets um a um.</td></tr>
 <tr><td>Alterar ordem</td><td>Arraste os presets para a nova posição. Para mover vários, clique no primeiro e Shift+clique no último. Salvar no dispositivo grava todos e confere um por um.</td></tr>
 <tr><td>Renomear</td><td>Dentro de Alterar ordem, dê dois cliques num preset e digite o nome novo. Só o nome muda: o som, os ajustes e a categoria ficam iguais.</td></tr>
-<tr><td>Presets de fábrica</td><td>Restaura um preset, ou os 28, ao original de fábrica. Restaurar todos apaga os presets que você criou.</td></tr></table></div>
+<tr><td>Presets de fábrica</td><td>Restaura um preset, ou os 64, ao original de fábrica. Restaurar todos apaga os presets que você criou.</td></tr></table></div>
 <div class="tip">O editor muda o som que está tocando. Para guardar no teclado, use o <span class="kbd">BT</span> do próprio teclado (capítulo 15), ou grave pelo Alterar ordem / Restaurar.</div>
 </section>
 

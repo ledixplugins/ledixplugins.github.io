@@ -47,9 +47,9 @@
 <main class="mc" id="main">
 <section class="wp"><h2 id="bem-vindo">1 · Welcome</h2>
 <figure><video class="kbd3d" id="kbd3d" data-video="/firmware/aura-keys/video/teclado-3d" width="1440" height="880" poster="/firmware/aura-keys/video/teclado-3d.webp?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-label="The M-Vave SMK-37 Pro keyboard in 3D running AURA Keys, playing"></video><figcaption>The M-Vave SMK-37 Pro. With AURA Keys, the sound comes from the keyboard itself.</figcaption></figure>
-<p><b>AURA Keys</b> is free firmware that turns the M-Vave SMK-37 Pro into a monophonic and polyphonic synthesizer with <b>three oscillators</b>, a 24 dB per octave <b>ladder filter</b>, two envelopes, an LFO, four effects, an <b>arpeggiator</b>, a <b>64-step sequencer</b> and <b>28 presets</b>. Everything runs inside the keyboard: once installed, you plug headphones or a speaker into the SMK-37 output and play, no computer needed.</p>
+<p><b>AURA Keys</b> is free firmware that turns the M-Vave SMK-37 Pro into a monophonic and polyphonic synthesizer with <b>three oscillators</b>, a 24 dB per octave <b>ladder filter</b>, two envelopes, an LFO, four effects, an <b>arpeggiator</b>, a <b>64-step sequencer</b> and <b>64 presets</b>. Everything runs inside the keyboard: once installed, you plug headphones or a speaker into the SMK-37 output and play, no computer needed.</p>
 <div class="quick">
-<div><b>28 presets</b>From 000 to 027, basses and subs, a lead, a pad and an arpeggio. Yours go after them.</div>
+<div><b>64 presets</b>From 000 to 063: basses, subs, leads, plucks, arpeggios, a pad and effects. Yours go after them.</div>
 <div><b>3 oscillators</b>Seven waveforms, six octave ranges and white or pink noise.</div>
 <div><b>Ladder filter</b>24 dB/octave low-pass, emphasis, contour and a high-pass mode.</div>
 <div><b>Mono or poly</b>Mono for basses and solos, with glide. Poly with up to 12 voices.</div>
@@ -227,10 +227,10 @@
 <li>Many factory presets are already close to the maximum. To even them out, lower the louder ones and make up for it with the master volume.</li></ul></div></div>
 </section>
 <section class="wp"><h2 id="presets">14 · Presets</h2>
-<p>Out of the box there are <b>28 presets</b>, from <b>000</b> to <b>027</b>. All of them can be replaced by a sound of your own: no preset is locked.</p>
+<p>Out of the box there are <b>64 presets</b>, from <b>000</b> to <b>063</b>. All of them can be replaced by a sound of your own: no preset is locked.</p>
 <div class="tblw"><table><tr><th>Range</th><th>What is in it</th></tr>
 <tr><td>000 – 027</td><td>Mostly <b>basses</b> for playing live: sub-basses and synth basses, with drive, with arpeggio and with octave. Also a <b>lead</b> (007), a sub <b>pad</b> (022) and an 808 (027).</td></tr>
-<tr><td>028 onwards</td><td><b>Your presets</b>: every new sound you save goes at the end of the list (028, 029…), up to 199.</td></tr></table></div>
+<tr><td>028 – 063</td><td>The <b>classics</b>: the first 36 sounds of AURA Synth, made again on the keyboard. Subs (028 to 037), driven and octave basses (038 to 046), funk, pop and rock (047 to 051), leads (052 to 054), plucks (055 to 057), chorus (058 and 059) and effects (060 to 063).</td></tr> <tr><td>064 onwards</td><td><b>Your presets</b>: every new sound you save goes at the end of the list (064, 065…), up to 199. If you already had a preset saved between 028 and 063, it stays there, in place of the classic. To see the classic, use <b>Factory presets</b> in the editor.</td></tr></table></div>
 <p>The list only has real presets: the arrows and pads step through only those, and from the last it wraps back to 000. Empty slots do not appear.</p>
 <h3>Changing preset</h3>
 <ul><li><span class="kbd">&lt;</span> and <span class="kbd">&gt;</span>: one at a time or, held down, running through the list (loads on release).</li>
@@ -238,7 +238,7 @@
 <li><b>Program Change</b> over MIDI: the program number chooses the preset. With Bank Select (CC 0) at 1, it adds 100: bank 1, program 5 = preset 105. A number with no preset is ignored.</li></ul>
 <p>When you change preset, the page open on screen stays the same, so you can keep working on the same block.</p>
 <h3>Banks</h3>
-<p>A bank is a short list of the presets you use most, so you can move between them without going through all 28. There are <b>5 banks (A to E)</b>, each with up to <b>8 presets</b>, and each can have a name of up to 8 letters.</p>
+<p>A bank is a short list of the presets you use most, so you can move between them without going through all 64. There are <b>5 banks (A to E)</b>, each with up to <b>8 presets</b>, and each can have a name of up to 8 letters.</p>
 <ul><li><b>Turn on and off:</b> hold <span class="kbd">PATCH</span> for half a second. The screen shows BANKS ON or BANKS OFF, and the PATCH LED blinks while banks are on.</li>
 <li><b>Change bank:</b> with banks on, tap <span class="kbd">PATCH</span>. The screen shows the bank (for example A 2/4: bank A, second of four presets). Empty banks are skipped. After the last one there are always the AURA PAD and DRUM KIT banks.</li>
 <li><b>Go straight to a bank:</b> hold <span class="kbd">PATCH</span> and tap one of <b>pads 1 to 5</b> (A to E). It works with an empty bank too: this is how you start filling banks B to E on the keyboard itself.</li>
@@ -333,7 +333,7 @@
 <tr><td>PEDAL POLARITY</td><td>NORMAL or REVERSE. If the sustain pedal works backwards (holds on release), switch it.</td></tr>
 <tr><td>SCREEN VIEW</td><td>How the sound pages look: KNOB (the large knob, default) or WAVE (the drawing of the sound in a large size). It changes only the screen, never the sound.</td></tr>
 <tr><td>TEMPO</td><td>PRESET (default): each preset brings its own tempo. LOCK: the tempo stays as it is when you change preset; a preset saved this way keeps the tempo of the moment.</td></tr>
-<tr><td>FACTORY RESET</td><td>Goes back to the 28 factory presets (erases the ones you created) and the GLOBAL settings to the originals. It asks first: K7 on YES and BT confirms.</td></tr>
+<tr><td>FACTORY RESET</td><td>Goes back to the 64 factory presets (erases the ones you created) and the GLOBAL settings to the originals. It asks first: K7 on YES and BT confirms.</td></tr>
 <tr><td>CREDITS</td><td>The AURA Keys credits, the license, the version and a QR code that opens the Ledix Plugins website on your phone.</td></tr>
 <tr><td>ABOUT</td><td>The start-up screen with the installed version.</td></tr></table></div>
 <div class="shot"><figure><img alt="GLOBAL window with the SCREEN VIEW line chosen" class="scr" height="480" loading="lazy" src="/firmware/aura-keys/manual/img/global.webp?v=12" width="480"/><figcaption>The GLOBAL window, on the SCREEN VIEW line.</figcaption></figure><div><p>With SCREEN VIEW on <b>WAVE</b>, the sound window fills the middle of the screen, with the control's value in large type. The knobs, buttons and pages work the same way in both views.</p></div></div>
@@ -383,7 +383,7 @@
 <tr><td>Restore a backup (.bkp)</td><td>Writes the presets and the banks from a backup (an older backup, without banks, leaves the keyboard's banks as they are). The keyboard asks first: turn <span class="kbd">K7</span> to YES and press <span class="kbd">BT</span>. You can also restore presets one by one.</td></tr>
 <tr><td>Change order</td><td>Drag presets to the new position. To move several, click the first and Shift+click the last. Saving to the device writes them all and checks one by one.</td></tr>
 <tr><td>Rename</td><td>Inside Change order, double-click a preset and type the new name. Only the name changes: the sound, settings and category stay the same.</td></tr>
-<tr><td>Factory presets</td><td>Restores a preset, or all 28, to the factory original. Restoring all erases the presets you created.</td></tr></table></div>
+<tr><td>Factory presets</td><td>Restores a preset, or all 64, to the factory original. Restoring all erases the presets you created.</td></tr></table></div>
 <div class="tip">The editor changes the sound that is playing. To store it on the keyboard, use the keyboard's own <span class="kbd">BT</span> (chapter 15), or write through Change order / Restore.</div>
 </section>
 <section class="wp"><h2 id="palco">23 · On stage</h2>

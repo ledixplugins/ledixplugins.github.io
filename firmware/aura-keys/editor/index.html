@@ -279,7 +279,7 @@ const TX = {
     busyorder: "Gravando os presets na nova ordem… não desconecte o USB.", orderdone: "Ordem gravada no aparelho.", ordnochange: "A ordem não mudou.", ordren: "Renomear", ordrensel: "Selecione um preset para renomear.", ordrenhint: "Para mudar o nome de um preset, clique duas vezes nele (ou selecione e use Renomear), digite e tecle Enter: de 1 a 12 caracteres, A–Z, 0–9, espaço e hífen. Só o nome muda; o som, os ajustes e a categoria ficam iguais. O novo nome é gravado ao salvar no dispositivo.", renfail: "Não deu para trocar só o nome de um preset: nada foi gravado.", ordverify: "Conferindo os 200 presets gravados…", verfail: "A conferência achou diferença no preset %k: confira esse preset.", orddone2: "Ordem gravada no aparelho e conferida, preset por preset.",
     ordnone: "Para reordenar é preciso ler os presets do aparelho (firmware mais novo).",
     resetall: "Restaurar todos os presets de fábrica", resetone: "Restaurar", askreset: "Restaurar o preset %n para o de fábrica? O que está gravado nele será substituído.",
-    askresetall: "Restaurar os 28 presets de fábrica (000–027)? O que está gravado neles será substituído e os presets criados depois deles serão apagados.", busyreset: "Restaurando os presets de fábrica… não desconecte o USB.",
+    askresetall: "Restaurar os 64 presets de fábrica (000–063)? O que está gravado neles será substituído e os presets criados depois deles serão apagados.", busyreset: "Restaurando os presets de fábrica… não desconecte o USB.",
     resetdone: "Presets de fábrica restaurados.", resetfail: "O aparelho não conseguiu restaurar o preset.",
     bakexp: "Fazer backup (.bkp)", bakimp: "Restaurar backup (.bkp)", busybak: "Lendo os presets…", bakdone: "Backup salvo.", busyprebak: "Salvando uma cópia do que está no aparelho…",
     busyrest: "Gravando os presets… não desconecte o USB.", waitdev: "Confirme no aparelho: ALGORITHM = YES, depois SAVE. Qualquer botão de página cancela.", waitdev_smk: "Confirme no aparelho: ALGORITHM (K7) = YES, depois BT. Qualquer botão de página cancela.",
@@ -309,7 +309,7 @@ const TX = {
     busyorder: "Writing the presets in the new order… do not unplug USB.", orderdone: "Order saved to the device.", ordnochange: "The order has not changed.", ordren: "Rename", ordrensel: "Select a preset to rename.", ordrenhint: "To change a preset's name, double-click it (or select it and press Rename), type and press Enter: 1 to 12 characters, A–Z, 0–9, space and hyphen. Only the name changes; the sound, the settings and the category stay the same. The new name is written when you save to the device.", renfail: "Could not change a preset's name alone: nothing was written.", ordverify: "Checking the 200 written presets…", verfail: "The check found a difference in preset %k: check that preset.", orddone2: "Order saved to the device and checked, preset by preset.",
     ordnone: "Reordering needs the presets read from the device (newer firmware).",
     resetall: "Restore all factory presets", resetone: "Restore", askreset: "Restore preset %n to its factory preset? What is saved in it will be replaced.",
-    askresetall: "Restore the 28 factory presets (000–027)? What is saved in them will be replaced and the presets made after them will be erased.", busyreset: "Restoring the factory presets… do not unplug USB.",
+    askresetall: "Restore the 64 factory presets (000–063)? What is saved in them will be replaced and the presets made after them will be erased.", busyreset: "Restoring the factory presets… do not unplug USB.",
     resetdone: "Factory presets restored.", resetfail: "The device could not restore the preset.",
     bakexp: "Make backup (.bkp)", bakimp: "Restore backup (.bkp)", busybak: "Reading the presets…", bakdone: "Backup saved.", busyprebak: "Saving a copy of what is on the device…",
     busyrest: "Writing the presets… do not unplug USB.", waitdev: "Confirm on the device: ALGORITHM = YES, then SAVE. Any page button cancels.", waitdev_smk: "Confirm on the device: ALGORITHM (K7) = YES, then BT. Any page button cancels.",
@@ -730,7 +730,7 @@ async function readNames() {
     const got = S.names.filter(Boolean).length;            /* (firmware up to 1.7.1 cut the reply at 664 bytes: about 72 of the 100 names) */
     if (got < n) msg(T("nonames", { n: got })); }
 }
-/* AURA Keys: the presets in use, as on the device (< >, pads): the factory ones (000..027) and every slot up to the last
+/* AURA Keys: the presets in use, as on the device (< >, pads): the factory ones and every slot up to the last
  * one saved; an empty slot is named INIT and is not listed */
 function nUse() {
   let n = S.names.length;
@@ -979,8 +979,8 @@ async function buildBanks() {
     panel.append(g);
   });
 }
-const FACTORY_N = 28;                                  /* AURA Keys: the factory presets, 000..027 (the device keeps 200 slots) */
-const FACTORY_NAMES = ["WORSHIP SUB", "DEEP SUB", "CYNDEL SUB", "SILK SUB", "WARM BASS", "SHEEP SUB", "AMBER SUB", "WARM LEAD", "POP BASS", "MOOGSYNTH", "MOOGMINI", "FUNK BASS", "VALVE BASS", "GRIT BASS", "CASH BASS", "SOUL BASS", "RNB BASS", "AMBER BASS", "SUSAN BASS", "DISCO BASS", "GROOVE BASS", "WALK BASS", "ATMO PAD", "HYPER BASS", "DIZZY BASS", "TALK BASS", "DISCO ARP", "808 BOOM"];   /* the 200 factory names, in slot order (tools/aura_bank.py; regenerate when the bank changes) */
+const FACTORY_N = 28;                                  /* the fewest factory presets a firmware has (28 up to the first 3.0.0, 64 now): the list never ends before them */
+const FACTORY_NAMES = ["WORSHIP SUB", "DEEP SUB", "CYNDEL SUB", "SILK SUB", "WARM BASS", "SHEEP SUB", "AMBER SUB", "WARM LEAD", "POP BASS", "MOOGSYNTH", "MOOGMINI", "FUNK BASS", "VALVE BASS", "GRIT BASS", "CASH BASS", "SOUL BASS", "RNB BASS", "AMBER BASS", "SUSAN BASS", "DISCO BASS", "GROOVE BASS", "WALK BASS", "ATMO PAD", "HYPER BASS", "DIZZY BASS", "TALK BASS", "DISCO ARP", "808 BOOM", "WORSHIP BASS", "DEEP SUBBASS", "SUB CLASSIC", "SUB SOFT", "SUB HARD", "SUB 808", "SUB", "SUB AGRO", "SUB ARP", "SUB AGRO ARP", "DRIVE", "DRIVE STAGE2", "DRIVE SOFT", "DRIVE HEAVY", "BAD!BASS", "OCTAVE CLEAN", "OCTAVE WILD", "OCTAVE SOFT", "OCTAVE HARD", "FUNK PLUCK", "FUNK SLAP", "POP ROUND", "ROCK GRIT", "$24$", "LEAD MONO", "LEAD SOFT", "DUO-GLIDE", "PLUCK SHORT", "PLUCK WARM", "HRD PLUCK", "CHORUS", "CHORUS WIDE", "ANGRY DROP", "SINE PING", "ZAP DROP", "ZAP + PING"];   /* the 200 factory names, in slot order (tools/aura_bank.py; regenerate when the bank changes) */
 async function fmReset(k) {
   const r = await req(CMD.SYNTH_RESET, [k & 127, k >> 7], 8000);
   if (r[2] !== 0) throw bad("resetfail");
